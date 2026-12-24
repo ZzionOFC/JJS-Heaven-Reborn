@@ -1,19 +1,48 @@
 [
   {
-    "category": "Firearms & Guns",
+    "category": "Impacts:",
     "items": [
-      { "name": "Blood/Bullet Hit Impact", "id": "4427231299", "texture": "", "namet1": "", "altt1": [] },
-      { "name": "Bullet Hard Surface Impact", "id": "78578946566141", "texture": "", "namet1": "", "altt1": [] },
-      { "name": "Bullet Metal Impact", "id": "81340193577891", "texture": "", "namet1": "", "altt1": [] },
-      { "name": "Gun click", "id": "139170625572709", "texture": "", "namet1": "", "altt1": [] },
-      { "name": "Gun load", "id": "127341644767895", "texture": "", "namet1": "", "altt1": [] },
-      { "name": "Gun fire", "id": "134693554186099", "texture": "", "namet1": "", "altt1": [] },
-      { "name": "Shell casing eject", "id": "4223883783", "texture": "", "namet1": "", "altt1": [] },
-      { "name": "Shell eject 1", "id": "86548525433119", "texture": "", "namet1": "", "altt1": [] },
-      { "name": "Reload", "id": "1778483724", "texture": "", "namet1": "", "altt1": [] },
-      { "name": "Handgun reload", "id": "5651440920", "texture": "", "namet1": "", "altt1": [] },
-      { "name": "Lightweight gun fire", "id": "6376004735", "texture": "", "namet1": "", "altt1": [] },
-      { "name": "Handgun Fire", "id": "139278950707917", "texture": "", "namet1": "", "altt1": [] }
+      { "name": "Blood/Bullet Hit Impact", "id": "4427231299" },
+      { "name": "Bullet Hard Surface Impact", "id": "78578946566141" },
+      { "name": "Bullet Metal Impact", "id": "81340193577891" }
+    ]
+  },
+  {
+    "category": "​Shells & Ejection:",
+    "items": [
+      { "name": "Shell Casing Eject", "id": "4223883783" },
+      { "name": "Shell Eject 1", "id": "86548525433119" }
+    ]
+  },
+  {
+    "category": "​Generic Firearms:",
+    "items": [
+      { "name": "Gun Click", "id": "139170625572709" },
+      { "name": "Gun Fire", "id": "134693554186099" },
+      { "name": "Gun Load", "id": "127341644767895" },
+      { "name": "Lightweight Gun Fire", "id": "6376004735" },
+      { "name": "Reload", "id": "1778483724" }
+    ]
+  },
+  {
+    "category": "​Handguns:",
+    "items": [
+      { "name": "Handgun Fire", "id": "139278950707917" },
+      { "name": "Handgun Reload", "id": "5651440920" }
+    ]
+  },
+  {
+    "category": "​MP 40:",
+    "items": [
+      { "name": "Bolt Back", "id": "117732982709041" },
+      { "name": "Bolt Forward 1", "id": "118693308378558" },
+      { "name": "Bolt Forward 2", "id": "121752117004765" },
+      { "name": "Mag In", "id": "90195064667303" },
+      { "name": "Mag Out", "id": "138445466254029" },
+      { "name": "Reload", "id": "113661965186095" },
+      { "name": "Shot 1", "id": "1677179083" },
+      { "name": "Shot 2", "id": "119289326523820" },
+      { "name": "Shot 3", "id": "744980002" }
     ]
   }
 ]

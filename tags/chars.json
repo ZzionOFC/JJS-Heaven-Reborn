@@ -1,3078 +1,3312 @@
 [
   {
-    "category": "DOMAIN CLASH:",
-    "items": [
-      { "name": "", "id": "89526560746434"}
-    ]
+    "category": "Domain Clash Music:",
+    "items": [{ "name": "Base OST:", "id": "89526560746434" }]
   },
   {
     "category": "Impacts and Ragdolls:",
     "items": [
-      { "name": "Impact1", "id": "91186117342"},
-      { "name": "Impact2", "id": "9118615862"},
-      { "name": "Impact3", "id": "9118614058"},
-      { "name": "Impact4", "id": "9116816096"},
-      { "name": "RagdollFall1", "id": "3784888301"},
-      { "name": "RagdollFall2", "id": "3784888809"},
-      { "name": "RagdollFall3", "id": "3784889529"},
-      { "name": "Break (downslam)", "id": "3778609188"}
+      { "name": "Break (Downslam)", "id": "3778609188" },
+      { "name": "Impact 1", "id": "91186117342" },
+      { "name": "Impact 2", "id": "9118615862" },
+      { "name": "Impact 3", "id": "9118614058" },
+      { "name": "Impact 4", "id": "9116816096" },
+      { "name": "Ragdoll Fall 1", "id": "3784888301" },
+      { "name": "Ragdoll Fall 2", "id": "3784888809" },
+      { "name": "Ragdoll Fall 3", "id": "3784889529" }
     ]
   },
   {
     "category": "Dashes:",
     "items": [
-      { "name": "StrikeStart (Mahito blade windup)", "id": "17866719328"},
-      { "name": "Strike (mahito blade hit)", "id": "17866718764"},
-      { "name": "ClubDash(mahito club and awk dash)", "id": "17866720253"},
-      { "name": "Chase (normal frontdash)", "id": "4909206080"},
-      { "name": "(1.2x) DashHit (normal frontdash hit)", "id": "8595975458"},
-      { "name": "DashHit (Mangaka frontdash hit)", "id": "103563218704266"},
-      { "name": "SideDash", "id": "3929467229"}
+      { "name": "Chase (Normal Frontdash)", "id": "4909206080" },
+      { "name": "ClubDash (Mahito Club & Awk Dash)", "id": "17866720253" },
+      { "name": "DashHit (Mangaka Frontdash Hit)", "id": "103563218704266" },
+      { "name": "DashHit (Normal Frontdash Hit):  (1.2x)", "id": "8595975458" },
+      { "name": "SideDash", "id": "3929467229" },
+      { "name": "Strike (Mahito Blade Hit)", "id": "17866718764" },
+      { "name": "StrikeStart (Mahito Blade Windup)", "id": "17866719328" }
     ]
   },
   {
     "category": "Block:",
     "items": [
-      { "name": "Block1", "id": "4306994267"},
-      { "name": "Block2", "id": "4306994664"},
-      { "name": "Block3", "id": "4306994923"}
+      { "name": "Block 1", "id": "4306994267" },
+      { "name": "Block 1 (Alt)", "id": "9125669515" },
+      { "name": "Block 2", "id": "4306994664" },
+      { "name": "Block 3", "id": "4306994923" },
+      { "name": "Block 3 (Alt)", "id": "9116618112" }
     ]
   },
   {
-    "category": "MetalHit",
-    "items": [
-      { "name": "Block1", "id": "9125669515"},
-      { "name": "Block3", "id": "9116618112"}
-    ]
+    "category": "MetalHit: plays alongside Block",
+    "items": []
   },
   {
-    "category": "m1s:",
-    "items": [
-
-    ]
+    "category": "M1:",
+    "items": []
   },
   {
     "category": "Normal:",
     "items": [
-      { "name": "Swing", "id": "4571259077"},
-      { "name": "Hit1", "id": "8595975878"},
-      { "name": "Hit", "id": "8595974357"}
+      { "name": "Hit", "id": "8595974357" },
+      { "name": "Hit 1", "id": "8595975878" },
+      { "name": "Hit 2:  (0.9x)", "id": "8595975878" },
+      { "name": "Hit 3:  (1.2x)", "id": "8595975458" },
+      { "name": "Swing", "id": "4571259077" }
     ]
   },
   {
     "category": "Yuji:",
     "items": [
-
+      { "name": "Hit 1", "id": "8595975878" },
+      { "name": "Hit 2:  (0.9x)", "id": "8595975878" },
+      { "name": "Hit 3:  (0.8x)", "id": "8595975878" },
+      { "name": "Hit 4:  (1.1x)", "id": "8595975458" }
     ]
   },
   {
     "category": "Mechamaru Robot (Absolute):",
     "items": [
-      { "name": "Swing1", "id": "96898767418731"},
-      { "name": "Swing2", "id": "117701139875807"},
-      { "name": "Swing3", "id": "128596780293930"},
-      { "name": "Swing4", "id": "138499167704645"}
+      { "name": "Swing 1", "id": "96898767418731" },
+      { "name": "Swing 2", "id": "117701139875807" },
+      { "name": "Swing 3", "id": "128596780293930" },
+      { "name": "Swing 4", "id": "138499167704645" }
     ]
   },
   {
     "category": "Higuruma:",
     "items": [
-      { "name": "Swing1", "id": "113209095877671"},
-      { "name": "Swing2", "id": "84939324218501"},
-      { "name": "Swing3", "id": "135909874140545"}
+      { "name": "Swing 1", "id": "113209095877671" },
+      { "name": "Swing 2", "id": "84939324218501" },
+      { "name": "Swing 3", "id": "135909874140545" },
+      { "name": "Swing 4", "id": "79836302909830" }
     ]
   },
   {
-    "category": "SSK:",
+    "category": "Higuruma - Sword:",
     "items": [
-      { "name": "Swing1", "id": "91707076522300"},
-      { "name": "Hit1", "id": "136664308377432"},
-      { "name": "Swing2", "id": "130240353047377"},
-      { "name": "Hit2", "id": "72615536739576"},
-      { "name": "Swing3", "id": "114366755251105"},
-      { "name": "Hit3", "id": "107646103722641"},
-      { "name": "SwingDown", "id": "91310475777082"},
-      { "name": "HitDown", "id": "131068030211196"},
-      { "name": "SwingUp", "id": "132347495224618"}
-    ]
-  },
-  {
-    "category": "ISOH:",
-    "items": [
-      { "name": "Swing1", "id": "137767596313668"},
-      { "name": "Hit1", "id": "116329900402844"},
-      { "name": "Swing2", "id": "93238755693569"},
-      { "name": "Hit2", "id": "125393950010036"},
-      { "name": "Swing3", "id": "97154673671077"},
-      { "name": "Hit3", "id": "137059712034234"},
-      { "name": "SwingDown", "id": "97245884820407"},
-      { "name": "HitDown(1.03x)", "id": "3932142219"}
-    ]
-  },
-  {
-    "category": "COATM:",
-    "items": [
-      { "name": "Swing1", "id": "107331771832217"},
-      { "name": "Hit1", "id": "106007264513838"},
-      { "name": "Swing2", "id": "135708339554892"},
-      { "name": "Hit2", "id": "103756919421323"},
-      { "name": "Swing3", "id": "79903204197366"},
-      { "name": "Hit3", "id": "130283321414085"},
-      { "name": "Swing4", "id": "90372397243600"},
-      { "name": "Hit4", "id": "74064205677086"},
-      { "name": "SwingUp", "id": "132256040939981"},
-      { "name": "HitUp", "id": "110928907901290"}
-    ]
-  },
-  {
-    "category": "Nanami:",
-    "items": [
-      { "name": "Hit1", "id": "91344226850535"},
-      { "name": "Hit2", "id": "91019449442779"},
-      { "name": "Hit3", "id": "139826126503063"},
-      { "name": "Hit4", "id": "135674501661535"},
-      { "name": "Up", "id": "116816804360404"}
-    ]
-  },
-  {
-    "category": "Yuta (goat):",
-    "items": [
-      { "name": "Swing1", "id": "96045121549069"},
-      { "name": "Swing2", "id": "122411333696591"},
-      { "name": "Swing3", "id": "115274191208556"},
-      { "name": "Hit1", "id": "88685272276380"},
-      { "name": "Hit2", "id": "83770717073727"},
-      { "name": "Hit3", "id": "74317472561001"}
-    ]
-  },
-  {
-    "category": "NEW",
-    "items": [
-      { "name": "Swing1", "id": "90045339954472"},
-      { "name": "Swing2", "id": "101012088379497"},
-      { "name": "Swing3", "id": "86863533715011"},
-      { "name": "Swing4Sword", "id": "75487544146387"},
-      { "name": "Hit1", "id": "85608110116893"},
-      { "name": "Hit2", "id": "71064172624438"},
-      { "name": "Hit3", "id": "119908133360580"},
-      { "name": "HitDown", "id": "105620422413126"},
-      { "name": "HitUp", "id": "78554756765213"},
-      { "name": "MetalHit", "id": "113344342875514"},
-      { "name": "MetalHit2", "id": "108742052808505"},
-      { "name": "MetalHit3", "id": "104021116814815"}
-    ]
-  },
-  {
-    "category": "LocustGuy:",
-    "items": [
-      { "name": "Slash", "id": "6881026094"},
-      { "name": "Punch (plays at the 3rd m1)", "id": "106685608076122"}
-    ]
-  },
-  {
-    "category": "Charles (Mangaka):",
-    "items": [
-      { "name": "Hit1", "id": "94107281648467"}
-    ]
-  },
-  {
-    "category": "(Mahito) Blade:",
-    "items": [
-      { "name": "Hit1234", "id": "6603295565"}
-    ]
-  },
-  {
-    "category": "(Mahito) Club:",
-    "items": [
-      { "name": "Hit1", "id": "5507815764"},
-      { "name": "Hit2", "id": "5507830815"},
-      { "name": "Hit3", "id": "5507829691"},
-      { "name": "Hit4", "id": "5507830449"}
-    ]
-  },
-  {
-    "category": "Meimei:",
-    "items": [
-      { "name": "Swing1", "id": "97397807195262"},
-      { "name": "Swing2", "id": "125022411565210"},
-      { "name": "Swing3", "id": "77024899974007"},
-      { "name": "Swing4", "id": "111349415856272"},
-      { "name": "SwingDown", "id": "97522655138696"},
-      { "name": "SwingUp", "id": "79800397833188"},
-      { "name": "Hit1", "id": "133341853236210"},
-      { "name": "Hit2", "id": "125024159587132"},
-      { "name": "Hit3", "id": "136328533963688"},
-      { "name": "Hit4", "id": "139804351541539"},
-      { "name": "HitDown", "id": "137270477988121"},
-      { "name": "HitUp", "id": "72070015028896"}
-    ]
-  },
-  {
-    "category": "Mahoraga:",
-    "items": [
-      { "name": "Hit1", "id": "3932145123"},
-      { "name": "Hit2", "id": "3932145654"},
-      { "name": "Hit3", "id": "3848125583"}
-    ]
-  },
-  {
-    "category": "Kurouroshi",
-    "items": [
-      { "name": "Hit1", "id": "79820354186531"},
-      { "name": "Hit2", "id": "125485263588435"},
-      { "name": "Hit3", "id": "106665047526422"},
-      { "name": "Swing1", "id": "130832989916480"},
-      { "name": "Swing3", "id": "140347479317758"}
-    ]
-  },
-  {
-    "category": "CHARACTERS",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Gojo:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Lapse Blue:",
-    "items": [
-      { "name": "LapseBluePull(.75x)", "id": "411286671"},
-      { "name": "Grab(0.2 start)", "id": "9105467029"},
-      { "name": "Infinity", "id": "9066732918"}
-    ]
-  },
-  {
-    "category": "Reversal Red:",
-    "items": [
-      { "name": "Wind(1.2x)", "id": "6006851551"},
-      { "name": "Throw", "id": "154787303"},
-      { "name": "Explode(1.4x)", "id": "3059775624"},
-      { "name": "AKA(variant)", "id": "79055523886516"}
-    ]
-  },
-  {
-    "category": "Twofold Kick:",
-    "items": [
-      { "name": "Swing1", "id": "3755637186"},
-      { "name": "Swing2", "id": "3755636992"},
-      { "name": "Hit1", "id": "4086172909"},
-      { "name": "Hit2", "id": "7515452875"}
-    ]
-  },
-  {
-    "category": "Special:",
-    "items": [
-      { "name": "TeleportWindup", "id": "9118159096"},
-      { "name": "GlassBreak", "id": "6737581315"}
-    ]
-  },
-  {
-    "category": "Face Crush:",
-    "items": [
-      { "name": "TeleportDrag", "id": "93186173642807"},
-      { "name": "DragThrow", "id": "82926856324306"}
-    ]
-  },
-  {
-    "category": "Awakening:",
-    "items": [
-      { "name": "BlindGrab", "id": "3929467888"},
-      { "name": "BlindsOff", "id": "4458760518"},
-      { "name": "FistSlam", "id": "9066673412"}
-    ]
-  },
-  {
-    "category": "Lapse Blue Max:",
-    "items": [
-      { "name": "Wind", "id": "9056932358"},
-      { "name": "Absorb", "id": "4299623070"},
-      { "name": "Explode (finisher)", "id": "2227416952"}
-    ]
-  },
-  {
-    "category": "Reversal Red Max:",
-    "items": [
-      { "name": "MaxCharge", "id": "16828657609"},
-      { "name": "Aim", "id": "16773286492"},
-      { "name": "MaxFire", "id": "16828657180"},
-      { "name": "Remember music", "id": "17284219852"},
-      { "name": "BlackFlash", "id": "17520297840"}
-    ]
-  },
-  {
-    "category": "Finisher:",
-    "items": [
-      { "name": "BlackFlashSparks", "id": "12764933067"},
-      { "name": "BlackFlashSparks2", "id": "9114314398"}
-    ]
-  },
-  {
-    "category": "Hollow Purple:",
-    "items": [
-      { "name": "Music", "id": "14326861262"},
-      { "name": "Merge", "id": "17018019870"},
-      { "name": "Snap", "id": "15075475525"},
-      { "name": "Hit", "id": "698224146"}
-    ]
-  },
-  {
-    "category": "Hollow Nuke:",
-    "items": [
-      { "name": "Smash", "id": "4776197442"},
-      { "name": "Music2", "id": "14457960806"},
-      { "name": "Summon", "id": "4858918400"},
-      { "name": "MaxCharge", "id": "4299624634"},
-      { "name": "Explode", "id": "7602599324"}
-    ]
-  },
-  {
-    "category": "Domain:",
-    "items": [
-      { "name": "Voice", "id": "6667923288"},
-      { "name": "DomainOpen", "id": "3059775781"},
-      { "name": "Domain", "id": "7260423115"},
-      { "name": "InfiniteVoid", "id": "15171602676"},
-      { "name": "Music", "id": "16071901783"},
-      { "name": "Shatter", "id": "6737581507"}
-    ]
-  },
-  {
-    "category": "0.2:",
-    "items": [
-      { "name": "ShortOpen", "id": "111507747920000"},
-      { "name": "Startup", "id": "135405966044594"},
-      { "name": "ShortDomain2", "id": "77956271026948"},
-      { "name": "Boost1", "id": "93070893390347"},
-      { "name": "ShortDomain3", "id": "86891100502580"},
-      { "name": "Slowdown", "id": "76523688182264"},
-      { "name": "Boost2", "id": "126837281119039"},
-      { "name": "Hit1", "id": "130525286637724"},
-      { "name": "Hit2", "id": "94234054127236"},
-      { "name": "Hit3", "id": "108671308229639"},
-      { "name": "Barrage", "id": "127027345708590"},
-      { "name": "Breathe", "id": "82179939991290"}
-    ]
-  },
-  {
-    "category": "Yuji / Sugoona:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Cursed Strikes:",
-    "items": [
-      { "name": "FrontSlide(1.1x)", "id": "3084314259"},
-      { "name": "Hit", "id": "16773286330"}
-    ]
-  },
-  {
-    "category": "(another hits are just his m1s)",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Aerial:",
-    "items": [
-      { "name": "Spin", "id": "8120249833"},
-      { "name": "GroundImpact", "id": "7093763783"}
-    ]
-  },
-  {
-    "category": "Crushing Blow:",
-    "items": [
-      { "name": "Crack", "id": "4403634269"},
-      { "name": "Hit plays at the same time(both 1.25x)", "id": "7307838125"},
-      { "name": "Hit /", "id": "9118614717"}
-    ]
-  },
-  {
-    "category": "Divergent Fist:",
-    "items": [
-      { "name": "Swing", "id": "4059009185"},
-      { "name": "Divergent(1.5x)", "id": "5795505380"}
-    ]
-  },
-  {
-    "category": "Black Flash:",
-    "items": [
-      { "name": "PerfectHit (Black Flash Chain)", "id": "112426502291350"}
-    ]
-  },
-  {
-    "category": "Finisher:",
-    "items": [
-      { "name": "Voice (Kôkusen)", "id": "12761286504"}
-    ]
-  },
-  {
-    "category": "4th black flash",
-    "items": [
-      { "name": "WindUp", "id": "102672006215074"},
-      { "name": "Music", "id": "93167187278849"}
-    ]
-  },
-  {
-    "category": "Manji Kick:",
-    "items": [
-      { "name": "Startup", "id": "9125615451"},
-      { "name": "Dodge", "id": "6470740758"},
-      { "name": "Swing", "id": "9126228977"},
-      { "name": "Slam", "id": "9113504593"}
-    ]
-  },
-  {
-    "category": "Finisher:",
-    "items": [
-      { "name": "Crush", "id": "4307207693"},
-      { "name": "Crush2", "id": "3848082818"}
-    ]
-  },
-  {
-    "category": "Awakening:",
-    "items": [
-      { "name": "Switch", "id": "15675012262"},
-      { "name": "Arrow", "id": "7278163473"}
-    ]
-  },
-  {
-    "category": "Dismantle:",
-    "items": [
-      { "name": "Slash (multiple times)(1.5x)", "id": "935843979"},
-      { "name": "FinishSlash (finisher and m1 sound)", "id": "9119749145"}
-    ]
-  },
-  {
-    "category": "WCS:",
-    "items": [
-      { "name": "WorldSlash1", "id": "17053666464"},
-      { "name": "WorldSlash2", "id": "17053670289"},
-      { "name": "WorldSlash3", "id": "17053667034"}
-    ]
-  },
-  {
-    "category": "Open:",
-    "items": [
-      { "name": "Hands", "id": "1072005487"},
-      { "name": "Clap", "id": "6874043782"},
-      { "name": "Idle", "id": "7978653185"},
-      { "name": "FireShoot", "id": "5801273676"},
-      { "name": "Explode", "id": "331888892"}
-    ]
-  },
-  {
-    "category": "Rush:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "(when hit)",
-    "items": [
-      { "name": "RushHit", "id": "3763467977"}
-    ]
-  },
-  {
-    "category": "Shrine:",
-    "items": [
-      { "name": "Voice", "id": "7817341182"},
-      { "name": "Ring", "id": "7817336081"},
-      { "name": "Music", "id": "15583493700"},
-      { "name": "Ready", "id": "8181034930"},
-      { "name": "WaterSplash", "id": "9120548819"}
-    ]
-  },
-  {
-    "category": "Hakari:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Reserve Balls:",
-    "items": [
-      { "name": "Fire", "id": "9114427348"},
-      { "name": "Impact", "id": "7512928742"}
-    ]
-  },
-  {
-    "category": "Shutter Doors:",
-    "items": [
-      { "name": "Spawn", "id": "9125644321"},
-      { "name": "Swing", "id": "858508159"},
-      { "name": "Slam", "id": "9116684884"}
-    ]
-  },
-  {
-    "category": "Rough Energy:",
-    "items": [
-      { "name": "Charge", "id": "17046377464"}
-    ]
-  },
-  {
-    "category": "Air:",
-    "items": [
-      { "name": "Swing", "id": "17168364647"},
-      { "name": "Speed1", "id": "17046282310"},
-      { "name": "Shock", "id": "120458587618994"},
-      { "name": "Impact", "id": "71472197762839"}
-    ]
-  },
-  {
-    "category": "Fever Breaker:",
-    "items": [
-      { "name": "Swing", "id": "17101065238"},
-      { "name": "Hit1", "id": "17101065020"},
-      { "name": "Dash", "id": "17101065425"},
-      { "name": "Slam", "id": "6324841214"}
-    ]
-  },
-  {
-    "category": "Fever Crush:",
-    "items": [
-      { "name": "CrushSwing (0.15 start)", "id": "100606314590244"}
-    ]
-  },
-  {
-    "category": "Special:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Door Guard:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Rhythm:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Awakening:",
-    "items": [
-      { "name": "Voice", "id": "137100901601126"},
-      { "name": "IdleDeath", "id": "7252480818"},
-      { "name": "Music", "id": "9039704032"},
-      { "name": "Travel", "id": "16943255415"},
-      { "name": "Roll", "id": "3299794881"},
-      { "name": "JackpotMusic", "id": "1841443579"},
-      { "name": "Jackpot", "id": "6644505962"}
-    ]
-  },
-  {
-    "category": "Lucky Volley:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "mix of normals m1",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Lucky Rushdown:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Overwhelming Luck:",
-    "items": [
-      { "name": "Dash", "id": "17046281380"},
-      { "name": "Swing", "id": "17046505673"}
-    ]
-  },
-  {
-    "category": "Energy Surge:",
-    "items": [
-      { "name": "Dash", "id": "17169364965"},
-      { "name": "Swing", "id": "17169364647"},
-      { "name": "Hit1", "id": "17046282624"},
-      { "name": "Hit1", "id": "17169365111"},
-      { "name": "Swag", "id": "9119122635"},
-      { "name": "Teleport", "id": "17169364809"},
-      { "name": "Hit2", "id": "17169365331"},
-      { "name": "RushLaunch", "id": "9114362943"}
-    ]
-  },
-  {
-    "category": "Megumi:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Rabbit Escape:",
-    "items": [
-      { "name": "Spawn", "id": "17206057016"},
-      { "name": "Despawn", "id": "17206056478"}
-    ]
-  },
-  {
-    "category": "Nue:",
-    "items": [
-      { "name": "Spawn", "id": "17269358415"},
-      { "name": "Hit1", "id": "17269354824"},
-      { "name": "Hit2", "id": "3929458922"}
-    ]
-  },
-  {
-    "category": "Toad:",
-    "items": [
-      { "name": "Spawn", "id": "17269355559"},
-      { "name": "Fly", "id": "17269355114"},
-      { "name": "Hit", "id": "17269354737"},
-      { "name": "Flyback", "id": "17269354618"},
-      { "name": "Despawn", "id": "17269355252"}
-    ]
-  },
-  {
-    "category": "Totality:",
-    "items": [
-      { "name": "Spawn", "id": "17392238439"},
-      { "name": "Slash", "id": "17392240969"},
-      { "name": "SlashHit", "id": "3932141920"}
-    ]
-  },
-  {
-    "category": "Special:",
-    "items": [
-      { "name": "ShadowEnter", "id": "4459057272"}
-    ]
-  },
-  {
-    "category": "Awakening:",
-    "items": [
-      { "name": "Awaken", "id": "125901185360744"}
-    ]
-  },
-  {
-    "category": "Max Elephant:",
-    "items": [
-      { "name": "Start", "id": "17206057404"},
-      { "name": "Spawn", "id": "17457463445"},
-      { "name": "Hit", "id": "4086190876"},
-      { "name": "Despawn", "id": "17457463045"},
-      { "name": "Explode", "id": "4459572763"}
-    ]
-  },
-  {
-    "category": "Great Serpent:",
-    "items": [
-      { "name": "Start", "id": "17513691601"},
-      { "name": "Spawn", "id": "17513691442"},
-      { "name": "Fly", "id": "3778630178"},
-      { "name": "Hit", "id": "17513691220"},
-      { "name": "Despawn", "id": "17513690981"},
-      { "name": "Despawn", "id": "17392238770"}
-    ]
-  },
-  {
-    "category": "Shadow Swarm:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Mahoraga Summon:",
-    "items": [
-      { "name": "Timer", "id": "17607887277"},
-      { "name": "Summon2 (Christmas)", "id": "9038469500"},
-      { "name": "Summon (normal)", "id": "17607886466"},
-      { "name": "Appear", "id": "17607885989"},
-      { "name": "Moving", "id": "17607887774"},
-      { "name": "Hit", "id": "17607886878"}
-    ]
-  },
-  {
-    "category": "Mahoraga:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Divine Pummel:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Ground Pitch:",
-    "items": [
-      { "name": "Wind", "id": "3848835272"},
-      { "name": "Throw", "id": "3932587669"}
-    ]
-  },
-  {
-    "category": "Earthquake:",
-    "items": [
-      { "name": "Startup", "id": "18205736907"},
-      { "name": "Attempt", "id": "18205737752"},
-      { "name": "Success", "id": "18205737353"}
-    ]
-  },
-  {
-    "category": "Takedown:",
-    "items": [
-      { "name": "Startup", "id": "18440677683"},
-      { "name": "Teleport", "id": "18440678071"}
-    ]
-  },
-  {
-    "category": "Adaptation:",
-    "items": [
-      { "name": "AdaptGlow", "id": "3932669033"},
-      { "name": "Adapt", "id": "17612867532"},
-      { "name": "Parry", "id": "7868507340"}
-    ]
-  },
-  {
-    "category": "World Slash:",
-    "items": [
-      { "name": "Swing", "id": "4299625271"},
-      { "name": "SlashThrow", "id": "4299510555"}
-    ]
-  },
-  {
-    "category": "Special:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Mahito:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Stockpile:",
-    "items": [
-      { "name": "Create", "id": "4086172699"},
-      { "name": "Swing", "id": "3755636638"},
-      { "name": "Hit1", "id": "9118609396"},
-      { "name": "Swing2", "id": "37556366825"}
-    ]
-  },
-  {
-    "category": "Soul Fire:",
-    "items": [
-      { "name": "Morph", "id": "3929463305"},
-      { "name": "Fire", "id": "3742310026"}
-    ]
-  },
-  {
-    "category": "Focus Strike:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Blade:",
-    "items": [
-      { "name": "Chains", "id": "9113756883"},
-      { "name": "Swing", "id": "3751519865"},
-      { "name": "Hit", "id": "7131799080"}
-    ]
-  },
-  {
-    "category": "Club:",
-    "items": [
-      { "name": "Transform3", "id": "18110707051"},
-      { "name": "Transform2", "id": "18110706199"},
-      { "name": "Swing", "id": "3848838070"}
-    ]
-  },
-  {
-    "category": "Body Repel:",
-    "items": [
-      { "name": "Start", "id": "18259558562"},
-      { "name": "Clap", "id": "18259558246"},
-      { "name": "Fire", "id": "18259557789"}
-    ]
-  },
-  {
-    "category": "Special:",
-    "items": [
-      { "name": "Transform1 (Blade)", "id": "18110706601"}
-    ]
-  },
-  {
-    "category": "Awakening:",
-    "items": [
-      { "name": "Spit", "id": "9114741340"}
-    ]
-  },
-  {
-    "category": "Idle Transfig:",
-    "items": [
-      { "name": "Start", "id": "4086203738"},
-      { "name": "Eyes", "id": "4085790525"}
-    ]
-  },
-  {
-    "category": "Finisher:",
-    "items": [
-      { "name": "Slap", "id": "7837489886"}
-    ]
-  },
-  {
-    "category": "Body Disfigure:",
-    "items": [
-      { "name": "Morph", "id": "4086172420"},
-      { "name": "DrillWind", "id": "9114240880"},
-      { "name": "Drill", "id": "4459571224"},
-      { "name": "DrillHit (8 times)", "id": "4988621662"},
-      { "name": "Unmorph", "id": "4086172099"}
-    ]
-  },
-  {
-    "category": "Spike Wrath:",
-    "items": [
-      { "name": "Retract", "id": "4459576395"},
-      { "name": "Roll", "id": "93437252503790"}
-    ]
-  },
-  {
-    "category": "Jihei Endonka:",
-    "items": [
-      { "name": "Voice", "id": "17866271934"},
-      { "name": "Perfection", "id": "17866727111"},
-      { "name": "Music", "id": "17856253579"}
-    ]
-  },
-  {
-    "category": "Super awk:",
-    "items": [
-      { "name": "Whip", "id": "9119747260"}
-    ]
-  },
-  {
-    "category": "Wide Strikes:",
-    "items": [
-      { "name": "Start", "id": "128285017632391"},
-      { "name": "Voice", "id": "17881719214"},
-      { "name": "Hit1", "id": "129416140764076"},
-      { "name": "Hit2", "id": "136525465702097"},
-      { "name": "Hit3", "id": "97547768328998"},
-      { "name": "Hit4", "id": "98835249800067"},
-      { "name": "Hit5", "id": "70844809405348"},
-      { "name": "KOKUSEN!!", "id": "18123145861"}
-    ]
-  },
-  {
-    "category": "Face Blitz:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Crushing Rushdown:",
-    "items": [
-      { "name": "HairPull", "id": "90579969522260"}
-    ]
-  },
-  {
-    "category": "Head Splitter:",
-    "items": [
-      { "name": "Weave", "id": "9114158056"},
-      { "name": "Weave2", "id": "9120734610"},
-      { "name": "Bass", "id": "8406997653"},
-      { "name": "What (huh?)", "id": "83353502086066"},
-      { "name": "Slash", "id": "9126229280"}
-    ]
-  },
-  {
-    "category": "Choso:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Piercing Blood:",
-    "items": [
-      { "name": "Fire", "id": "124532419231032"},
-      { "name": "Pressure", "id": "9074099528"},
-      { "name": "Hit", "id": "4086202171"}
-    ]
-  },
-  {
-    "category": "Flowing Red Scale:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Supernova:",
-    "items": [
-      { "name": "Counter", "id": "9113764330"},
-      { "name": "BloodBurst", "id": "3739364168"}
-    ]
-  },
-  {
-    "category": "Special:",
-    "items": [
-      { "name": "BloodMerge", "id": "9120086654"},
-      { "name": "BloodBurst2", "id": "18427761019"}
-    ]
-  },
-  {
-    "category": "Blood Edge:",
-    "items": [
-      { "name": "Dash", "id": "3755636152"}
-    ]
-  },
-  {
-    "category": "Special:",
-    "items": [
-      { "name": "Convergence", "id": "4459578169"}
-    ]
-  },
-  {
-    "category": "Awakening:",
-    "items": [
-      { "name": "Awaken", "id": "119654508166149"}
-    ]
-  },
-  {
-    "category": "Slicing Exorcism:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Special:",
-    "items": [
-      { "name": "Saw1", "id": "114060318185092"},
-      { "name": "Saw", "id": "8847056740"}
-    ]
-  },
-  {
-    "category": "Wing King:",
-    "items": [
-      { "name": "Hit2", "id": "17046281074"}
-    ]
-  },
-  {
-    "category": "Blood Rain:",
-    "items": [
-      { "name": "Start", "id": "137790880409950"},
-      { "name": "End", "id": "99414146840490"}
-    ]
-  },
-  {
-    "category": "Plasma Wave:",
-    "items": [
-      { "name": "Swarm", "id": "9114828109"},
-      { "name": "Fire", "id": "9120610973"}
-    ]
-  },
-  {
-    "category": "Todo:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Swift Kick:",
-    "items": [
-      { "name": "Swing2", "id": "3755636825"}
-    ]
-  },
-  {
-    "category": "Brute Force:",
-    "items": [
-      { "name": "Start", "id": "17725418857"},
-      { "name": "Swing", "id": "7978512114"},
-      { "name": "Hit", "id": "98484366943330"}
-    ]
-  },
-  {
-    "category": "Black Flash:",
-    "items": [
-      { "name": "Music", "id": "83892455359949"},
-      { "name": "Voice", "id": "92231886696392"}
-    ]
-  },
-  {
-    "category": "Pebble Throw:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Special:",
-    "items": [
-      { "name": "Clap", "id": "17156034319"},
-      { "name": "Hit2", "id": "8595975858"}
-    ]
-  },
-  {
-    "category": "Black Flash:",
-    "items": [
-      { "name": "Woosh (piano)", "id": "105692714483194"}
-    ]
-  },
-  {
-    "category": "Elbow Drop:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Special:",
-    "items": [
-      { "name": "Perfect", "id": "1358454187"}
-    ]
-  },
-  {
-    "category": "Awakening:",
-    "items": [
-      { "name": "SFX", "id": "126354519236423"},
-      { "name": "Music", "id": "98778929139784"}
-    ]
-  },
-  {
-    "category": "Idol's Debut:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Climax Jumping:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "mix of normals m1s",
-    "items": [
-      { "name": "Bell", "id": "6810760581"}
-    ]
-  },
-  {
-    "category": "Dreams:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Brothers:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Higuruma:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Extended Swings:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Special:",
-    "items": [
-      { "name": "Hit1 (no block)", "id": "17168365111"}
-    ]
-  },
-  {
-    "category": "Justice Served:",
-    "items": [
-      { "name": "HeavySwing", "id": "140527314975641"}
-    ]
-  },
-  {
-    "category": "Judgement's Reach:",
-    "items": [
-      { "name": "JudgeReachStart", "id": "87590911386077"},
-      { "name": "JudgeReachSwing", "id": "102880207942198"},
-      { "name": "JudgeReach", "id": "105213688680216"},
-      { "name": "JudgeReachFinisher", "id": "108121946929288"}
-    ]
-  },
-  {
-    "category": "Judgement's Reach NEW",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Twirling Strikes:",
-    "items": [
-      { "name": "Start", "id": "91477583246788"},
-      { "name": "Swing3", "id": "118282544664000"},
-      { "name": "Swing2", "id": "106620419375208"},
-      { "name": "Hit", "id": "138752442741376"},
-      { "name": "Final", "id": "95667653480776"}
-    ]
-  },
-  {
-    "category": "Pressing Charges",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "No Escape:",
-    "items": [
-      { "name": "Recall", "id": "117657083645864"}
-    ]
-  },
-  {
-    "category": "Awakening:",
-    "items": [
-      { "name": "Voice", "id": "94214404918647"},
-      { "name": "Bang (0.2 startup)", "id": "6404320398"},
-      { "name": "NewMusic", "id": "1838970386"},
-      { "name": "OldMusic", "id": "1838873271"},
-      { "name": "Travel", "id": "167123203"},
-      { "name": "Click", "id": "8388724806"},
-      { "name": "Tick", "id": "5473174633"},
-      { "name": "Talk", "id": "97182227194468"},
-      { "name": "Fill", "id": "4612385951"},
-      { "name": "Awaken", "id": "83172464708469"}
-    ]
-  },
-  {
-    "category": "Execution:",
-    "items": [
-      { "name": "Charge", "id": "85889207849279"},
-      { "name": "Flash", "id": "122106379884893"},
-      { "name": "Dash", "id": "74107786334233"},
-      { "name": "Stab", "id": "91882353459943"},
-      { "name": "Sever", "id": "134273082284707"}
-    ]
-  },
-  {
-    "category": "2:",
-    "items": [
-      { "name": "Sever2(the another ones remains the same)", "id": "104869864560993"}
-    ]
-  },
-  {
-    "category": "3:",
-    "items": [
-      { "name": "Fall", "id": "79498136171279"},
-      { "name": "Curb", "id": "133486111948739"}
-    ]
-  },
-  {
-    "category": "Final Judgement:",
-    "items": [
-      { "name": "Sprint", "id": "102929342782364"},
-      { "name": "Swing", "id": "83275111049273"},
-      { "name": "Dodges", "id": "83048216359043"},
-      { "name": "Stab", "id": "7072652156"},
-      { "name": "SwordPull", "id": "5754299808"}
-    ]
-  },
-  {
-    "category": "Verdict:",
-    "items": [
-      { "name": "Start", "id": "96847703906101"},
-      { "name": "RunSmack", "id": "102251058729529"},
-      { "name": "Hit1", "id": "115997745833984"},
-      { "name": "Hit2", "id": "74801973019001"}
-    ]
-  },
-  {
-    "category": "Triple Sentence:",
-    "items": [
-      { "name": "ThrowStart", "id": "128159562878534"},
-      { "name": "Throw2", "id": "124837936201770"},
-      { "name": "Sweep", "id": "132889926530295"}
-    ]
-  },
-  {
-    "category": "Domain Amp:",
-    "items": [
-      { "name": "Start", "id": "84293649223671"},
-      { "name": "Absorb", "id": "109731283975341"}
-    ]
-  },
-  {
-    "category": "Yuta",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Severing Path:",
-    "items": [
-      { "name": "Leap", "id": "128763907862260"}
-    ]
-  },
-  {
-    "category": "mix of swings and hit of his m1s",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "NEW",
-    "items": [
-      { "name": "Start", "id": "95876856890836"},
-      { "name": "Swing1", "id": "120714154715812"},
-      { "name": "Swing2", "id": "129682722005190"},
-      { "name": "Swing3", "id": "73434180515706"},
-      { "name": "Hit1", "id": "137337069510286"},
-      { "name": "Hit2", "id": "86231967919037"},
-      { "name": "Hit3", "id": "97003333926852"},
-      { "name": "Hit4", "id": "117756899811635"}
-    ]
-  },
-  {
-    "category": "Resolute Slash:",
-    "items": [
-      { "name": "SwordGrab", "id": "122209095269858"},
-      { "name": "Swing", "id": "86506412325620"},
-      { "name": "ResoluteSlash", "id": "14427790767"}
-    ]
-  },
-  {
-    "category": "Black Flash:",
-    "items": [
-      { "name": "Windup1 (music)", "id": "126598851794168"},
-      { "name": "Windup2", "id": "85972589629135"},
-      { "name": "Land2 (electric shock and knockback)", "id": "132879779265336"},
-      { "name": "Land1 (the music with voiceline)", "id": "132472285449398"}
-    ]
-  },
-  {
-    "category": "Veilstep:",
-    "items": [
-      { "name": "Veilstep", "id": "121354995604661"}
-    ]
-  },
-  {
-    "category": "Use Again:",
-    "items": [
-      { "name": "VeilstepJump", "id": "74892667038544"},
-      { "name": "VeilstepDive", "id": "79148321721845"},
-      { "name": "VeilstepHit", "id": "90439756216771"}
-    ]
-  },
-  {
-    "category": "Outburst",
-    "items": [
-      { "name": "Start", "id": "115816722667586"},
-      { "name": "Charge", "id": "86752717770401"},
-      { "name": "Swing", "id": "83164718262698"},
-      { "name": "Explosion", "id": "83796511190884"},
-      { "name": "ExplosionHit", "id": "82314797872585"},
-      { "name": "Parry", "id": "74854125236607"}
-    ]
-  },
-  {
-    "category": "Revolve:",
-    "items": [
-      { "name": "RevolveDive", "id": "113403339442588"},
-      { "name": "RevolveLand", "id": "122860314546755"}
-    ]
-  },
-  {
-    "category": "Second Wind",
-    "items": [
-      { "name": "Dash", "id": "122018900711660"},
-      { "name": "Grab", "id": "80892604094179"}
-    ]
-  },
-  {
-    "category": "Rika Special:",
-    "items": [
-      { "name": "Summon", "id": "81914373674135"},
-      { "name": "voiceline (yuhtah)", "id": "136734180743874"}
-    ]
-  },
-  {
-    "category": "Downslam:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Launch:",
-    "items": [
-      { "name": "Launch", "id": "72050513112942"}
-    ]
-  },
-  {
-    "category": "Throw:",
-    "items": [
-      { "name": "RikaMovement", "id": "94504796493417"},
-      { "name": "ThrowStart", "id": "121746815389545"},
-      { "name": "FinishSong", "id": "91266524334221"}
-    ]
-  },
-  {
-    "category": "Haymaker:",
-    "items": [
-      { "name": "Haymaker", "id": "92653689754693"}
-    ]
-  },
-  {
-    "category": "Awakening:",
-    "items": [
-      { "name": "Start", "id": "123373069192090"},
-      { "name": "Voiceline", "id": "85246358633776"},
-      { "name": "BreakChain", "id": "87637812190192"},
-      { "name": "BreakChain", "id": "82858286583983"},
-      { "name": "VL", "id": "93926154797041"},
-      { "name": "Break", "id": "138460768017549"}
-    ]
-  },
-  {
-    "category": "NEW",
-    "items": [
-      { "name": "Start", "id": "96210507614652"},
-      { "name": "Voiceline", "id": "120155303418484"},
-      { "name": "ShakeArm", "id": "96857444594355"},
-      { "name": "EquipArm", "id": "82010180737404"}
-    ]
-  },
-  {
-    "category": "Elbow Rush:",
-    "items": [
-      { "name": "Whiff", "id": "84493401750489"},
-      { "name": "Impact4", "id": "9118612945"},
-      { "name": "Hit", "id": "96377525338185"},
-      { "name": "Step1", "id": "76842997698748"},
-      { "name": "Step2", "id": "90282304902568"},
-      { "name": "Teleport", "id": "106463408823054"},
-      { "name": "Barrage", "id": "118844796311667"},
-      { "name": "Barrage2", "id": "95680035639252"}
-    ]
-  },
-  {
-    "category": "Cursed Speech:",
-    "items": [
-      { "name": "CursedSpeechStart", "id": "76485051513534"},
-      { "name": "Voice", "id": "88080590196375"},
-      { "name": "VoiceDontMove", "id": "91630012293502"}
-    ]
-  },
-  {
-    "category": "Energy Ripple",
-    "items": [
-      { "name": "Start", "id": "102285974755522"},
-      { "name": "Bomb1", "id": "73393411828542"},
-      { "name": "Bomb2", "id": "72879767828886"}
-    ]
-  },
-  {
-    "category": "Feint:",
-    "items": [
-      { "name": "Swing", "id": "77514337135425"},
-      { "name": "CEBurst", "id": "102450195424013"},
-      { "name": "Explosion", "id": "129389928559036"},
-      { "name": "Feint", "id": "86382772357027"},
-      { "name": "Hit", "id": "128669563112488"}
-    ]
-  },
-  {
-    "category": "True Love Beam:",
-    "items": [
-      { "name": "TrueLove", "id": "118689694101518"},
-      { "name": "ChargeSFX", "id": "114265785065488"},
-      { "name": "VoiceLine", "id": "82962697738747"},
-      { "name": "Music", "id": "117663808507739"},
-      { "name": "SmallBeam", "id": "111645361582005"}
-    ]
-  },
-  {
-    "category": "Mutual Love:",
-    "items": [
-      { "name": "Voice", "id": "8098966252"},
-      { "name": "Start", "id": "121842315815683"},
-      { "name": "OST", "id": "139647861430129"},
-      { "name": "AmbianceLoop", "id": "91942331202663"},
-      { "name": "SwordFall", "id": "1382296680778086"},
-      { "name": "JacobLadder", "id": "129174925057034"}
-    ]
-  },
-  {
-    "category": "Misc of Mutual Love:",
-    "items": [
-      { "name": "DismantleSwing", "id": "140388769343703"},
-      { "name": "Glass", "id": "7140152893"},
-      { "name": "MiniRikaFly", "id": "112981074280224"},
-      { "name": "MiniRikaSwarm", "id": "80705570218040"},
-      { "name": "MiniRikaToggle", "id": "112205395048785"},
-      { "name": "PickupSword", "id": "81157826243193"},
-      { "name": "RunSlash", "id": "93748708419116"},
-      { "name": "SwordGround1", "id": "72417515043142"},
-      { "name": "SwordGround2", "id": "95363686354809"},
-      { "name": "SwordGround3", "id": "128908669459793"},
-      { "name": "VoiceCrush", "id": "128573990774413"},
-      { "name": "VoiceDie", "id": "129151959162409"},
-      { "name": "TLBGlassBreak", "id": "6737582452"}
-    ]
-  },
-  {
-    "category": "NEW OST",
-    "items": [
-      { "name": "OST", "id": "84395583379130"},
-      { "name": "OSTDomainClashWin", "id": "107921124631537"}
-    ]
-  },
-  {
-    "category": "Mechamaru:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Ultra Spin:",
-    "items": [
-      { "name": "Start", "id": "84086575329798"},
-      { "name": "Dash", "id": "140170031367282"},
-      { "name": "Finisher", "id": "112571179914529"}
-    ]
-  },
-  {
-    "category": "Boost On:",
-    "items": [
-      { "name": "Start", "id": "100318681703568"},
-      { "name": "Booster", "id": "74496850917248"},
-      { "name": "SecondPart", "id": "135426272617658"},
-      { "name": "PunchWoosh", "id": "133212067497301"},
-      { "name": "Hit", "id": "95000450601035"}
-    ]
-  },
-  {
-    "category": "Special:",
-    "items": [
-      { "name": "SupermanLand", "id": "104732468256369"},
-      { "name": "DummyThrow", "id": "129170380119486"}
-    ]
-  },
-  {
-    "category": "Ultra Cannon:",
-    "items": [
-      { "name": "Start", "id": "134210095047021"},
-      { "name": "Shoot", "id": "135423939868890"},
-      { "name": "Explode", "id": "138458686172685"}
-    ]
-  },
-  {
-    "category": "Holdable:",
-    "items": [
-      { "name": "FunnyFall", "id": "92378884776528"},
-      { "name": "SmoothLanding2", "id": "95331755325332"},
-      { "name": "Albatros", "id": "95402418269891"}
-    ]
-  },
-  {
-    "category": "Puppet Barrage:",
-    "items": [
-      { "name": "Kick", "id": "117932005679311"},
-      { "name": "Grab", "id": "86442687037437"},
-      { "name": "Sparks", "id": "89864850840092"}
-    ]
-  },
-  {
-    "category": "Heat Emission:",
-    "items": [
-      { "name": "Start", "id": "99141482888889"},
-      { "name": "Vent", "id": "82105741477552"},
-      { "name": "Ignition", "id": "79885225857047"},
-      { "name": "Swing2", "id": "102143839764358"}
-    ]
-  },
-  {
-    "category": "Special:",
-    "items": [
-      { "name": "Charge", "id": "127886167245545"},
-      { "name": "Burst", "id": "89529539001765"},
-      { "name": "StopSound", "id": "125624636902462"}
-    ]
-  },
-  {
-    "category": "Awakening:",
-    "items": [
-      { "name": "Explode", "id": "140013024412222"},
-      { "name": "RedLight", "id": "118151923808388"},
-      { "name": "FloorClimb", "id": "139616349986648"},
-      { "name": "VideoAppear", "id": "111234176541963"},
-      { "name": "VideoEnd", "id": "134118844472163"}
-    ]
-  },
-  {
-    "category": "Miracle Cannon:",
-    "items": [
-      { "name": "AttemptCharge", "id": "93972901144059"},
-      { "name": "AttemptChargePhase", "id": "115628303287481"},
-      { "name": "ChargeBeam", "id": "133539727442636"},
-      { "name": "Explosion", "id": "83221875448666"}
-    ]
-  },
-  {
-    "category": "Pigeon Viola:",
-    "items": [
-      { "name": "Start", "id": "116321073104316"},
-      { "name": "Hit1", "id": "100910853016629"},
-      { "name": "Hit2", "id": "87672355641711"}
-    ]
-  },
-  {
-    "category": "Absolute Destruction:",
-    "items": [
-      { "name": "Run", "id": "86551700610888"},
-      { "name": "Jump", "id": "79252900483987"},
-      { "name": "Slam", "id": "110146716041793"}
-    ]
-  },
-  {
-    "category": "Technique Charge:",
-    "items": [
-      { "name": "FastBeep", "id": "95875243041940"},
-      { "name": "Start", "id": "77485525406669"},
-      { "name": "LightningStart", "id": "119556501266993"},
-      { "name": "LightningLoop", "id": "102823781132282"},
-      { "name": "Lock", "id": "97775263336318"},
-      { "name": "LongBeep", "id": "127728932215477"},
-      { "name": "Shot", "id": "97280758781987"}
-    ]
-  },
-  {
-    "category": "Dash:",
-    "items": [
-      { "name": "KickStart", "id": "138284014987713"},
-      { "name": "KickSwing", "id": "77121845853523"}
-    ]
-  },
-  {
-    "category": "Jump:",
-    "items": [
-      { "name": "Jump", "id": "103299572527813"},
-      { "name": "Dropkick", "id": "93545676012051"}
-    ]
-  },
-  {
-    "category": "Naoya:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Misc:",
-    "items": [
-      { "name": "Frame(1.5x)", "id": "9116384757"},
-      { "name": "FrameBreak", "id": "117947531369694"}
-    ]
-  },
-  {
-    "category": "Projection Breaker:",
-    "items": [
-      { "name": "1", "id": "136567919489969"},
-      { "name": "Spin", "id": "139629826004213"},
-      { "name": "Kick", "id": "117954571666770"}
-    ]
-  },
-  {
-    "category": "Bleedout:",
-    "items": [
-      { "name": "Startup(1.25x)", "id": "120434937298193"},
-      { "name": "Hit", "id": "103711283192425"},
-      { "name": "Bleed", "id": "80064422113149"},
-      { "name": "Hemorrhage", "id": "113551991267513"},
-      { "name": "Sandevistan (afterimages)", "id": "123491349270512"},
-      { "name": "FinisherStab", "id": "135840401388179"},
-      { "name": "Throw", "id": "85770270274263"}
-    ]
-  },
-  {
-    "category": "Decisive Strike:",
-    "items": [
-      { "name": "Startup", "id": "132967103418764"},
-      { "name": "Flicker", "id": "117817818925397"},
-      { "name": "Flicker2", "id": "114943144739692"},
-      { "name": "Swing", "id": "111770082377892"},
-      { "name": "FirstHit", "id": "132856141242580"},
-      { "name": "SecondHit", "id": "73629332494583"}
-    ]
-  },
-  {
-    "category": "hits by: Senipkoo1 (Valiant) thank you brotha",
-    "items": [
-      { "name": "Hit1", "id": "135367226283909"},
-      { "name": "Hit2", "id": "100905404143936"},
-      { "name": "Hit3", "id": "116472527330220"},
-      { "name": "Hit4", "id": "70397374333185"}
-    ]
-  },
-  {
-    "category": "Cursory Impact:",
-    "items": [
-      { "name": "Swing", "id": "83127118538873"},
-      { "name": "Hit", "id": "105590625569131"},
-      { "name": "Kick", "id": "82810979613330"},
-      { "name": "KickHit", "id": "90410999998931"}
-    ]
-  },
-  {
-    "category": "Shatter:",
-    "items": [
-      { "name": "Grab", "id": "137048570141513"}
-    ]
-  },
-  {
-    "category": "Special:",
-    "items": [
-      { "name": "Acceleration", "id": "94144459580306"}
-    ]
-  },
-  {
-    "category": "Ultimate:",
-    "items": [
-      { "name": "Parry", "id": "106542373538584"},
-      { "name": "Catch", "id": "84738383989434"},
-      { "name": "Grab", "id": "88458298681974"},
-      { "name": "Grab2", "id": "110744212285066"},
-      { "name": "Fall", "id": "84461843348673"},
-      { "name": "Form", "id": "78303395722270"}
-    ]
-  },
-  {
-    "category": "Top Speed:",
-    "items": [
-      { "name": "Startup", "id": "76441723033793"},
-      { "name": "Fly", "id": "121692248969984"},
-      { "name": "GlassCollect", "id": "138307879334129"}
-    ]
-  },
-  {
-    "category": "Flash Freezing:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Tendril Grab:",
-    "items": [
-      { "name": "Start", "id": "101436171540292"},
-      { "name": "Preview", "id": "131805187374240"},
-      { "name": "Grab", "id": "104531288598918"},
-      { "name": "Retrieve", "id": "119812081621029"},
-      { "name": "GrabEnd", "id": "127414943518610"}
-    ]
-  },
-  {
-    "category": "Domain:",
-    "items": [
-      { "name": "Voice", "id": "99951577218359"},
-      { "name": "Flicker", "id": "9113678080"},
-      { "name": "Music", "id": "103306767550001"}
-    ]
-  },
-  {
-    "category": "Nanami (true goat):",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Cleaving Whirlwind:",
-    "items": [
-      { "name": "Start", "id": "76686174099249"},
-      { "name": "Hit", "id": "112016169570826"},
-      { "name": "RatioHit", "id": "1358231117772524"}
-    ]
-  },
-  {
-    "category": "Severance Kick:",
-    "items": [
-      { "name": "WhooshFront", "id": "89020571624799"},
-      { "name": "AirHit2", "id": "78963760295110"},
-      { "name": "HitFront", "id": "123177859397652"}
-    ]
-  },
-  {
-    "category": "Reverse Kick:",
-    "items": [
-      { "name": "WhooshBack", "id": "81817452065610"},
-      { "name": "HitBack", "id": "91207251126673"}
-    ]
-  },
-  {
-    "category": "Blunt Cut:",
-    "items": [
-      { "name": "Start", "id": "120044543888205"},
-      { "name": "Hit", "id": "132547948177910"},
-      { "name": "Dash", "id": "115254148621223"},
-      { "name": "Finisher", "id": "87832618406303"}
-    ]
-  },
-  {
-    "category": "Air:",
-    "items": [
-      { "name": "AirWhoosh", "id": "80326265097136"},
-      { "name": "AirHit1", "id": "106529011379327"}
-    ]
-  },
-  {
-    "category": "Stabilize:",
-    "items": [
-      { "name": "Start", "id": "106889101756832"},
-      { "name": "SpinShort", "id": "81674903851837"},
-      { "name": "Spin", "id": "112176479612273"}
-    ]
-  },
-  {
-    "category": "Ratio:",
-    "items": [
-      { "name": "Appear", "id": "91977155481568"},
-      { "name": "Success", "id": "132640361437873"},
-      { "name": "Disappear", "id": "74763348702619"}
-    ]
-  },
-  {
-    "category": "Awk:",
-    "items": [
-      { "name": "EyeFlash", "id": "107311996562711"},
-      { "name": "Break (RatioBreaker)", "id": "72705960325356"}
-    ]
-  },
-  {
-    "category": "Awakening:",
-    "items": [
-      { "name": "Ultimate", "id": "99971740567145"},
-      { "name": "Music", "id": "111627864602847"}
-    ]
-  },
-  {
-    "category": "RB1:",
-    "items": [
-      { "name": "Whoosh", "id": "129476317253467"},
-      { "name": "SlashHit", "id": "70661569139566"},
-      { "name": "Charge", "id": "140357722460039"},
-      { "name": "Hit", "id": "114890408068900"}
-    ]
-  },
-  {
-    "category": "RB2:",
-    "items": [
-      { "name": "Whoosh", "id": "109606601595459"},
-      { "name": "Hit", "id": "128470369858785"}
-    ]
-  },
-  {
-    "category": "RB3:",
-    "items": [
-      { "name": "Jump", "id": "131926569091906"},
-      { "name": "Charge", "id": "138559373472111"},
-      { "name": "Slam", "id": "113305253204345"},
-      { "name": "Hit", "id": "137417358886595"}
-    ]
-  },
-  {
-    "category": "RB4:",
-    "items": [
-      { "name": "Start", "id": "114438794227487"},
-      { "name": "Hit", "id": "77727716120757"},
-      { "name": "Dash", "id": "115290636129284"}
-    ]
-  },
-  {
-    "category": "Sharpen:",
-    "items": [
-      { "name": "Basic", "id": "107873525040694"},
-      { "name": "Slash", "id": "86053178684110"}
-    ]
-  },
-  {
-    "category": "Air:",
-    "items": [
-      { "name": "JumpWindup", "id": "126091250245401"},
-      { "name": "JumpSlash", "id": "82587618521227"},
-      { "name": "RatioHit", "id": "124499225392363"}
-    ]
-  },
-  {
-    "category": "Interrogate:",
-    "items": [
-      { "name": "Grab1", "id": "86957506426946"},
-      { "name": "Grab2", "id": "75657430345285"},
-      { "name": "FinisherHit", "id": "133064355676720"},
-      { "name": "Freeze", "id": "85140820024591"}
-    ]
-  },
-  {
-    "category": "Collapse:",
-    "items": [
-      { "name": "Jump", "id": "84988803689953"},
-      { "name": "Charge", "id": "111660088544435"},
-      { "name": "ImpactGround", "id": "105799337452305"},
-      { "name": "Impact1", "id": "3848076724"},
-      { "name": "Activate", "id": "89971826287050"},
-      { "name": "DebreeDrop", "id": "94475379772653"}
-    ]
-  },
-  {
-    "category": "Hanami:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Root Swarm:",
-    "items": [
-      { "name": "Startup", "id": "102970184623188"},
-      { "name": "Swarm", "id": "103290587422612"},
-      { "name": "Disappear", "id": "98476421854862"}
-    ]
-  },
-  {
-    "category": "Spikes:",
-    "items": [
-      { "name": "Spear1", "id": "115026144285429"},
-      { "name": "Spear2", "id": "132548164020742"},
-      { "name": "Spikes", "id": "92699785397200"},
-      { "name": "SpikesWindup", "id": "124210128005270"},
-      { "name": "WoodBallsAppear", "id": "118077996038991"},
-      { "name": "RootDisappear", "id": "115236945194905"}
-    ]
-  },
-  {
-    "category": "Bud Shot:",
-    "items": [
-      { "name": "Startup", "id": "107077525770659"},
-      { "name": "Throw", "id": "83883449987100"},
-      { "name": "Hit1", "id": "84674642106437"},
-      { "name": "Hit2", "id": "84359158055042"}
-    ]
-  },
-  {
-    "category": "Defense Response:",
-    "items": [
-      { "name": "Startup", "id": "78001037313968"},
-      { "name": "Hit1", "id": "79583362062555"},
-      { "name": "Hit2", "id": "83044567135942"},
-      { "name": "AirStartup", "id": "78330240985463"},
-      { "name": "Root", "id": "77781927063804"}
-    ]
-  },
-  {
-    "category": "Flower Field (Special):",
-    "items": [
-      { "name": "Flower Field Startup", "id": "117000088170934"},
-      { "name": "Flower Field Appear", "id": "76363463402061"},
-      { "name": "Flower Field Hit", "id": "118109994896373"}
-    ]
-  },
-  {
-    "category": "Awakening",
-    "items": [
-      { "name": "Awakening", "id": "110390473056942"},
-      { "name": "ArmWrapRip", "id": "88996378164806"}
-    ]
-  },
-  {
-    "category": "SPECIAL",
-    "items": [
-      { "name": "EmpowerStart", "id": "126484135817532"},
-      { "name": "Empower", "id": "121507843776522"}
-    ]
-  },
-  {
-    "category": "Beam",
-    "items": [
-      { "name": "Windup", "id": "136525288045173"},
-      { "name": "Shoot", "id": "128589895747977"}
-    ]
-  },
-  {
-    "category": "Root Rampage",
-    "items": [
-      { "name": "Start", "id": "130090012774324"},
-      { "name": "OST", "id": "124241243130190"},
-      { "name": "RootAppear", "id": "96909600400910"},
-      { "name": "RootLoop", "id": "76362638159759"}
-    ]
-  },
-  {
-    "category": "Cursed Buds",
-    "items": [
-      { "name": "Start", "id": "78278433425386"},
-      { "name": "Appear", "id": "101070040828999"}
-    ]
-  },
-  {
-    "category": "Shining Sea of Growing Branches",
-    "items": [
-      { "name": "DomainVL", "id": "123270105224744"},
-      { "name": "DomainOST", "id": "127491777315078"}
-    ]
-  },
-  {
-    "category": "Ryu:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Granite Blast:",
-    "items": [
-      { "name": "Charge", "id": "107571923469306"},
-      { "name": "Fire", "id": "126461458989078"},
-      { "name": "Hit", "id": "106260518361457"},
-      { "name": "FireHard", "id": "135255751694953"}
-    ]
-  },
-  {
-    "category": "Unsatisfied:",
-    "items": [
-      { "name": "Weave", "id": "135700558246306"},
-      { "name": "Hit1", "id": "95723598539974"},
-      { "name": "Hit2", "id": "81751127529448"},
-      { "name": "Hit3", "id": "102321170538785"},
-      { "name": "Dash", "id": "128456835641035"},
-      { "name": "FinalHit1", "id": "70449756871810"},
-      { "name": "FinalHit2", "id": "74324781247417"}
-    ]
-  },
-  {
-    "category": "Second Helping:",
-    "items": [
-      { "name": "Startup", "id": "122087651309441"},
-      { "name": "Hit", "id": "77586579310356"},
-      { "name": "AirHit", "id": "110428188752548"},
-      { "name": "AirHit2", "id": "91193070042368"}
-    ]
-  },
-  {
-    "category": "Appetizer:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Special:",
-    "items": [
-      { "name": "Comb", "id": "77417792700571"},
-      { "name": "Hair", "id": "140476433079342"}
-    ]
-  },
-  {
-    "category": "Sweet",
-    "items": [
-      { "name": "Comb", "id": "82086397349945"},
-      { "name": "SWEEET", "id": "77659919167587"}
-    ]
-  },
-  {
-    "category": "Recover Ult",
-    "items": [
-      { "name": "Recovery", "id": "120486776927289"}
-    ]
-  },
-  {
-    "category": "Awakening:",
-    "items": [
-      { "name": "UltimateStart", "id": "89655786683392"},
-      { "name": "Aizo/Larpzo Instrumentals", "id": "137364280179144"},
-      { "name": "Jingle", "id": "129375015802470"},
-      { "name": "Aizo Vocals", "id": "92475178445200"},
-      { "name": "Larpzo Vocals", "id": "73905683100406"},
-      { "name": "UltimateFire", "id": "117201550249538"},
-      { "name": "Hit", "id": "128041696595076"},
-      { "name": "Dismember", "id": "125624703041853"},
-      { "name": "Startup", "id": "116742641261240"},
-      { "name": "Hit", "id": "107716907231014"},
-      { "name": "Startup", "id": "119992343011162"},
-      { "name": "Dash 0.53s after", "id": "80805627087578"},
-      { "name": "Hit 0.27s after", "id": "95762461473174"},
-      { "name": "Slide 0.35s after", "id": "138870212952178"},
-      { "name": "LongHit 0.85s after", "id": "95356764606940"},
-      { "name": "Impact 0.78s after", "id": "105961802014473"}
-    ]
-  },
-  {
-    "category": "\"You weren't Invited\"",
-    "items": [
-      { "name": "Windup", "id": "125360177222726"},
-      { "name": "Swing", "id": "79379409212286"},
-      { "name": "Charge", "id": "114191015848865"},
-      { "name": "PowerDash", "id": "110086889584801"},
-      { "name": "FullCharge", "id": "85164048354891"},
-      { "name": "Dash", "id": "71672117204710"},
-      { "name": "Hit", "id": "100409424308279"}
-    ]
-  },
-  {
-    "category": "Reggie:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Garage Sale",
-    "items": [
-      { "name": "GarageSaleFire", "id": "91453853141113"},
-      { "name": "Blood", "id": "111249233187427"},
-      { "name": "Metal2", "id": "80999206489420"},
-      { "name": "Metal3", "id": "107796049493315"},
-      { "name": "Plastic", "id": "75753405975943"},
-      { "name": "Wood", "id": "140656310469778"},
-      { "name": "Wood2", "id": "116249662210202"},
-      { "name": "Wood3", "id": "101380531513364"}
-    ]
-  },
-  {
-    "category": "Littering",
-    "items": [
-      { "name": "Start", "id": "103301083087000"},
-      { "name": "Land", "id": "86764689887681"},
-      { "name": "BallSpawn", "id": "99759086455482"},
-      { "name": "BallHit", "id": "100748769985426"},
-      { "name": "CouponBurn", "id": "125716556337114"},
-      { "name": "CouponBurn2", "id": "114347179797315"}
-    ]
-  },
-  {
-    "category": "Gushing Wound",
-    "items": [
-      { "name": "KnifeHit", "id": "71774765966659"},
-      { "name": "KnifeThrow", "id": "111244393435078"}
-    ]
-  },
-  {
-    "category": "Coupon",
-    "items": [
-      { "name": "CouponWhoosh", "id": "108402568417321"}
-    ]
-  },
-  {
-    "category": "Piano Drop",
-    "items": [
-      { "name": "PianoFall", "id": "92044295160013"},
-      { "name": "PianoBreak", "id": "131621337491363"}
-    ]
-  },
-  {
-    "category": "Speed Crash",
-    "items": [
-      { "name": "Start", "id": "109685696309687"},
-      { "name": "Slide", "id": "82405804083158"},
-      { "name": "Hit", "id": "118132147240619"},
-      { "name": "Explode", "id": "74567233471387"},
-      { "name": "DriveBoost", "id": "74389594563083"},
-      { "name": "Drive", "id": "114988990044033"}
-    ]
-  },
-  {
-    "category": "Blunt Trauma",
-    "items": [
-      { "name": "Start", "id": "95348847008043"},
-      { "name": "Jump", "id": "113083056429013"},
-      { "name": "Whoosh1", "id": "125154542788300"},
-      { "name": "Whoosh2", "id": "123238394993400"},
-      { "name": "Whoosh3", "id": "77372942368028"},
-      { "name": "Whoosh4", "id": "120766776714585"},
-      { "name": "Whoosh5", "id": "85676063616925"},
-      { "name": "Hit1", "id": "102164697067872"},
-      { "name": "Hit2", "id": "136680620487323"},
-      { "name": "Hit3", "id": "109959088160341"},
-      { "name": "Hit4", "id": "138544666565067"},
-      { "name": "Hit5", "id": "85532716555972"},
-      { "name": "Break1", "id": "96902489129057"},
-      { "name": "Break2", "id": "94678591956485"}
-    ]
-  },
-  {
-    "category": "Fleche",
-    "items": [
-      { "name": "Dash", "id": "105229282385221"},
-      { "name": "Hit", "id": "112053484765331"},
-      { "name": "PullOut", "id": "118548537635667"}
-    ]
-  },
-  {
-    "category": "Drone Strike",
-    "items": [
-      { "name": "Drone Start", "id": "107291925076757"},
-      { "name": "Loop", "id": "99028553321196"},
-      { "name": "Press", "id": "110959680539377"},
-      { "name": "Explode", "id": "120730870285645"}
-    ]
-  },
-  {
-    "category": "Pole Vault",
-    "items": [
-      { "name": "Slam", "id": "93759638792144"}
-    ]
-  },
-  {
-    "category": "Homerun",
-    "items": [
-      { "name": "Start", "id": "114429572456597"},
-      { "name": "Followup", "id": "126020536706311"},
-      { "name": "Hit", "id": "125930049555363"},
-      { "name": "Hit2", "id": "81782379432866"},
-      { "name": "Hit2Homerun", "id": "122913259127813"},
-      { "name": "BallFire", "id": "133735049749688"},
-      { "name": "BallHit", "id": "100207477013610"},
-      { "name": "BallLaunch1", "id": "135769065921066"},
-      { "name": "BallLaunch2", "id": "124003902760206"}
-    ]
-  },
-  {
-    "category": "R SPECIAL(Discard)",
-    "items": [
-      { "name": "Spa(idk what its doing here)", "id": "9125634964"}
-    ]
-  },
-  {
-    "category": "Ultimate",
-    "items": [
-      { "name": "Awk", "id": "114379547049860"}
-    ]
-  },
-  {
-    "category": "Arson",
-    "items": [
-      { "name": "GasolineBurst", "id": "121940982680472"}
-    ]
-  },
-  {
-    "category": "Big Moves",
-    "items": [
-      { "name": "Truckhorn(start 0.15 end 1)", "id": "115128547715948"},
-      { "name": "TruckHit (0.2 start)", "id": "9120270688"}
-    ]
-  },
-  {
-    "category": "Mayhem",
-    "items": [
-      { "name": "Start", "id": "98547001406564"},
-      { "name": "Heal", "id": "94308685887450"}
-    ]
-  },
-  {
-    "category": "Road Rage",
-    "items": [
-      { "name": "CarStart", "id": "107352599317355"},
-      { "name": "CarLoop", "id": "134735351544907"},
-      { "name": "Hit1", "id": "125341343783543"},
-      { "name": "Hit3", "id": "72864381464861"}
-    ]
-  },
-  {
-    "category": "Toji:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Special",
-    "items": [
-      { "name": "COATMUnequip", "id": "127112282803918"},
-      { "name": "SSKUnequip", "id": "130248056283068"},
-      { "name": "ISOHEquip", "id": "115476780638803"},
-      { "name": "SSKEquip", "id": "139428688216066"},
-      { "name": "COATEquip", "id": "89070610688358"},
-      { "name": "Laugh1", "id": "104557215406040"},
-      { "name": "Laugh2", "id": "88485969771501"}
-    ]
-  },
-  {
-    "category": "SSK",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "CHASE",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Flourish",
-    "items": [
-      { "name": "Start(1.2x)", "id": "75568730718168"},
-      { "name": "SlowMo", "id": "89283958310266"}
-    ]
-  },
-  {
-    "category": "R:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Block:",
-    "items": [
-      { "name": "AnkleCutterHit", "id": "132826787704625"}
-    ]
-  },
-  {
-    "category": "Debilitate",
-    "items": [
-      { "name": "Start", "id": "107147008159658"},
-      { "name": "Trip", "id": "116070235847840"},
-      { "name": "Slash1", "id": "99248455065246"},
-      { "name": "Dash", "id": "133708429285833"},
-      { "name": "Slash2", "id": "71930237975412"},
-      { "name": "Hit1", "id": "89478534152230"},
-      { "name": "Slash3", "id": "107931593574742"},
-      { "name": "Hit2", "id": "102168207192502"}
-    ]
-  },
-  {
-    "category": "ISOH",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Transcend",
-    "items": [
-      { "name": "Start", "id": "114267457157800"},
-      { "name": "Dash", "id": "116664739805879"}
-    ]
-  },
-  {
-    "category": "Rupture",
-    "items": [
-      { "name": "Dash", "id": "78259993877904"},
-      { "name": "Whoosh1", "id": "119885130488377"},
-      { "name": "Whoosh2", "id": "73273618030400"},
-      { "name": "Hit1", "id": "109399693261044"},
-      { "name": "Hit2", "id": "100730600502710"}
-    ]
-  },
-  {
-    "category": "CHASE",
-    "items": [
-      { "name": "Hit1", "id": "73369470591089"}
-    ]
-  },
-  {
-    "category": "COATM",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Lasso",
-    "items": [
-      { "name": "Start", "id": "125792635858601"},
-      { "name": "Hit", "id": "97289343593520"},
-      { "name": "Pull", "id": "100819187131883"}
-    ]
-  },
-  {
-    "category": "Whiplash",
-    "items": [
-      { "name": "Start", "id": "77384807133330"},
-      { "name": "Hit", "id": "118987028493099"},
-      { "name": "Spin(1.2 Start)", "id": "71123321993046"}
-    ]
-  },
-  {
-    "category": "CHASE",
-    "items": [
-      { "name": "Chase", "id": "70537239906273"}
-    ]
-  },
-  {
-    "category": "Locust Guy:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Clever:",
-    "items": [
-      { "name": "FourArmed", "id": "80668615055821"}
-    ]
-  },
-  {
-    "category": "Black Mucus:",
-    "items": [
-      { "name": "Use", "id": "113347338503767"},
-      { "name": "Fire", "id": "100827769870979"},
-      { "name": "Explode", "id": "78710776102497"}
-    ]
-  },
-  {
-    "category": "Crushing Jaws:",
-    "items": [
-      { "name": "Bite1", "id": "116622642632294"},
-      { "name": "Bite2", "id": "76763256436030"},
-      { "name": "Bite3", "id": "95015102526752"},
-      { "name": "BiteFinisher", "id": "4459570664"},
-      { "name": "Hit", "id": "75618749388830"},
-      { "name": "Throw", "id": "97479273744599"},
-      { "name": "Slam", "id": "123322530943923"}
-    ]
-  },
-  {
-    "category": "Wing Throw:",
-    "items": [
-      { "name": "Flight", "id": "9114876115"}
-    ]
-  },
-  {
-    "category": "Special:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Awakening:",
-    "items": [
-      { "name": "Victory", "id": "102259199317446"}
-    ]
-  },
-  {
-    "category": "Yuki:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Garuda Rebound:",
-    "items": [
-      { "name": "Startup", "id": "94830582667262"},
-      { "name": "Bounce", "id": "140210011421911"},
-      { "name": "Charged", "id": "12482038747864"},
-      { "name": "Slow", "id": "93528549345434"},
-      { "name": "Punch", "id": "91677916810574"},
-      { "name": "Return", "id": "124116283788613"}
-    ]
-  },
-  {
-    "category": "Rising Rage:",
-    "items": [
-      { "name": "Startup", "id": "83066231638545"},
-      { "name": "ChargeFail (variant)", "id": "130483916115974"},
-      { "name": "Swing", "id": "114235921050731"},
-      { "name": "Hit", "id": "72214797814045"},
-      { "name": "Charge", "id": "126216905119949"}
-    ]
-  },
-  {
-    "category": "Mass Breaker:",
-    "items": [
-      { "name": "Start", "id": "115575205427140"},
-      { "name": "Miss", "id": "105475201107176"},
-      { "name": "Hit2", "id": "75089222303073"}
-    ]
-  },
-  {
-    "category": "Garuda Stab:",
-    "items": [
-      { "name": "Startup2", "id": "9113837941"},
-      { "name": "Stab", "id": "137783275962038"}
-    ]
-  },
-  {
-    "category": "Charge:",
-    "items": [
-      { "name": "WhipFlyBack", "id": "104413303615093"},
-      { "name": "FirstWhip", "id": "108271854301469"},
-      { "name": "SecondWhip", "id": "76311359826097"}
-    ]
-  },
-  {
-    "category": "Awakening:",
-    "items": [
-      { "name": "Scream", "id": "17309157540"},
-      { "name": "Grab", "id": "131800911231116"},
-      { "name": "GrabOST", "id": "15048731914"},
-      { "name": "Start", "id": "137050048462822"},
-      { "name": "Finish", "id": "75191661535842"},
-      { "name": "Hole", "id": "73828252330994"}
-    ]
-  },
-  {
-    "category": "Special:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Charles (Mangaka):",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Despair:",
-    "items": [
-      { "name": "Startup", "id": "107284905728635"},
-      { "name": "Spin", "id": "102170331317268"},
-      { "name": "Swing", "id": "98574727138893"}
-    ]
-  },
-  {
-    "category": "mix of m1s",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Shut Up!:",
-    "items": [
-      { "name": "Swing", "id": "128854350040211"},
-      { "name": "Stab", "id": "134654946718633"},
-      { "name": "Throw", "id": "123300556709057"},
-      { "name": "Hit", "id": "140443001346012"},
-      { "name": "Hit2", "id": "104974135649084"}
-    ]
-  },
-  {
-    "category": "Air:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Eye Catching:",
-    "items": [
-      { "name": "Hit", "id": "125025280611426"}
-    ]
-  },
-  {
-    "category": "Sacrilege:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Awakening:",
-    "items": [
-      { "name": "UltStart", "id": "114694152385335"},
-      { "name": "Ult", "id": "135733886312570"},
-      { "name": "UltVoice", "id": "83082182015605"}
+      { "name": "Swing 1", "id": "110077886238560" },
+      { "name": "Swing 2", "id": "97328834310548" },
+      { "name": "Swing 3", "id": "121671840621180" }
     ]
   },
   {
     "category": "Haruta:",
     "items": [
-
+      { "name": "Hit 1", "id": "73369470591089" },
+      { "name": "Hit 2", "id": "129306040953825" },
+      { "name": "Hit 3", "id": "133798286166675" },
+      { "name": "Hit 4", "id": "8595974357" },
+      { "name": "StabHit 4", "id": "3932142219" },
+      { "name": "Swing 1", "id": "94221495279664" },
+      { "name": "Swing 2", "id": "111701118737902" },
+      { "name": "Swing 3", "id": "121592312107730" },
+      { "name": "Swing 4", "id": "117243892822517" }
     ]
   },
   {
-    "category": "Miracles:",
+    "category": "Toji - SSK:",
     "items": [
-      { "name": "Gain(1.05x)", "id": "135375336346189"},
-      { "name": "Lose(0.92x)", "id": "106582622347034"}
+      { "name": "Hit 1", "id": "136664308377432" },
+      { "name": "Hit 2", "id": "72615536739576" },
+      { "name": "Hit 3", "id": "107646103722641" },
+      { "name": "HitDown", "id": "131068030211196" },
+      { "name": "HitUp", "id": "131068030211196" },
+      { "name": "Swing 1", "id": "91707076522300" },
+      { "name": "Swing 2", "id": "130240353047377" },
+      { "name": "Swing 3", "id": "114366755251105" },
+      { "name": "SwingDown", "id": "91310475777082" },
+      { "name": "SwingUp", "id": "132347495224618" }
     ]
   },
   {
-    "category": "Ambush:",
+    "category": "Toji - ISOH:",
     "items": [
-      { "name": "AmbushSwing", "id": "75682608773801"},
-      { "name": "AmbushHit", "id": "130435802660891"}
+      { "name": "Hit 1", "id": "116329900402844" },
+      { "name": "Hit 2", "id": "125393950010036" },
+      { "name": "Hit 3", "id": "137059712034234" },
+      { "name": "Hit 4", "id": "8595974357" },
+      { "name": "HitDown", "id": "116329900402844" },
+      { "name": "HitDown (Alt):  (1.03x)", "id": "3932142219" },
+      { "name": "Swing 1", "id": "137767596313668" },
+      { "name": "Swing 2", "id": "93238755693569" },
+      { "name": "Swing 3", "id": "97154673671077" },
+      { "name": "Swing 4:  (1.1x)", "id": "4571259077" },
+      { "name": "SwingDown", "id": "97245884820407" }
     ]
   },
   {
-    "category": "Ragdoll:",
+    "category": "Toji - COATM:",
     "items": [
-      { "name": "Backstab", "id": "98104546054574"}
+      { "name": "Hit 1", "id": "106007264513838" },
+      { "name": "Hit 2", "id": "103756919421323" },
+      { "name": "Hit 3", "id": "130283321414085" },
+      { "name": "Hit 4", "id": "74064205677086" },
+      { "name": "HitUp", "id": "110928907901290" },
+      { "name": "Swing 1", "id": "107331771832217" },
+      { "name": "Swing 2", "id": "135708339554892" },
+      { "name": "Swing 3", "id": "79903204197366" },
+      { "name": "Swing 4", "id": "90372397243600" },
+      { "name": "SwingUp", "id": "132256040939981" }
     ]
   },
   {
-    "category": "Backstab:",
+    "category": "Nanami:",
     "items": [
-      { "name": "FrontHit", "id": "88483086994779"},
-      { "name": "BackHit", "id": "80957966391322"}
+      { "name": "Hit 1", "id": "91344226850535" },
+      { "name": "Hit 2", "id": "91019449442779" },
+      { "name": "Hit 3", "id": "139826126503063" },
+      { "name": "Hit 4", "id": "135674501661535" },
+      { "name": "Up", "id": "116816804360404" }
     ]
   },
   {
-    "category": "Trip:",
+    "category": "Yuta (Goat) - Old:",
     "items": [
-      { "name": "Trip2", "id": "18782451032"}
+      { "name": "Hit 1", "id": "88685272276380" },
+      { "name": "Hit 2", "id": "83770717073727" },
+      { "name": "Hit 3", "id": "74317472561001" },
+      { "name": "Swing 1", "id": "96045121549069" },
+      { "name": "Swing 2", "id": "122411333696591" },
+      { "name": "Swing 3", "id": "115274191208556" },
+      { "name": "Swing 4", "id": "4571259077" }
     ]
   },
   {
-    "category": "Cheap Shot:",
+    "category": "Yuta (Goat) - New:",
     "items": [
-      { "name": "SwordThrow", "id": "96689127096230"},
-      { "name": "SwordSpin", "id": "109830368249561"}
+      { "name": "Hit 1", "id": "85608110116893" },
+      { "name": "Hit 2", "id": "71064172624438" },
+      { "name": "Hit 3", "id": "119908133360580" },
+      { "name": "Hit 4", "id": "8595974357" },
+      { "name": "HitDown", "id": "105620422413126" },
+      { "name": "HitUp", "id": "78554756765213" },
+      { "name": "MetalHit 1", "id": "113344342875514" },
+      { "name": "MetalHit 2", "id": "108742052808505" },
+      { "name": "MetalHit 3", "id": "104021116814815" },
+      { "name": "Swing 1", "id": "90045339954472" },
+      { "name": "Swing 2", "id": "101012088379497" },
+      { "name": "Swing 3", "id": "86863533715011" },
+      { "name": "Swing 4:  (speed 1.1x)", "id": "4571259077" },
+      { "name": "Swing4Sword", "id": "75487544146387" }
     ]
   },
   {
-    "category": "Dirty Play:",
+    "category": "LocustGuy:",
     "items": [
-      { "name": "Wave", "id": "80175764312984"},
-      { "name": "Catch", "id": "118484407389443"}
+      { "name": "Punch (3rd M1)", "id": "106685608076122" },
+      { "name": "Slash", "id": "6881026094" }
     ]
   },
   {
-    "category": "Ankle Cutter:",
+    "category": "Charles (Mangaka):",
     "items": [
-
+      { "name": "Hit 1", "id": "94107281648467" },
+      { "name": "Hit 2", "id": "103563218704266" },
+      { "name": "Hit 3", "id": "103563218704266" },
+      { "name": "Hit 4", "id": "8595974357" }
     ]
   },
   {
-    "category": "High Time:",
-    "items": [
-      { "name": "Hightime", "id": "77439795464226"}
-    ]
+    "category": "Mahito - Blade:",
+    "items": [{ "name": "Hit 1, 2, 3, 4", "id": "6603295565" }]
   },
   {
-    "category": "Jawbreaker:",
+    "category": "Mahito - Club:",
     "items": [
-      { "name": "JawBreaker", "id": "94680472414828"}
+      { "name": "Hit 1", "id": "5507815764" },
+      { "name": "Hit 2", "id": "5507830815" },
+      { "name": "Hit 3", "id": "5507829691" },
+      { "name": "Hit 4", "id": "5507830449" }
     ]
   },
   {
     "category": "Meimei:",
     "items": [
-
+      { "name": "Hit 1", "id": "133341853236210" },
+      { "name": "Hit 2", "id": "125024159587132" },
+      { "name": "Hit 3", "id": "136328533963688" },
+      { "name": "Hit 4", "id": "139804351541539" },
+      { "name": "HitDown", "id": "137270477988121" },
+      { "name": "HitUp", "id": "72070015028896" },
+      { "name": "Swing 1", "id": "97397807195262" },
+      { "name": "Swing 2", "id": "125022411565210" },
+      { "name": "Swing 3", "id": "77024899974007" },
+      { "name": "Swing 4", "id": "111349415856272" },
+      { "name": "SwingDown", "id": "97522655138696" },
+      { "name": "SwingUp", "id": "79800397833188" }
     ]
   },
   {
-    "category": "Updraft:",
+    "category": "Mahoraga:",
     "items": [
-      { "name": "Slash(0.1 start)", "id": "102930929366058"},
-      { "name": "Hit", "id": "79423034421628"}
+      { "name": "Hit 1", "id": "3932145123" },
+      { "name": "Hit 2", "id": "3932145654" },
+      { "name": "Hit 3", "id": "3848125583" },
+      { "name": "Hit 4", "id": "8595974357" }
     ]
   },
   {
-    "category": "Circling:",
+    "category": "Kurouroshi:",
     "items": [
-      { "name": "AirSlash", "id": "119142203253321"},
-      { "name": "Charge1", "id": "96429366234284"},
-      { "name": "Charge2", "id": "93758496042865"},
-      { "name": "FinisherHit", "id": "71283069341606"},
-      { "name": "FinisherSlash", "id": "107240505684079"},
-      { "name": "FinisherWoosh", "id": "133644222097997"},
-      { "name": "Hit1", "id": "79490575410915"},
-      { "name": "Hit2", "id": "83282493896478"},
-      { "name": "Slash1", "id": "72700191895039"},
-      { "name": "Slash2", "id": "129555200163898"},
-      { "name": "Start", "id": "117215651521928"}
+      { "name": "Hit 1", "id": "79820354186531" },
+      { "name": "Hit 2", "id": "125485263588435" },
+      { "name": "Hit 3", "id": "106665047526422" },
+      { "name": "Swing 1", "id": "130832989916480" },
+      { "name": "Swing 3", "id": "140347479317758" }
     ]
   },
   {
-    "category": "Gliding:",
+    "category": "CHARACTERS",
+    "items": []
+  },
+  {
+    "category": "Gojo:",
+    "items": []
+  },
+  {
+    "category": "Awakening:",
     "items": [
-      { "name": "FallHit", "id": "99243622771297"},
-      { "name": "Impact", "id": "107260062344288"},
-      { "name": "Slash1", "id": "78400218029025"},
-      { "name": "Slash2", "id": "120697290435030"},
-      { "name": "Slash3", "id": "99519848911330"},
-      { "name": "SpinHit1", "id": "140010761148859"},
-      { "name": "SpinHit2", "id": "119754485666227"},
-      { "name": "Start", "id": "73914060900348"}
+      { "name": "BlindGrab", "id": "3929467888" },
+      { "name": "BlindsOff", "id": "4458760518" },
+      { "name": "FistSlam", "id": "9066673412" }
     ]
   },
   {
-    "category": "Murmurate:",
+    "category": "Domain:",
     "items": [
-      { "name": "AxeThrow", "id": "134502721603797"},
-      { "name": "AxeSpin", "id": "119173276613424"},
-      { "name": "AxeCatch", "id": "111347810430996"}
+      { "name": "Domain", "id": "7260423115" },
+      { "name": "DomainOpen", "id": "3059775781" },
+      { "name": "InfiniteVoid", "id": "15171602676" },
+      { "name": "Music", "id": "16071901783" },
+      { "name": "Shatter", "id": "6737581507" },
+      { "name": "Voice", "id": "6667923288" }
     ]
   },
   {
-    "category": "Bird Control:",
+    "category": "Domain 0.2:",
     "items": [
-      { "name": "CrowEye", "id": "87021710886866"},
-      { "name": "Fly", "id": "79225972873710"},
-      { "name": "Grab", "id": "79048435945491"},
-      { "name": "Hit", "id": "94132201322663"},
-      { "name": "Impact", "id": "72894267845813"}
+      { "name": "Barrage", "id": "127027345708590" },
+      { "name": "Boost 1", "id": "93070893390347" },
+      { "name": "Boost 2", "id": "126837281119039" },
+      { "name": "Breathe", "id": "82179939991290" },
+      { "name": "Hit 1", "id": "130525286637724" },
+      { "name": "Hit 2", "id": "94234054127236" },
+      { "name": "Hit 3", "id": "108671308229639" },
+      { "name": "Music", "id": "16071901783" },
+      { "name": "ShortDomain 2", "id": "77956271026948" },
+      { "name": "ShortDomain 3", "id": "86891100502580" },
+      { "name": "ShortOpen", "id": "111507747920000" },
+      { "name": "Slowdown", "id": "76523688182264" },
+      { "name": "Startup", "id": "135405966044594" }
     ]
   },
   {
-    "category": "Crow sounds:",
+    "category": "Face Crush:",
     "items": [
-      { "name": "Caw1", "id": "9118066963"},
-      { "name": "Caw2", "id": "9118066964"},
-      { "name": "Caw3", "id": "9118066302"},
-      { "name": "Mad1", "id": "6324425941"},
-      { "name": "Mad2 (speed 0.5 start 0.2)", "id": "89659350030351"}
+      { "name": "DragThrow", "id": "82926856324306" },
+      { "name": "TeleportDrag", "id": "93186173642807" }
     ]
   },
   {
-    "category": "Misc:",
+    "category": "Finisher:",
     "items": [
-      { "name": "Crush", "id": "115544964121243"},
-      { "name": "Fall", "id": "73946250167893"},
-      { "name": "Flock", "id": "74218342289851"}
+      { "name": "BlackFlash (Last Hit)", "id": "17520297840" },
+      { "name": "BlackFlashSparks", "id": "12764933067" },
+      { "name": "BlackFlashSparks 2", "id": "9114314398" }
     ]
   },
   {
-    "category": "Kurouroshi",
+    "category": "Hollow Nuke:",
     "items": [
-
+      { "name": "Dash", "id": "3929467229" },
+      { "name": "Explode", "id": "7602599324" },
+      { "name": "MaxCharge", "id": "4299624634" },
+      { "name": "Music 2", "id": "14457960806" },
+      { "name": "Smash", "id": "4776197442" },
+      { "name": "Summon", "id": "4858918400" }
     ]
   },
   {
-    "category": "Festering Strikes",
+    "category": "Hollow Purple:",
     "items": [
-      { "name": "Swing1", "id": "93286266865153"},
-      { "name": "Swing2", "id": "104907904159399"},
-      { "name": "Swing3", "id": "106311045947290"},
-      { "name": "PunchSwing1", "id": "88980176364383"},
-      { "name": "PunchSwing2", "id": "81109554460735"},
-      { "name": "PunchSwing3", "id": "99060595035893"},
-      { "name": "Hit1", "id": "116242006916525"},
-      { "name": "Hit2", "id": "98493239356787"},
-      { "name": "Hit3", "id": "101346445611474"},
-      { "name": "FinalHit1", "id": "99724696924791"},
-      { "name": "FinalHit2", "id": "85421364144658"},
-      { "name": "Throw", "id": "133398263235788"}
+      { "name": "Hit", "id": "698224146" },
+      { "name": "Merge", "id": "17018019870" },
+      { "name": "Music", "id": "14326861262" },
+      { "name": "Snap", "id": "15075475525" }
     ]
   },
   {
-    "category": "Detach",
+    "category": "Lapse Blue:",
     "items": [
-      { "name": "Detach", "id": "109029348910711"},
-      { "name": "Hit", "id": "137501745215626"},
-      { "name": "Reattach", "id": "135978563187719"},
-      { "name": "WallHit", "id": "93140879342737"}
+      { "name": "Grab:  (0.2 start)", "id": "9105467029" },
+      { "name": "Infinity", "id": "9066732918" },
+      { "name": "LapseBluePull:  (.75x)", "id": "411286671" }
     ]
   },
   {
-    "category": "Chokehold",
+    "category": "Lapse Blue Max:",
     "items": [
-      { "name": "Start", "id": "90805933413832"},
-      { "name": "CleaveGrab", "id": "104198667495225"},
-      { "name": "CleaveHit1", "id": "109402680359235"},
-      { "name": "CleaveHit2", "id": "108072576247551"},
-      { "name": "PunchGrab", "id": "113019008368244"},
-      { "name": "PunchHit1", "id": "112347897421173"},
-      { "name": "PunchHit2", "id": "117318006773809"}
+      { "name": "Absorb", "id": "4299623070" },
+      { "name": "Explode (Finisher)", "id": "2227416952" },
+      { "name": "Grab", "id": "9105467029" },
+      { "name": "Wind", "id": "9056932358" }
     ]
   },
   {
-    "category": "Roach Swarm",
+    "category": "Rapid Punches:",
     "items": [
-      { "name": "Swarm1", "id": "74666116625885"},
-      { "name": "Swarm2", "id": "75559353370329"},
-      { "name": "SwarmFollowup", "id": "79232669620094"},
-      { "name": "SwarmFollowupWoosh", "id": "70700553092129"},
-      { "name": "Explosion", "id": "86411356240367"},
-      { "name": "Hit", "id": "93651725220212"}
+      { "name": "BlackflashHit:  (1.5x)", "id": "12764933067" },
+      { "name": "Punch Hit", "id": "8595975878" }
     ]
   },
   {
-    "category": "Earthen Insect Trance",
+    "category": "Reversal Red:",
     "items": [
-      { "name": "Start", "id": "72746768653220"},
-      { "name": "BugAppear", "id": "96413924453295"},
-      { "name": "BugDisappear", "id": "127107526984301"},
-      { "name": "FlyLoop", "id": "101147988114470"},
-      { "name": "Screen", "id": "131607143679266"}
+      { "name": "AKA (Variant)", "id": "79055523886516" },
+      { "name": "Explode:  (1.4x)", "id": "3059775624" },
+      { "name": "Throw", "id": "154787303" },
+      { "name": "Wind:  (1.2x)", "id": "6006851551" }
     ]
   },
   {
-    "category": "Tick",
+    "category": "Reversal Red Max:",
     "items": [
-      { "name": "Tick1", "id": "131578725133089"},
-      { "name": "Tick2", "id": "78365892014897"},
-      { "name": "Tick3", "id": "74362920031076"}
-    ]
-  },
-  {
-    "category": "Parthenogenesis",
-    "items": [
-      { "name": "Startup", "id": "140489322474010"},
-      { "name": "Explode", "id": "72012026236266"},
-      { "name": "Explode2", "id": "106970207163140"}
-    ]
-  },
-  {
-    "category": "Bugnado",
-    "items": [
-      { "name": "Start", "id": "113266643332344"},
-      { "name": "Explosion", "id": "70550841608303"},
-      { "name": "Tornado", "id": "82589163918117"}
-    ]
-  },
-  {
-    "category": "EXTRA",
-    "items": [
-      { "name": "StartInvade", "id": "106428537939718"},
-      { "name": "Hatch", "id": "84206413372567"},
-      { "name": "EatStart", "id": "73225130279309"},
-      { "name": "Egg1", "id": "99300073151078"},
-      { "name": "Egg2", "id": "116964825206058"},
-      { "name": "Egg3", "id": "86783201350495"},
-      { "name": "Egg4", "id": "72909343949477"}
-    ]
-  },
-  {
-    "category": "Takako Uro/Sky Assassin:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Blind Rage:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "(Temper)",
-    "items": [
-      { "name": "Swing1", "id": "119543162312906"},
-      { "name": "Swing2", "id": "102318601910197"}
-    ]
-  },
-  {
-    "category": "(Normal)",
-    "items": [
-      { "name": "Swing3(normal)", "id": "129081570292387"},
-      { "name": "Fly", "id": "72880483019101"},
-      { "name": "Throw", "id": "120706760824134"}
-    ]
-  },
-  {
-    "category": "Sky Distortion:",
-    "items": [
-      { "name": "Throw", "id": "113748500437243"}
-    ]
-  },
-  {
-    "category": "Turbulence",
-    "items": [
-      { "name": "Start", "id": "116466537239343"}
-    ]
-  },
-  {
-    "category": "AIR",
-    "items": [
-      { "name": "Kick", "id": "111041349226136"},
-      { "name": "Flip", "id": "83176431614071"},
-      { "name": "Burst", "id": "97495017892553"}
-    ]
-  },
-  {
-    "category": "Thin Ice Breaker:",
-    "items": [
-      { "name": "Crack", "id": "110205767230561"},
-      { "name": "Impact(0.9x start 0.1)", "id": "110825030672837"},
-      { "name": "Crack2", "id": "97374948075214"},
-      { "name": "Die(Voiceline)", "id": "129058536378584"},
-      { "name": "Explode", "id": "105792362821593"}
-    ]
-  },
-  {
-    "category": "NEW",
-    "items": [
-      { "name": "Start", "id": "79108121677113"},
-      { "name": "Impact", "id": "85908427155450"},
-      { "name": "Crack", "id": "126311271304428"},
-      { "name": "Explode", "id": "114718217957373"}
-    ]
-  },
-  {
-    "category": "ARE YOU THAT AFRAID?",
-    "items": [
-      { "name": "Voice(put 2 SFX node)", "id": "107283239051825"},
-      { "name": "Start", "id": "18265315478"},
-      { "name": "Break", "id": "132457128699700"}
-    ]
-  },
-  {
-    "category": "NEW",
-    "items": [
-      { "name": "Ult", "id": "122256072747876"}
-    ]
-  },
-  {
-    "category": "THIN ICE BREAKER BIG:",
-    "items": [
-      { "name": "Voice", "id": "82449568099992"},
-      { "name": "Voice2", "id": "128241049474311"}
-    ]
-  },
-  {
-    "category": "0.5 wait",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "0.5 wait",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "NEW",
-    "items": [
-      { "name": "Fly", "id": "75844289662156"}
-    ]
-  },
-  {
-    "category": "2 Wait",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Heian Sukuna:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Strong Dismantle:",
-    "items": [
-      { "name": "Start", "id": "70482785888704"},
-      { "name": "Fire", "id": "125288142627715"},
-      { "name": "Hit", "id": "74232847084175"}
-    ]
-  },
-  {
-    "category": "Chant1:",
-    "items": [
-      { "name": "Dismantle1 (Kai Voice)", "id": "134011003057260"}
-    ]
-  },
-  {
-    "category": "Chant2:",
-    "items": [
-      { "name": "Slashes2", "id": "135309023186303"},
-      { "name": "Dismantle2", "id": "97581017049145"}
-    ]
-  },
-  {
-    "category": "Chant3:",
-    "items": [
-      { "name": "Dismantle3", "id": "115955384025484"},
-      { "name": "FireWCS", "id": "4299584756"}
-    ]
-  },
-  {
-    "category": "Chant4",
-    "items": [
-      { "name": "Charge", "id": "4299626748"},
-      { "name": "Owarida", "id": "124265527510765"}
-    ]
-  },
-  {
-    "category": "Open Furnace:",
-    "items": [
-      { "name": "Voice", "id": "100843467610521"},
-      { "name": "FugaVoice", "id": "78637547122675"},
-      { "name": "Shockwave", "id": "5447233442"}
-    ]
-  },
-  {
-    "category": "Cleave Rush:",
-    "items": [
-      { "name": "CleaveStart", "id": "109660701821480"},
-      { "name": "Stance", "id": "9118612065"},
-      { "name": "Stance2", "id": "17725419392"},
-      { "name": "CleaveVoice", "id": "97960256382964"},
-      { "name": "CleaveVoice2", "id": "77732395767858"}
-    ]
-  },
-  {
-    "category": "Kamutoke:",
-    "items": [
-      { "name": "Equip", "id": "6605239584"},
-      { "name": "Equip2", "id": "3744393890"},
-      { "name": "1", "id": "3750993658"},
-      { "name": "2", "id": "4299587602"},
-      { "name": "3", "id": "4299513168"},
-      { "name": "4", "id": "4776302225"}
-    ]
-  },
-  {
-    "category": "Shrine:",
-    "items": [
-      { "name": "Voice", "id": "130807317538504"},
-      { "name": "UhohStart", "id": "252289753"},
-      { "name": "Music", "id": "83360856832970"},
-      { "name": "Voice2", "id": "133077835308960"},
-      { "name": "Voice3", "id": "124012721234128"}
-    ]
-  },
-  {
-    "category": "Goku:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Kamehameha:",
-    "items": [
-      { "name": "Use", "id": "128138421943286"}
-    ]
-  },
-  {
-    "category": "Staff Uppercut:",
-    "items": [
-      { "name": "Swing", "id": "113917760201943"},
-      { "name": "Hit", "id": "136281286882999"}
-    ]
-  },
-  {
-    "category": "Staff Extend:",
-    "items": [
-      { "name": "Swing", "id": "84803863795019"},
-      { "name": "Hit", "id": "132043726972669"}
-    ]
-  },
-  {
-    "category": "Ki Spam:",
-    "items": [
-      { "name": "ShootKi", "id": "136181939400388"},
-      { "name": "ExplodeKi (miss)", "id": "78258660213953"},
-      { "name": "HitKi", "id": "73984021575636"}
-    ]
-  },
-  {
-    "category": "Ultimate:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "JSD Chara:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Misc:",
-    "items": [
-
-    ]
-  },
-  {
-    "category": "Dashes:",
-    "items": [
-      { "name": "1", "id": "92870369637296"},
-      { "name": "2", "id": "133205097862880"}
-    ]
-  },
-  {
-    "category": "M1S:",
-    "items": [
-      { "name": "Hit1", "id": "92660735965001"},
-      { "name": "Hit2", "id": "103376351068703"},
-      { "name": "Hit3", "id": "122604454724442"},
-      { "name": "Hit4", "id": "108932851477523"},
-      { "name": "Down", "id": "73223862105514"},
-      { "name": "Up", "id": "124704505278190"},
-      { "name": "Swing", "id": "116055107185271"}
-    ]
-  },
-  {
-    "category": "Onslaught:",
-    "items": [
-      { "name": "Windup", "id": "112334421250960"},
-      { "name": "Whooshes", "id": "109750891566279"},
-      { "name": "Hit2", "id": "92242615253671"},
-      { "name": "Hit3", "id": "115238316257902"},
-      { "name": "Hit4", "id": "83252903812674"},
-      { "name": "Hit5", "id": "118008236689924"},
-      { "name": "Hit6", "id": "137296633918555"},
-      { "name": "Hit7", "id": "79492597332929"},
-      { "name": "Hit8", "id": "102503367678078"},
-      { "name": "LastHit", "id": "129425371797564"}
-    ]
-  },
-  {
-    "category": "Air:",
-    "items": [
-      { "name": "WindupSFX", "id": "71886127750084"},
-      { "name": "HitSFX", "id": "92646954276141"}
-    ]
-  },
-  {
-    "category": "Lethal Wound:",
-    "items": [
-      { "name": "Windup", "id": "136647946051022"},
-      { "name": "Getup", "id": "72356309866561"},
-      { "name": "Hit (1.6 speed)", "id": "112190329411296"},
-      { "name": "Finisher", "id": "102087818349417"}
-    ]
-  },
-  {
-    "category": "Blood Mary:",
-    "items": [
-      { "name": "WindupSFX", "id": "125221767118801"},
-      { "name": "Dropkick", "id": "135803259895374"},
-      { "name": "ConnectSFX", "id": "84000702645054"}
-    ]
-  },
-  {
-    "category": "Fight:",
-    "items": [
-      { "name": "Startup", "id": "133706660487150"},
-      { "name": "HitSFX", "id": "102530149417103"},
-      { "name": "SuccessHitSFX", "id": "95100057721788"},
-      { "name": "MissHit", "id": "92658796918459"},
-      { "name": "FINISHER", "id": "100996505267797"}
+      { "name": "Aim", "id": "16773286492" },
+      { "name": "BlackFlash", "id": "17520297840" },
+      { "name": "Explode (Red Ball Hit)", "id": "3059775624" },
+      { "name": "Hit 3", "id": "8595975458" },
+      { "name": "MaxCharge", "id": "16828657609" },
+      { "name": "MaxFire", "id": "16828657180" },
+      { "name": "Remember Music", "id": "17284219852" }
     ]
   },
   {
     "category": "Special:",
     "items": [
-      { "name": "Hit SFX", "id": "77456429238350"},
-      { "name": "Flourish", "id": "106302903900436"}
+      { "name": "GlassBreak", "id": "6737581315" },
+      { "name": "TeleportWindup", "id": "9118159096" }
+    ]
+  },
+  {
+    "category": "Twofold Kick:",
+    "items": [
+      { "name": "Hit 1", "id": "4086172909" },
+      { "name": "Hit 2", "id": "7515452875" },
+      { "name": "Swing 1", "id": "3755637186" },
+      { "name": "Swing 2", "id": "3755636992" }
+    ]
+  },
+  {
+    "category": "Yuji / Sugoona:",
+    "items": []
+  },
+  {
+    "category": "Aerial:",
+    "items": [
+      { "name": "GroundImpact", "id": "7093763783" },
+      { "name": "Rush:  (1.1x)", "id": "3084314259" },
+      { "name": "Spin", "id": "8120249833" }
     ]
   },
   {
     "category": "Awakening:",
     "items": [
-      { "name": "Music", "id": "128475093365422"},
-      { "name": "SFX", "id": "91237555203708"}
+      { "name": "Arrow", "id": "7278163473" },
+      { "name": "BlindsOff", "id": "4458760518" },
+      { "name": "Switch", "id": "15675012262" }
     ]
   },
   {
-    "category": "Cursed Remedy:",
+    "category": "Black Flash:",
     "items": [
-      { "name": "StartupSFX", "id": "100705684685259"},
-      { "name": "HitSFX", "id": "83588770043956"},
-      { "name": "Finisher", "id": "89994315153050"}
+      { "name": "BlackFlashHit:  (1.5x)", "id": "12764933067" },
+      { "name": "BlackFlashSparks", "id": "9114314398" },
+      { "name": "PerfectHit (Black Flash Chain)", "id": "112426502291350" }
     ]
   },
   {
-    "category": "Reset:",
+    "category": "Black Flash - 4th:",
     "items": [
-      { "name": "Main", "id": "111151680989224"},
-      { "name": "Second 1", "id": "1112954360180261"},
-      { "name": "Second 2", "id": "100501096830709"}
+      { "name": "BlackFlash", "id": "9114314398" },
+      { "name": "BlackFlashHit:  (1.5x)", "id": "12764933067" },
+      { "name": "BlackFlashSparks", "id": "12764933067" },
+      { "name": "Music", "id": "93167187278849" },
+      { "name": "WindUp", "id": "102672006215074" }
+    ]
+  },
+  {
+    "category": "Black Flash - Finisher:",
+    "items": [
+      { "name": "BlackFlashHit", "id": "12764933067" },
+      { "name": "Voice (Kokusen)", "id": "12761286504" }
+    ]
+  },
+  {
+    "category": "Crushing Blow:",
+    "items": [
+      { "name": "Crack", "id": "4403634269" },
+      { "name": "Fist", "id": "4571259077" },
+      { "name": "GroundImpact", "id": "7093763783" },
+      { "name": "Hit (Parallel):  (1.25x)", "id": "7307838125" },
+      { "name": "Hit (Alt)", "id": "9118614717" }
+    ]
+  },
+  {
+    "category": "Cursed Strikes:",
+    "items": [
+      { "name": "FrontSlide:  (1.1x)", "id": "3084314259" },
+      { "name": "Hit", "id": "16773286330" },
+      { "name": "Startup", "id": "16773286492" }
+    ]
+  },
+  {
+    "category": "Dismantle:",
+    "items": [
+      { "name": "FinishSlash", "id": "9119749145" },
+      { "name": "Slash:  (1.5x)", "id": "935843979" },
+      { "name": "Spin (Air Variant)", "id": "8120249833" }
+    ]
+  },
+  {
+    "category": "Divergent Fist:",
+    "items": [
+      { "name": "Crack", "id": "4403634269" },
+      { "name": "Divergent:  (1.5x)", "id": "5795505380" },
+      { "name": "DivergentHit", "id": "7515452875" },
+      { "name": "Swing", "id": "4059009185" }
+    ]
+  },
+  {
+    "category": "Manji Kick:",
+    "items": [
+      { "name": "Dodge", "id": "6470740758" },
+      { "name": "Slam", "id": "9113504593" },
+      { "name": "Startup", "id": "9125615451" },
+      { "name": "Swing", "id": "9126228977" }
+    ]
+  },
+  {
+    "category": "Manji Kick - Finisher:",
+    "items": [
+      { "name": "Break", "id": "3778609188" },
+      { "name": "Crush", "id": "4307207693" },
+      { "name": "Crush 2", "id": "3848082818" },
+      { "name": "Hit 2", "id": "9118614717" },
+      { "name": "Spin", "id": "8120249833" }
+    ]
+  },
+  {
+    "category": "Open:",
+    "items": [
+      { "name": "Arrow", "id": "7278163473" },
+      { "name": "Clap", "id": "6874043782" },
+      { "name": "Explode", "id": "331888892" },
+      { "name": "FireShoot", "id": "5801273676" },
+      { "name": "Hands", "id": "1072005487" },
+      { "name": "Idle", "id": "7978653185" }
+    ]
+  },
+  {
+    "category": "Rush:",
+    "items": [
+      { "name": "GroundImpact (Mid Air)", "id": "7093763783" },
+      { "name": "Hit 1", "id": "8595975878" },
+      { "name": "Hit 2", "id": "8595975878" },
+      { "name": "Hit 4", "id": "8595975458" },
+      { "name": "Rush", "id": "3084314259" },
+      { "name": "RushBreak (Kickup)", "id": "4086172909" },
+      { "name": "RushHit", "id": "3763467977" }
+    ]
+  },
+  {
+    "category": "Shrine:",
+    "items": [
+      { "name": "Domain", "id": "7260423115" },
+      { "name": "DomainOpen", "id": "3059775781" },
+      { "name": "Music", "id": "15583493700" },
+      { "name": "Ready", "id": "8181034930" },
+      { "name": "Ring", "id": "7817336081" },
+      { "name": "Voice", "id": "7817341182" },
+      { "name": "WaterSplash", "id": "9120548819" }
+    ]
+  },
+  {
+    "category": "WCS:",
+    "items": [
+      { "name": "WorldSlash 1", "id": "17053666464" },
+      { "name": "WorldSlash 2", "id": "17053670289" },
+      { "name": "WorldSlash 3", "id": "17053667034" }
+    ]
+  },
+  {
+    "category": "Hakari:",
+    "items": []
+  },
+  {
+    "category": "Air:",
+    "items": [
+      { "name": "Charge", "id": "17046377464" },
+      { "name": "Impact", "id": "71472197762839" },
+      { "name": "Shock", "id": "120458587618994" },
+      { "name": "Speed 1", "id": "17046282310" },
+      { "name": "Swing", "id": "17168364647" }
+    ]
+  },
+  {
+    "category": "Awakening:",
+    "items": [
+      { "name": "Domain", "id": "7260423115" },
+      { "name": "DomainOpen", "id": "3059775781" },
+      { "name": "IdleDeath", "id": "7252480818" },
+      { "name": "Jackpot", "id": "6644505962" },
+      { "name": "JackpotMusic", "id": "1841443579" },
+      { "name": "Music", "id": "9039704032" },
+      { "name": "Roll", "id": "3299794881" },
+      { "name": "Travel", "id": "16943255415" },
+      { "name": "Voice", "id": "137100901601126" }
+    ]
+  },
+  {
+    "category": "Energy Surge:",
+    "items": [
+      { "name": "Dash 1", "id": "3929467229" },
+      { "name": "Dash 2", "id": "17169364965" },
+      { "name": "Hit 1", "id": "17046282624" },
+      { "name": "Hit 1 (Alt)", "id": "17169365111" },
+      { "name": "Hit 2", "id": "17169365331" },
+      { "name": "RushLaunch", "id": "9114362943" },
+      { "name": "Swag", "id": "9119122635" },
+      { "name": "Swing", "id": "17169364647" },
+      { "name": "Teleport", "id": "17169364809" }
+    ]
+  },
+  {
+    "category": "Fever Breaker:",
+    "items": [
+      { "name": "Dash", "id": "17101065425" },
+      { "name": "Hit 1", "id": "17101065020" },
+      { "name": "Hit 2", "id": "9118614717" },
+      { "name": "Slam", "id": "6324841214" },
+      { "name": "Swing", "id": "17101065238" },
+      { "name": "Swing 2", "id": "858508159" }
+    ]
+  },
+  {
+    "category": "Fever Crush:",
+    "items": [
+      { "name": "Break", "id": "3778609188" },
+      { "name": "CrushSwing:  (0.15 start)", "id": "100606314590244" },
+      { "name": "Hit 2", "id": "9118614717" },
+      { "name": "Slam 1:  (0.18 start)", "id": "9116684884" },
+      { "name": "Slam 2", "id": "6324841214" },
+      { "name": "Spawn", "id": "9125644321" },
+      { "name": "Swing 1", "id": "858508159" },
+      { "name": "Swing 2", "id": "9126228977" },
+      { "name": "Swing 3", "id": "17101065238" }
+    ]
+  },
+  {
+    "category": "Lucky Rushdown:",
+    "items": [
+      { "name": "Grab", "id": "9105467029" },
+      { "name": "Rush", "id": "3084314259" },
+      { "name": "Startup", "id": "16773286492" }
+    ]
+  },
+  {
+    "category": "Overwhelming Luck:",
+    "items": [
+      { "name": "Charge", "id": "17046377464" },
+      { "name": "Dash", "id": "17046281380" },
+      { "name": "Fist 2", "id": "3755636992" },
+      { "name": "Fist 3", "id": "3755637186" },
+      { "name": "Speed 1", "id": "17046282310" },
+      { "name": "Swing", "id": "17046505673" }
+    ]
+  },
+  {
+    "category": "Reserve Balls:",
+    "items": [
+      { "name": "Fire", "id": "9114427348" },
+      { "name": "Impact", "id": "7512928742" },
+      { "name": "Swing", "id": "4059009185" }
+    ]
+  },
+  {
+    "category": "Rough Energy:",
+    "items": [
+      { "name": "Charge", "id": "17046377464" },
+      { "name": "Hit", "id": "9118614717" },
+      { "name": "Swing", "id": "4059009185" }
+    ]
+  },
+  {
+    "category": "Shutter Doors:",
+    "items": [
+      { "name": "Divide", "id": "2227416952" },
+      { "name": "Hit", "id": "9118614717" },
+      { "name": "Slam", "id": "9116684884" },
+      { "name": "Spawn", "id": "9125644321" },
+      { "name": "Swing", "id": "858508159" }
+    ]
+  },
+  {
+    "category": "Special - Door Guard:",
+    "items": [
+      { "name": "Hit 2", "id": "9118614717" },
+      { "name": "Slam 1", "id": "9116684884" },
+      { "name": "Slam 2", "id": "6324841214" },
+      { "name": "Spawn", "id": "9125644321" },
+      { "name": "Startup", "id": "9125615451" },
+      { "name": "Swing", "id": "9126228977" }
+    ]
+  },
+  {
+    "category": "Special - Rhythm:",
+    "items": [{ "name": "Charge", "id": "17046377464" }]
+  },
+  {
+    "category": "Megumi:",
+    "items": []
+  },
+  {
+    "category": "Awakening:",
+    "items": [{ "name": "Awaken", "id": "125901185360744" }]
+  },
+  {
+    "category": "Great Serpent:",
+    "items": [
+      { "name": "Despawn 1", "id": "17513690981" },
+      { "name": "Despawn 2", "id": "17392238770" },
+      { "name": "Fly", "id": "3778630178" },
+      { "name": "Hit", "id": "17513691220" },
+      { "name": "Spawn", "id": "17513691442" },
+      { "name": "Spin", "id": "8120249833" },
+      { "name": "Start", "id": "17513691601" }
+    ]
+  },
+  {
+    "category": "Mahoraga Summon:",
+    "items": [
+      { "name": "Appear", "id": "17607885989" },
+      { "name": "Hit", "id": "17607886878" },
+      { "name": "Moving", "id": "17607887774" },
+      { "name": "Music (2 Start)", "id": "15583493700" },
+      { "name": "Start", "id": "17206057404" },
+      { "name": "Summon (Normal)", "id": "17607886466" },
+      { "name": "Summon 2 (Christmas)", "id": "9038469500" },
+      { "name": "Timer", "id": "17607887277" }
+    ]
+  },
+  {
+    "category": "Max Elephant:",
+    "items": [
+      { "name": "Despawn", "id": "17457463045" },
+      { "name": "Explode", "id": "4459572763" },
+      { "name": "Hit", "id": "4086190876" },
+      { "name": "Spawn", "id": "17457463445" },
+      { "name": "Start", "id": "17206057404" }
+    ]
+  },
+  {
+    "category": "Nue:",
+    "items": [
+      { "name": "Hit 1", "id": "17269354824" },
+      { "name": "Hit 2", "id": "3929458922" },
+      { "name": "Spawn", "id": "17269358415" }
+    ]
+  },
+  {
+    "category": "Rabbit Escape:",
+    "items": [
+      { "name": "Despawn", "id": "17206056478" },
+      { "name": "Spawn", "id": "17206057016" }
+    ]
+  },
+  {
+    "category": "Shadow Swarm:",
+    "items": [
+      { "name": "Grab", "id": "9105467029" },
+      { "name": "Rush", "id": "3084314259" },
+      { "name": "RushLaunch", "id": "9114362943" },
+      { "name": "ShadowEnter", "id": "4459057272" },
+      { "name": "ShadowLeave", "id": "17206056478" }
+    ]
+  },
+  {
+    "category": "Special:",
+    "items": [
+      { "name": "ShadowEnter", "id": "4459057272" },
+      { "name": "ShadowLeave", "id": "17206056478" }
+    ]
+  },
+  {
+    "category": "Toad:",
+    "items": [
+      { "name": "Despawn", "id": "17269355252" },
+      { "name": "Fly", "id": "17269355114" },
+      { "name": "Flyback", "id": "17269354618" },
+      { "name": "Grab", "id": "9105467029" },
+      { "name": "Hit", "id": "17269354737" },
+      { "name": "Spawn", "id": "17269355559" }
+    ]
+  },
+  {
+    "category": "Totality:",
+    "items": [
+      { "name": "Slash", "id": "17392240969" },
+      { "name": "SlashHit", "id": "3932141920" },
+      { "name": "Spawn", "id": "17392238439" }
+    ]
+  },
+  {
+    "category": "Mahoraga:",
+    "items": []
+  },
+  {
+    "category": "Adaptation:",
+    "items": [
+      { "name": "Adapt", "id": "17612867532" },
+      { "name": "AdaptGlow", "id": "3932669033" },
+      { "name": "Parry", "id": "7868507340" }
+    ]
+  },
+  {
+    "category": "Divine Pummel:",
+    "items": [
+      { "name": "Grab", "id": "9105467029" },
+      { "name": "Hit 1", "id": "8595975458" },
+      { "name": "Hit 2", "id": "8595975458" },
+      { "name": "Hit 3", "id": "8595974357" },
+      { "name": "Swing", "id": "3755637186" }
+    ]
+  },
+  {
+    "category": "Earthquake:",
+    "items": [
+      { "name": "Attempt", "id": "18205737752" },
+      { "name": "Startup", "id": "18205736907" },
+      { "name": "Success", "id": "18205737353" }
+    ]
+  },
+  {
+    "category": "Ground Pitch:",
+    "items": [
+      { "name": "Break", "id": "3778609188" },
+      { "name": "RushHit", "id": "3763467977" },
+      { "name": "Throw", "id": "3932587669" },
+      { "name": "Wind", "id": "3848835272" }
+    ]
+  },
+  {
+    "category": "Special:",
+    "items": [{ "name": "AdaptationWheel", "id": "17612867532" }]
+  },
+  {
+    "category": "Takedown:",
+    "items": [
+      { "name": "Hit", "id": "4086190876" },
+      { "name": "RushLaunch", "id": "9114362943" },
+      { "name": "Startup", "id": "18440677683" },
+      { "name": "Teleport", "id": "18440678071" }
+    ]
+  },
+  {
+    "category": "World Slash:",
+    "items": [
+      { "name": "SlashThrow", "id": "4299510555" },
+      { "name": "Swing", "id": "4299625271" }
+    ]
+  },
+  {
+    "category": "Mahito:",
+    "items": []
+  },
+  {
+    "category": "Awakening:",
+    "items": [
+      { "name": "BlindsOff", "id": "4458760518" },
+      { "name": "Fire:  (15 times)", "id": "18259557789" },
+      { "name": "GrabBlinds", "id": "3929467888" },
+      { "name": "Spit", "id": "9114741340" }
+    ]
+  },
+  {
+    "category": "Blade:",
+    "items": [
+      { "name": "Chains", "id": "9113756883" },
+      { "name": "Hit", "id": "7131799080" },
+      { "name": "Swing", "id": "3751519865" }
+    ]
+  },
+  {
+    "category": "Body Disfigure:",
+    "items": [
+      { "name": "Drill", "id": "4459571224" },
+      { "name": "DrillHit:  (8 times)", "id": "4988621662" },
+      { "name": "DrillWind", "id": "9114240880" },
+      { "name": "Hit 1", "id": "17169365111" },
+      { "name": "Leap", "id": "3848838070" },
+      { "name": "Morph", "id": "4086172420" },
+      { "name": "Unmorph", "id": "4086172099" }
+    ]
+  },
+  {
+    "category": "Body Repel:",
+    "items": [
+      { "name": "Clap", "id": "18259558246" },
+      { "name": "Fire", "id": "18259557789" },
+      { "name": "Hit 2", "id": "17169365331" },
+      { "name": "Start", "id": "18259558562" }
+    ]
+  },
+  {
+    "category": "Club:",
+    "items": [
+      { "name": "Hit 1", "id": "17169365111" },
+      { "name": "Swing", "id": "3848838070" },
+      { "name": "Transform 2", "id": "18110706199" },
+      { "name": "Transform 3", "id": "18110707051" }
+    ]
+  },
+  {
+    "category": "Crushing Rushdown:",
+    "items": [
+      { "name": "Crush 2", "id": "3848082818" },
+      { "name": "HairPull", "id": "90579969522260" },
+      { "name": "Hit 1", "id": "17169365111" },
+      { "name": "Leap", "id": "3848838070" },
+      { "name": "Throw", "id": "3932587669" },
+      { "name": "Wind", "id": "3848835272" }
+    ]
+  },
+  {
+    "category": "Face Blitz:",
+    "items": [
+      { "name": "Break", "id": "3778609188" },
+      { "name": "Crush", "id": "9114362943" },
+      { "name": "Crush 1", "id": "4307207693" },
+      { "name": "Crush 2", "id": "3848082818" },
+      { "name": "Grab", "id": "9105467029" },
+      { "name": "Jump", "id": "7093763783" },
+      { "name": "Strike", "id": "17866718764" },
+      { "name": "Teleport", "id": "18440678071" }
+    ]
+  },
+  {
+    "category": "Finisher:",
+    "items": [
+      { "name": "Explode", "id": "2227416952" },
+      { "name": "RushBreak", "id": "4086172909" },
+      { "name": "Slap", "id": "7837489886" }
+    ]
+  },
+  {
+    "category": "Focus Strike:",
+    "items": [
+      { "name": "BlackFlash", "id": "17520297840" },
+      { "name": "BlackFlashHit", "id": "12764933067" },
+      { "name": "Charge", "id": "17046377464" },
+      { "name": "Hit 1", "id": "9118609396" }
+    ]
+  },
+  {
+    "category": "Head Splitter:",
+    "items": [
+      { "name": "Bass", "id": "8406997653" },
+      { "name": "HeadSplit", "id": "4459571224" },
+      { "name": "Leap", "id": "3848838070" },
+      { "name": "Slash 1", "id": "9126229280" },
+      { "name": "Slash 2", "id": "935843979" },
+      { "name": "Weave", "id": "9114158056" },
+      { "name": "Weave 2", "id": "9120734610" },
+      { "name": "What", "id": "83353502086066" }
+    ]
+  },
+  {
+    "category": "Idle Transfig:",
+    "items": [
+      { "name": "Eyes", "id": "4085790525" },
+      { "name": "Hit 1", "id": "17046282624" },
+      { "name": "Morph", "id": "3929463305" },
+      { "name": "Rush", "id": "3084314259" },
+      { "name": "Start", "id": "4086203738" }
+    ]
+  },
+  {
+    "category": "Jihei Endonka:",
+    "items": [
+      { "name": "Domain", "id": "7260423115" },
+      { "name": "DomainOpen", "id": "3059775781" },
+      { "name": "Music", "id": "17856253579" },
+      { "name": "Perfection", "id": "17866727111" },
+      { "name": "Voice", "id": "17866271934" }
+    ]
+  },
+  {
+    "category": "Soul Fire:",
+    "items": [
+      { "name": "Fire", "id": "3742310026" },
+      { "name": "Hit", "id": "3932141920" },
+      { "name": "Morph", "id": "3929463305" }
+    ]
+  },
+  {
+    "category": "Special:",
+    "items": [
+      { "name": "Transform 1 (Blade)", "id": "18110706601" },
+      { "name": "Transform 2 (Club)", "id": "18110706199" },
+      { "name": "Transform 3 (Back)", "id": "18110707051" }
+    ]
+  },
+  {
+    "category": "Spike Wrath:",
+    "items": [
+      { "name": "Hit", "id": "17046282624" },
+      { "name": "Retract", "id": "4459576395" },
+      { "name": "Roll", "id": "93437252503790" },
+      { "name": "Unmorph", "id": "4086172099" }
+    ]
+  },
+  {
+    "category": "Stockpile:",
+    "items": [
+      { "name": "Create", "id": "4086172699" },
+      { "name": "Hit 1", "id": "9118609396" },
+      { "name": "Hit 2", "id": "9118614717" },
+      { "name": "Swing", "id": "3755636638" },
+      { "name": "Swing 2", "id": "37556366825" }
+    ]
+  },
+  {
+    "category": "Super Awk:",
+    "items": [
+      { "name": "BlackFlash", "id": "17520297840" },
+      { "name": "BlackFlashHit", "id": "12764933067" },
+      { "name": "BlindsOff", "id": "4458760518" },
+      { "name": "Morph", "id": "4459576395" },
+      { "name": "Rush", "id": "3084314259" },
+      { "name": "Start", "id": "4086203738" },
+      { "name": "Whip", "id": "9119747260" }
+    ]
+  },
+  {
+    "category": "Wide Strikes:",
+    "items": [
+      { "name": "BlackFlashHit", "id": "12764933067" },
+      { "name": "Hit 1", "id": "129416140764076" },
+      { "name": "Hit 2", "id": "136525465702097" },
+      { "name": "Hit 3", "id": "97547768328998" },
+      { "name": "Hit 4", "id": "98835249800067" },
+      { "name": "Hit 5", "id": "70844809405348" },
+      { "name": "KOKUSEN!!", "id": "18123145861" },
+      { "name": "Start", "id": "128285017632391" },
+      { "name": "Voice", "id": "17881719214" }
+    ]
+  },
+  {
+    "category": "Choso:",
+    "items": []
+  },
+  {
+    "category": "Awakening:",
+    "items": [{ "name": "Awaken", "id": "119654508166149" }]
+  },
+  {
+    "category": "Blood Edge:",
+    "items": [
+      { "name": "Dash", "id": "3755636152" },
+      { "name": "GroundImpact", "id": "7093763783" },
+      { "name": "Hit", "id": "16773286330" },
+      { "name": "KnifeSummon", "id": "4086172099" },
+      { "name": "Leap", "id": "3848838070" },
+      { "name": "StabHit:  (12 times)", "id": "3932142219" }
+    ]
+  },
+  {
+    "category": "Blood Rain:",
+    "items": [
+      { "name": "End", "id": "99414146840490" },
+      { "name": "Slash", "id": "935843979" },
+      { "name": "Start", "id": "137790880409950" }
+    ]
+  },
+  {
+    "category": "Flowing Red Scale:",
+    "items": [
+      { "name": "Aim", "id": "16773286492" },
+      { "name": "Hit", "id": "16773286330" },
+      { "name": "Hit 1", "id": "8595975878" },
+      { "name": "Hit 4", "id": "8595975458" },
+      { "name": "Rush", "id": "3084314259" },
+      { "name": "Spin (Air)", "id": "8120249833" },
+      { "name": "Startup", "id": "16773286492" }
+    ]
+  },
+  {
+    "category": "Piercing Blood:",
+    "items": [
+      { "name": "Clap", "id": "18259558246" },
+      { "name": "Fire", "id": "124532419231032" },
+      { "name": "Hit", "id": "4086202171" },
+      { "name": "Pressure", "id": "9074099528" },
+      { "name": "Startup", "id": "9125615451" }
+    ]
+  },
+  {
+    "category": "Plasma Wave:",
+    "items": [
+      { "name": "Clap", "id": "18259558246" },
+      { "name": "End", "id": "99414146840490" },
+      { "name": "Fire 1", "id": "9120610973" },
+      { "name": "Fire 2", "id": "124532419231032" },
+      { "name": "Hit 2", "id": "17046281074" },
+      { "name": "Swarm", "id": "9114828109" }
+    ]
+  },
+  {
+    "category": "R + Slicing Exorcism:",
+    "items": [
+      { "name": "BloodBurst", "id": "3739364168" },
+      { "name": "Convergence", "id": "4459578169" },
+      { "name": "DrillHit", "id": "4459571224" },
+      { "name": "HairPull", "id": "90579969522260" },
+      { "name": "Saw", "id": "8847056740" },
+      { "name": "Saw 1", "id": "114060318185092" },
+      { "name": "Spin", "id": "8120249833" }
+    ]
+  },
+  {
+    "category": "Slicing Exorcism:",
+    "items": [
+      { "name": "Fire", "id": "124532419231032" },
+      { "name": "Hit", "id": "4086202171" }
+    ]
+  },
+  {
+    "category": "Special - Blood Edge:",
+    "items": [
+      { "name": "BlindsOff", "id": "4458760518" },
+      { "name": "Convergence", "id": "4459578169" },
+      { "name": "Spin", "id": "8120249833" }
+    ]
+  },
+  {
+    "category": "Special - Supernova:",
+    "items": [
+      { "name": "BloodBurst 2", "id": "18427761019" },
+      { "name": "BloodMerge", "id": "9120086654" },
+      { "name": "Dodge", "id": "6470740758" },
+      { "name": "Swing", "id": "4059009185" }
+    ]
+  },
+  {
+    "category": "Supernova:",
+    "items": [
+      { "name": "BloodBurst", "id": "3739364168" },
+      { "name": "Convergence", "id": "2227416952" },
+      { "name": "Counter", "id": "9113764330" },
+      { "name": "Hit", "id": "7131799080" },
+      { "name": "Hit 2", "id": "17169365331" },
+      { "name": "Swing", "id": "3755636638" }
+    ]
+  },
+  {
+    "category": "Wing King:",
+    "items": [
+      { "name": "Break", "id": "3778609188" },
+      { "name": "Crush", "id": "4307207693" },
+      { "name": "Crush 2", "id": "3848082818" },
+      { "name": "HairPull", "id": "90579969522260" },
+      { "name": "Hit", "id": "17046282624" },
+      { "name": "Hit 2", "id": "17046281074" },
+      { "name": "Swing", "id": "3755637186" }
+    ]
+  },
+  {
+    "category": "Todo:",
+    "items": []
+  },
+  {
+    "category": "Awakening:",
+    "items": [
+      { "name": "Music", "id": "98778929139784" },
+      { "name": "SFX", "id": "126354519236423" }
+    ]
+  },
+  {
+    "category": "Black Flash:",
+    "items": [
+      { "name": "BlackFlash", "id": "9114314398" },
+      { "name": "BlackFlash (Alt)", "id": "17520297840" },
+      { "name": "Woosh (Piano)", "id": "105692714483194" }
+    ]
+  },
+  {
+    "category": "Brothers:",
+    "items": [
+      { "name": "BlackFlash", "id": "9114314398" },
+      { "name": "BlackFlashHit", "id": "12764933067" },
+      { "name": "Clap", "id": "17156034319" },
+      { "name": "Voice", "id": "12761286504" }
+    ]
+  },
+  {
+    "category": "Brute Force:",
+    "items": [
+      { "name": "Hit 1", "id": "9118614717" },
+      { "name": "Hit 2", "id": "98484366943330" },
+      { "name": "Start", "id": "17725418857" },
+      { "name": "Swing", "id": "7978512114" },
+      { "name": "Swing 2", "id": "3755636825" }
+    ]
+  },
+  {
+    "category": "Brute Force - Black Flash:",
+    "items": [
+      { "name": "Music", "id": "83892455359949" },
+      { "name": "Voice", "id": "92231886696392" }
+    ]
+  },
+  {
+    "category": "Climax Jumping:",
+    "items": [
+      { "name": "Bell", "id": "6810760581" },
+      { "name": "RushLaunch", "id": "9114362943" },
+      { "name": "Startup", "id": "16773286492" }
+    ]
+  },
+  {
+    "category": "Dreams:",
+    "items": [
+      { "name": "Hit 1", "id": "17169365111" },
+      { "name": "Hit 2", "id": "17169365331" },
+      { "name": "Swing", "id": "17169364647" }
+    ]
+  },
+  {
+    "category": "Elbow Drop:",
+    "items": [
+      { "name": "Break", "id": "3778609188" },
+      { "name": "ElbowHit 1", "id": "4086172909" },
+      { "name": "GroundImpact", "id": "7093763783" },
+      { "name": "Hit 2", "id": "8595975878" }
+    ]
+  },
+  {
+    "category": "Idol's Debut:",
+    "items": [
+      { "name": "Hit 1", "id": "17169365111" },
+      { "name": "Hit 2", "id": "9118614717" },
+      { "name": "Jump", "id": "16773286492" },
+      { "name": "Jump 2", "id": "17101065425" },
+      { "name": "Leap", "id": "3848838070" },
+      { "name": "Startup", "id": "9125615451" },
+      { "name": "Swag", "id": "9119122635" }
+    ]
+  },
+  {
+    "category": "Pebble Throw:",
+    "items": [
+      { "name": "Break", "id": "3778609188" },
+      { "name": "Crush", "id": "4307207693" },
+      { "name": "DivergentHit", "id": "7515452875" },
+      { "name": "Throw", "id": "3932587669" }
+    ]
+  },
+  {
+    "category": "Special - Elbow Drop:",
+    "items": [
+      { "name": "Clap", "id": "17156034319" },
+      { "name": "Perfect", "id": "1358454187" }
+    ]
+  },
+  {
+    "category": "Special - Pebble Throw:",
+    "items": [
+      { "name": "Clap", "id": "17156034319" },
+      { "name": "Hit 2", "id": "17046281074" },
+      { "name": "Hit 2 (Alt)", "id": "8595975858" },
+      { "name": "Hit 3", "id": "8595975458" },
+      { "name": "Hit 4", "id": "8595974357" }
+    ]
+  },
+  {
+    "category": "Swift Kick:",
+    "items": [
+      { "name": "Dash", "id": "17101065425" },
+      { "name": "Grab", "id": "9105467029" },
+      { "name": "Hit 2", "id": "9118614717" },
+      { "name": "Leap", "id": "3848838070" },
+      { "name": "Rush", "id": "3084314259" },
+      { "name": "Startup", "id": "9125615451" },
+      { "name": "Swing 2", "id": "3755636825" }
+    ]
+  },
+  {
+    "category": "Higuruma:",
+    "items": []
+  },
+  {
+    "category": "Awakening:",
+    "items": [
+      { "name": "Awaken", "id": "83172464708469" },
+      { "name": "Bang:  (0.2 startup)", "id": "6404320398" },
+      { "name": "Click", "id": "8388724806" },
+      { "name": "Domain", "id": "7260423115" },
+      { "name": "Fill", "id": "4612385951" },
+      { "name": "NewMusic", "id": "1838970386" },
+      { "name": "OldMusic", "id": "1838873271" },
+      { "name": "Shatter", "id": "6737581507" },
+      { "name": "Talk", "id": "97182227194468" },
+      { "name": "Tick", "id": "5473174633" },
+      { "name": "Travel", "id": "167123203" },
+      { "name": "Voice", "id": "94214404918647" }
+    ]
+  },
+  {
+    "category": "Domain Amp:",
+    "items": [
+      { "name": "Absorb", "id": "109731283975341" },
+      { "name": "Start", "id": "84293649223671" }
+    ]
+  },
+  {
+    "category": "Execution:",
+    "items": [
+      { "name": "Charge", "id": "85889207849279" },
+      { "name": "Dash", "id": "74107786334233" },
+      { "name": "Flash", "id": "122106379884893" },
+      { "name": "Hit", "id": "17169365111" },
+      { "name": "Sever", "id": "134273082284707" },
+      { "name": "Stab", "id": "91882353459943" }
+    ]
+  },
+  {
+    "category": "Execution 2:",
+    "items": [{ "name": "Sever 2", "id": "104869864560993" }]
+  },
+  {
+    "category": "Execution 3:",
+    "items": [
+      { "name": "Curb", "id": "133486111948739" },
+      { "name": "Fall", "id": "79498136171279" }
+    ]
+  },
+  {
+    "category": "Extended Swings:",
+    "items": [
+      { "name": "Hit", "id": "8595975878" },
+      { "name": "LastHit", "id": "4086190876" },
+      { "name": "Swing", "id": "4571259077" }
+    ]
+  },
+  {
+    "category": "Final Judgement:",
+    "items": [
+      { "name": "Block 1", "id": "4306994267" },
+      { "name": "Block 2", "id": "4306994664" },
+      { "name": "Dodge", "id": "6470740758" },
+      { "name": "Dodges", "id": "83048216359043" },
+      { "name": "Flash", "id": "122106379884893" },
+      { "name": "Grab", "id": "9105467029" },
+      { "name": "Hit", "id": "8595975878" },
+      { "name": "Sprint", "id": "102929342782364" },
+      { "name": "Stab", "id": "7072652156" },
+      { "name": "Swing", "id": "83275111049273" },
+      { "name": "SwordPull", "id": "5754299808" }
+    ]
+  },
+  {
+    "category": "Judgement's Reach:",
+    "items": [
+      { "name": "JudgeReach", "id": "105213688680216" },
+      { "name": "JudgeReachFinisher", "id": "108121946929288" },
+      { "name": "JudgeReachStart", "id": "87590911386077" },
+      { "name": "JudgeReachSwing", "id": "102880207942198" }
+    ]
+  },
+  {
+    "category": "Judgement's Reach NEW:",
+    "items": [
+      { "name": "Hit", "id": "17169365111" },
+      { "name": "LastHit", "id": "108671308229639" },
+      { "name": "Swing", "id": "17169364647" }
+    ]
+  },
+  {
+    "category": "Justice Served:",
+    "items": [
+      { "name": "Break", "id": "3778609188" },
+      { "name": "Explode (Finisher)", "id": "4459572763" },
+      { "name": "HeavySwing", "id": "140527314975641" },
+      { "name": "Impact", "id": "71472197762839" }
+    ]
+  },
+  {
+    "category": "No Escape:",
+    "items": [{ "name": "Recall", "id": "117657083645864" }]
+  },
+  {
+    "category": "Pressing Charges:",
+    "items": [
+      { "name": "Aim:  (start .15, 1.2x)", "id": "16773286492" },
+      { "name": "FinalHit:  (1.25x)", "id": "9118614717" },
+      { "name": "FinalHit (Alt)", "id": "17169365331" },
+      { "name": "Hit", "id": "138752442741376" },
+      { "name": "Start", "id": "91477583246788" }
+    ]
+  },
+  {
+    "category": "Special:",
+    "items": [
+      { "name": "BlockBreak", "id": "6737581315" },
+      { "name": "Hit 1 (No Block)", "id": "17168365111" },
+      { "name": "LastSwing", "id": "3755637186" }
+    ]
+  },
+  {
+    "category": "Triple Sentence:",
+    "items": [
+      { "name": "Sever", "id": "134273082284707" },
+      { "name": "Stab", "id": "7072652156" },
+      { "name": "Sweep", "id": "132889926530295" },
+      { "name": "SwordPull", "id": "5754299808" },
+      { "name": "Throw 2", "id": "124837936201770" },
+      { "name": "ThrowStart", "id": "128159562878534" }
+    ]
+  },
+  {
+    "category": "Twirling Strikes:",
+    "items": [
+      { "name": "Final", "id": "95667653480776" },
+      { "name": "FinalHit", "id": "9118614717" },
+      { "name": "FinalHit 1", "id": "17169365331" },
+      { "name": "Hit", "id": "138752442741376" },
+      { "name": "Start", "id": "91477583246788" },
+      { "name": "Swing 1", "id": "106620419375208" },
+      { "name": "Swing 2", "id": "106620419375208" },
+      { "name": "Swing 3", "id": "118282544664000" }
+    ]
+  },
+  {
+    "category": "Verdict:",
+    "items": [
+      { "name": "Hit 1", "id": "17169365111" },
+      { "name": "Hit 1 (Alt)", "id": "115997745833984" },
+      { "name": "Hit 2", "id": "74801973019001" },
+      { "name": "RunSmack", "id": "102251058729529" },
+      { "name": "Start", "id": "96847703906101" }
+    ]
+  },
+  {
+    "category": "Yuta:",
+    "items": []
+  },
+  {
+    "category": "Awakening:",
+    "items": [
+      { "name": "Break", "id": "138460768017549" },
+      { "name": "BreakChain", "id": "87637812190192" },
+      { "name": "PutRing", "id": "82858286583983" },
+      { "name": "Start", "id": "123373069192090" },
+      { "name": "VL", "id": "93926154797041" },
+      { "name": "Voiceline", "id": "85246358633776" }
+    ]
+  },
+  {
+    "category": "Awakening NEW:",
+    "items": [
+      { "name": "BreakChain", "id": "87637812190192" },
+      { "name": "EquipArm", "id": "82010180737404" },
+      { "name": "PutRing", "id": "82858286583983" },
+      { "name": "ShakeArm", "id": "96857444594355" },
+      { "name": "Start", "id": "96210507614652" },
+      { "name": "Voiceline", "id": "120155303418484" }
+    ]
+  },
+  {
+    "category": "Black Flash:",
+    "items": [
+      { "name": "BlackFlashHit:  (1.5x)", "id": "12764933067" },
+      { "name": "Land 1 (Music + Voice)", "id": "132472285449398" },
+      { "name": "Land 2 (Shock + Knockback)", "id": "132879779265336" },
+      { "name": "Windup 1 (Music)", "id": "126598851794168" },
+      { "name": "Windup 2", "id": "85972589629135" }
+    ]
+  },
+  {
+    "category": "Cursed Speech:",
+    "items": [
+      { "name": "CursedSpeechStart", "id": "76485051513534" },
+      { "name": "Voice", "id": "88080590196375" },
+      { "name": "VoiceDontMove", "id": "91630012293502" }
+    ]
+  },
+  {
+    "category": "Downslam:",
+    "items": [
+      { "name": "Hit 4", "id": "8595974357" },
+      { "name": "VeilstepHit", "id": "90439756216771" }
+    ]
+  },
+  {
+    "category": "Elbow Rush:",
+    "items": [
+      { "name": "Barrage", "id": "118844796311667" },
+      { "name": "Barrage 2", "id": "95680035639252" },
+      { "name": "Hit", "id": "96377525338185" },
+      { "name": "Hit 4", "id": "8595974357" },
+      { "name": "Impact 4", "id": "9118612945" },
+      { "name": "MetalHit", "id": "113344342875514" },
+      { "name": "MetalHit 2", "id": "108742052808505" },
+      { "name": "Step 1", "id": "76842997698748" },
+      { "name": "Step 2", "id": "90282304902568" },
+      { "name": "Teleport", "id": "106463408823054" },
+      { "name": "VeilstepHit", "id": "90439756216771" },
+      { "name": "Whiff", "id": "84493401750489" }
+    ]
+  },
+  {
+    "category": "Energy Ripple:",
+    "items": [
+      { "name": "Bomb 1", "id": "73393411828542" },
+      { "name": "Bomb 2", "id": "72879767828886" },
+      { "name": "Start", "id": "102285974755522" }
+    ]
+  },
+  {
+    "category": "Energy Ripple Feint:",
+    "items": [
+      { "name": "CEBurst", "id": "102450195424013" },
+      { "name": "Explosion", "id": "129389928559036" },
+      { "name": "Feint", "id": "86382772357027" },
+      { "name": "Hit", "id": "128669563112488" },
+      { "name": "Swing", "id": "77514337135425" }
+    ]
+  },
+  {
+    "category": "Haymaker:",
+    "items": [
+      { "name": "Haymaker", "id": "92653689754693" },
+      { "name": "Hit 4", "id": "8595974357" },
+      { "name": "VeilstepHit", "id": "90439756216771" }
+    ]
+  },
+  {
+    "category": "Launch:",
+    "items": [{ "name": "Launch", "id": "72050513112942" }]
+  },
+  {
+    "category": "Misc of Mutual Love:",
+    "items": [
+      { "name": "CleaveSlash", "id": "935843979" },
+      { "name": "DismantleSwing", "id": "140388769343703" },
+      { "name": "Glass", "id": "7140152893" },
+      { "name": "MiniRikaFly", "id": "112981074280224" },
+      { "name": "MiniRikaSwarm", "id": "80705570218040" },
+      { "name": "MiniRikaToggle", "id": "112205395048785" },
+      { "name": "PickupSword", "id": "81157826243193" },
+      { "name": "RunSlash", "id": "93748708419116" },
+      { "name": "SwordGround 1", "id": "72417515043142" },
+      { "name": "SwordGround 2", "id": "95363686354809" },
+      { "name": "SwordGround 3", "id": "128908669459793" },
+      { "name": "TLBGlassBreak", "id": "6737582452" },
+      { "name": "VoiceCrush", "id": "128573990774413" },
+      { "name": "VoiceDie", "id": "129151959162409" }
+    ]
+  },
+  {
+    "category": "Mutual Love:",
+    "items": [
+      { "name": "AmbianceLoop", "id": "91942331202663" },
+      { "name": "JacobLadder", "id": "129174925057034" },
+      { "name": "OST", "id": "139647861430129" },
+      { "name": "OST NEW", "id": "84395583379130" },
+      { "name": "OSTDomainClashWin", "id": "107921124631537" },
+      { "name": "Start", "id": "121842315815683" },
+      { "name": "SwordFall", "id": "1382296680778086" },
+      { "name": "Voice", "id": "8098966252" }
+    ]
+  },
+  {
+    "category": "Outburst:",
+    "items": [
+      { "name": "Charge", "id": "86752717770401" },
+      { "name": "Explosion", "id": "83796511190884" },
+      { "name": "ExplosionHit", "id": "82314797872585" },
+      { "name": "Parry", "id": "74854125236607" },
+      { "name": "Start", "id": "115816722667586" },
+      { "name": "Swing", "id": "83164718262698" }
+    ]
+  },
+  {
+    "category": "Resolute Slash:",
+    "items": [
+      { "name": "Leap", "id": "128763907862260" },
+      { "name": "ResoluteSlash", "id": "14427790767" },
+      { "name": "Swing", "id": "86506412325620" },
+      { "name": "SwordGrab", "id": "122209095269858" }
+    ]
+  },
+  {
+    "category": "Revolve:",
+    "items": [
+      { "name": "Hit 1", "id": "88685272276380" },
+      { "name": "RevolveDive", "id": "113403339442588" },
+      { "name": "RevolveLand", "id": "122860314546755" },
+      { "name": "Swing 1", "id": "96045121549069" },
+      { "name": "Swing 2", "id": "122411333696591" },
+      { "name": "VeilstepDive", "id": "79148321721845" }
+    ]
+  },
+  {
+    "category": "Rika Special:",
+    "items": [
+      { "name": "Summon", "id": "81914373674135" },
+      { "name": "Voiceline", "id": "136734180743874" }
+    ]
+  },
+  {
+    "category": "Second Wind:",
+    "items": [
+      { "name": "Dash", "id": "122018900711660" },
+      { "name": "Grab", "id": "80892604094179" }
+    ]
+  },
+  {
+    "category": "Severing Path:",
+    "items": [
+      { "name": "Hit 1", "id": "137337069510286" },
+      { "name": "Hit 2", "id": "86231967919037" },
+      { "name": "Hit 3", "id": "97003333926852" },
+      { "name": "Hit 4", "id": "117756899811635" },
+      { "name": "Leap", "id": "128763907862260" },
+      { "name": "Start", "id": "95876856890836" },
+      { "name": "Swing 1", "id": "120714154715812" },
+      { "name": "Swing 2", "id": "129682722005190" },
+      { "name": "Swing 3", "id": "73434180515706" }
+    ]
+  },
+  {
+    "category": "Throw:",
+    "items": [
+      { "name": "FinishSong", "id": "91266524334221" },
+      { "name": "Hit 4", "id": "8595974357" },
+      { "name": "RikaMovement", "id": "94504796493417" },
+      { "name": "ThrowStart", "id": "121746815389545" },
+      { "name": "VeilstepHit", "id": "90439756216771" }
+    ]
+  },
+  {
+    "category": "True Love Beam:",
+    "items": [
+      { "name": "ChargeSFX", "id": "114265785065488" },
+      { "name": "Music", "id": "117663808507739" },
+      { "name": "RikaMovement", "id": "94504796493417" },
+      { "name": "SmallBeam", "id": "111645361582005" },
+      { "name": "TrueLove", "id": "118689694101518" },
+      { "name": "VeilstepHit", "id": "90439756216771" },
+      { "name": "VoiceLine", "id": "82962697738747" }
+    ]
+  },
+  {
+    "category": "Veilstep:",
+    "items": [
+      { "name": "Hit 4", "id": "8595974357" },
+      { "name": "Shock", "id": "120458587618994" },
+      { "name": "Veilstep", "id": "121354995604661" },
+      { "name": "VeilstepDive", "id": "79148321721845" },
+      { "name": "VeilstepHit", "id": "90439756216771" },
+      { "name": "VeilstepJump", "id": "74892667038544" }
+    ]
+  },
+  {
+    "category": "Mechamaru:",
+    "items": []
+  },
+  {
+    "category": "Absolute Destruction:",
+    "items": [
+      { "name": "Hit", "id": "17169365111" },
+      { "name": "Jump", "id": "79252900483987" },
+      { "name": "Run", "id": "86551700610888" },
+      { "name": "Slam", "id": "110146716041793" }
+    ]
+  },
+  {
+    "category": "Awakening:",
+    "items": [
+      { "name": "Explode", "id": "140013024412222" },
+      { "name": "FloorClimb", "id": "139616349986648" },
+      { "name": "Hurt", "id": "108742052808505" },
+      { "name": "RedLight", "id": "118151923808388" },
+      { "name": "Sparks", "id": "89864850840092" },
+      { "name": "VideoAppear", "id": "111234176541963" },
+      { "name": "VideoEnd", "id": "134118844472163" }
+    ]
+  },
+  {
+    "category": "Boost On:",
+    "items": [
+      { "name": "Booster", "id": "74496850917248" },
+      { "name": "Hit", "id": "95000450601035" },
+      { "name": "PunchWoosh", "id": "133212067497301" },
+      { "name": "SecondPart", "id": "135426272617658" },
+      { "name": "Start", "id": "100318681703568" }
+    ]
+  },
+  {
+    "category": "Dash:",
+    "items": [
+      { "name": "KickStart", "id": "138284014987713" },
+      { "name": "KickSwing", "id": "77121845853523" }
+    ]
+  },
+  {
+    "category": "Heat Emission:",
+    "items": [
+      { "name": "Ignition", "id": "79885225857047" },
+      { "name": "Start", "id": "99141482888889" },
+      { "name": "Swing 2", "id": "102143839764358" },
+      { "name": "Vent", "id": "82105741477552" }
+    ]
+  },
+  {
+    "category": "Holdable:",
+    "items": [
+      { "name": "Albatros", "id": "95402418269891" },
+      { "name": "FunnyFall", "id": "92378884776528" },
+      { "name": "SmoothLanding 2", "id": "95331755325332" }
+    ]
+  },
+  {
+    "category": "Jump:",
+    "items": [
+      { "name": "Dropkick", "id": "93545676012051" },
+      { "name": "Jump", "id": "103299572527813" },
+      { "name": "VeilstepHit", "id": "90439756216771" }
+    ]
+  },
+  {
+    "category": "Miracle Cannon:",
+    "items": [
+      { "name": "AttemptCharge", "id": "93972901144059" },
+      { "name": "AttemptChargePhase", "id": "115628303287481" },
+      { "name": "ChargeBeam", "id": "133539727442636" },
+      { "name": "Explosion", "id": "83221875448666" }
+    ]
+  },
+  {
+    "category": "Pigeon Viola:",
+    "items": [
+      { "name": "Hit 1", "id": "100910853016629" },
+      { "name": "Hit 2", "id": "87672355641711" },
+      { "name": "Start", "id": "116321073104316" }
+    ]
+  },
+  {
+    "category": "Puppet Barrage:",
+    "items": [
+      { "name": "Grab", "id": "86442687037437" },
+      { "name": "Hit 4", "id": "8595974357" },
+      { "name": "Kick", "id": "117932005679311" },
+      { "name": "Sparks", "id": "89864850840092" },
+      { "name": "VeilstepHit", "id": "90439756216771" }
+    ]
+  },
+  {
+    "category": "Special - Heat Emission:",
+    "items": [
+      { "name": "Burst", "id": "89529539001765" },
+      { "name": "Charge", "id": "127886167245545" },
+      { "name": "StopSound", "id": "125624636902462" }
+    ]
+  },
+  {
+    "category": "Special - Holdable:",
+    "items": [
+      { "name": "DummyThrow", "id": "129170380119486" },
+      { "name": "SupermanLand", "id": "104732468256369" }
+    ]
+  },
+  {
+    "category": "Technique Charge:",
+    "items": [
+      { "name": "FastBeep", "id": "95875243041940" },
+      { "name": "Fire", "id": "3742310026" },
+      { "name": "LightningLoop", "id": "102823781132282" },
+      { "name": "LightningStart", "id": "119556501266993" },
+      { "name": "Lock", "id": "97775263336318" },
+      { "name": "LongBeep", "id": "127728932215477" },
+      { "name": "Shot", "id": "97280758781987" },
+      { "name": "Start", "id": "77485525406669" }
+    ]
+  },
+  {
+    "category": "Ultra Cannon:",
+    "items": [
+      { "name": "Explode", "id": "138458686172685" },
+      { "name": "Shoot", "id": "135423939868890" },
+      { "name": "Start", "id": "134210095047021" }
+    ]
+  },
+  {
+    "category": "Ultra Spin:",
+    "items": [
+      { "name": "Dash", "id": "140170031367282" },
+      { "name": "DrillHit", "id": "4988621662" },
+      { "name": "Finisher", "id": "112571179914529" },
+      { "name": "Start", "id": "84086575329798" }
+    ]
+  },
+  {
+    "category": "Naoya:",
+    "items": []
+  },
+  {
+    "category": "Bleedout:",
+    "items": [
+      { "name": "Bleed", "id": "80064422113149" },
+      { "name": "FinisherStab", "id": "135840401388179" },
+      { "name": "Hemorrhage", "id": "113551991267513" },
+      { "name": "Hit", "id": "103711283192425" },
+      { "name": "Sandevistan", "id": "123491349270512" },
+      { "name": "Startup:  (1.25x)", "id": "120434937298193" },
+      { "name": "Throw", "id": "85770270274263" }
+    ]
+  },
+  {
+    "category": "Cursory Impact:",
+    "items": [
+      { "name": "Flicker 2", "id": "114943144739692" },
+      { "name": "Hit", "id": "105590625569131" },
+      { "name": "Kick", "id": "82810979613330" },
+      { "name": "KickHit", "id": "90410999998931" },
+      { "name": "Startup", "id": "132967103418764" },
+      { "name": "Swing", "id": "83127118538873" }
+    ]
+  },
+  {
+    "category": "Decisive Strike:",
+    "items": [
+      { "name": "FirstHit", "id": "132856141242580" },
+      { "name": "Flicker", "id": "117817818925397" },
+      { "name": "Flicker 2", "id": "114943144739692" },
+      { "name": "SecondHit", "id": "73629332494583" },
+      { "name": "Startup", "id": "132967103418764" },
+      { "name": "Swing", "id": "111770082377892" },
+      { "name": "Swing 2", "id": "102143839764358" }
+    ]
+  },
+  {
+    "category": "Decisive Strike Hits:",
+    "items": [
+      { "name": "Hit 1", "id": "135367226283909" },
+      { "name": "Hit 2", "id": "100905404143936" },
+      { "name": "Hit 3", "id": "116472527330220" },
+      { "name": "Hit 4", "id": "70397374333185" }
+    ]
+  },
+  {
+    "category": "Domain:",
+    "items": [
+      { "name": "Flicker", "id": "9113678080" },
+      { "name": "Music", "id": "103306767550001" },
+      { "name": "Slash", "id": "935843979" },
+      { "name": "Transform 3", "id": "18110707051" },
+      { "name": "Voice", "id": "99951577218359" }
+    ]
+  },
+  {
+    "category": "Flash Freezing:",
+    "items": [
+      { "name": "Frame", "id": "9116384757" },
+      { "name": "FrameBreak", "id": "117947531369694" }
+    ]
+  },
+  {
+    "category": "Misc:",
+    "items": [
+      { "name": "Frame:  (1.5x)", "id": "9116384757" },
+      { "name": "FrameBreak", "id": "117947531369694" }
+    ]
+  },
+  {
+    "category": "Projection Breaker:",
+    "items": [
+      { "name": "1", "id": "136567919489969" },
+      { "name": "Hit 1", "id": "95000450601035" },
+      { "name": "Hit 2", "id": "16773286330" },
+      { "name": "Kick", "id": "117954571666770" },
+      { "name": "Spin", "id": "139629826004213" }
+    ]
+  },
+  {
+    "category": "Shatter:",
+    "items": [
+      { "name": "Flicker 2", "id": "114943144739692" },
+      { "name": "Grab 1", "id": "9105467029" },
+      { "name": "Grab 2", "id": "137048570141513" },
+      { "name": "Swing", "id": "7978512114" }
+    ]
+  },
+  {
+    "category": "Special:",
+    "items": [{ "name": "Acceleration", "id": "94144459580306" }]
+  },
+  {
+    "category": "Tendril Grab:",
+    "items": [
+      { "name": "Grab", "id": "104531288598918" },
+      { "name": "GrabEnd", "id": "127414943518610" },
+      { "name": "Preview", "id": "131805187374240" },
+      { "name": "Retrieve", "id": "119812081621029" },
+      { "name": "Start", "id": "101436171540292" }
+    ]
+  },
+  {
+    "category": "Top Speed:",
+    "items": [
+      { "name": "Fly", "id": "121692248969984" },
+      { "name": "GlassCollect", "id": "138307879334129" },
+      { "name": "Hit 1", "id": "17169365111" },
+      { "name": "Startup", "id": "76441723033793" }
+    ]
+  },
+  {
+    "category": "Ultimate:",
+    "items": [
+      { "name": "Catch", "id": "84738383989434" },
+      { "name": "Fall", "id": "84461843348673" },
+      { "name": "Form", "id": "78303395722270" },
+      { "name": "Grab", "id": "88458298681974" },
+      { "name": "Grab 2", "id": "110744212285066" },
+      { "name": "Parry", "id": "106542373538584" },
+      { "name": "Stab", "id": "103711283192425" }
+    ]
+  },
+  {
+    "category": "Nanami (True Goat):",
+    "items": []
+  },
+  {
+    "category": "Air:",
+    "items": [
+      { "name": "AirHit 1", "id": "106529011379327" },
+      { "name": "AirHit 2", "id": "78963760295110" },
+      { "name": "AirWhoosh", "id": "80326265097136" },
+      { "name": "Rush", "id": "3084314259" },
+      { "name": "Spin", "id": "8120249833" },
+      { "name": "Start", "id": "120044543888205" }
+    ]
+  },
+  {
+    "category": "Awakening:",
+    "items": [
+      { "name": "Music", "id": "111627864602847" },
+      { "name": "Ultimate", "id": "99971740567145" }
+    ]
+  },
+  {
+    "category": "Awk:",
+    "items": [
+      { "name": "Break (RatioBreaker)", "id": "72705960325356" },
+      { "name": "EyeFlash", "id": "107311996562711" }
+    ]
+  },
+  {
+    "category": "Blunt Cut:",
+    "items": [
+      { "name": "Dash", "id": "115254148621223" },
+      { "name": "Finisher", "id": "87832618406303" },
+      { "name": "Hit", "id": "132547948177910" },
+      { "name": "Start", "id": "120044543888205" }
+    ]
+  },
+  {
+    "category": "Cleaving Whirlwind:",
+    "items": [
+      { "name": "Hit", "id": "112016169570826" },
+      { "name": "RatioHit", "id": "1358231117772524" },
+      { "name": "Start", "id": "76686174099249" }
+    ]
+  },
+  {
+    "category": "Collapse:",
+    "items": [
+      { "name": "Activate", "id": "89971826287050" },
+      { "name": "Charge", "id": "111660088544435" },
+      { "name": "DebreeDrop", "id": "94475379772653" },
+      { "name": "Impact 1", "id": "3848076724" },
+      { "name": "Impact 2", "id": "9118615862" },
+      { "name": "Impact 3", "id": "9118614058" },
+      { "name": "ImpactGround", "id": "105799337452305" },
+      { "name": "Jump", "id": "84988803689953" }
+    ]
+  },
+  {
+    "category": "Interrogate:",
+    "items": [
+      { "name": "FinisherHit", "id": "133064355676720" },
+      { "name": "Freeze", "id": "85140820024591" },
+      { "name": "Grab", "id": "9105467029" },
+      { "name": "Grab 1", "id": "86957506426946" },
+      { "name": "Grab 2", "id": "75657430345285" },
+      { "name": "Hit 2:  (1.25x)", "id": "9118614717" },
+      { "name": "Hit 2 (Alt)", "id": "98484366943330" },
+      { "name": "Startup", "id": "17725418857" },
+      { "name": "Swing", "id": "7978512114" },
+      { "name": "Swing 2:  (0.9x)", "id": "3755636825" },
+      { "name": "Talk", "id": "97182227194468" }
+    ]
+  },
+  {
+    "category": "Ratio:",
+    "items": [
+      { "name": "Appear", "id": "91977155481568" },
+      { "name": "Disappear", "id": "74763348702619" },
+      { "name": "Success", "id": "132640361437873" }
+    ]
+  },
+  {
+    "category": "RB1:",
+    "items": [
+      { "name": "Charge", "id": "140357722460039" },
+      { "name": "Hit", "id": "114890408068900" },
+      { "name": "SlashHit", "id": "70661569139566" },
+      { "name": "Whoosh", "id": "129476317253467" }
+    ]
+  },
+  {
+    "category": "RB2:",
+    "items": [
+      { "name": "Hit", "id": "128470369858785" },
+      { "name": "Whoosh", "id": "109606601595459" }
+    ]
+  },
+  {
+    "category": "RB3:",
+    "items": [
+      { "name": "Charge", "id": "138559373472111" },
+      { "name": "Hit", "id": "137417358886595" },
+      { "name": "Jump", "id": "131926569091906" },
+      { "name": "Slam", "id": "113305253204345" }
+    ]
+  },
+  {
+    "category": "RB4:",
+    "items": [
+      { "name": "Dash", "id": "115290636129284" },
+      { "name": "Hit", "id": "77727716120757" },
+      { "name": "Start", "id": "114438794227487" }
+    ]
+  },
+  {
+    "category": "Reverse Kick:",
+    "items": [
+      { "name": "HitBack", "id": "91207251126673" },
+      { "name": "WhooshBack", "id": "81817452065610" }
+    ]
+  },
+  {
+    "category": "Severance Kick:",
+    "items": [
+      { "name": "AirHit 2", "id": "78963760295110" },
+      { "name": "HitFront", "id": "123177859397652" },
+      { "name": "WhooshFront", "id": "89020571624799" }
+    ]
+  },
+  {
+    "category": "Sharpen:",
+    "items": [
+      { "name": "Basic", "id": "107873525040694" },
+      { "name": "Hit", "id": "98484366943330" },
+      { "name": "Hit 2:  (1.25x)", "id": "9118614717" },
+      { "name": "Slash", "id": "86053178684110" },
+      { "name": "Slowdown", "id": "76523688182264" }
+    ]
+  },
+  {
+    "category": "Sharpen - Air:",
+    "items": [
+      { "name": "Hit", "id": "98484366943330" },
+      { "name": "Hit 2:  (1.25x)", "id": "9118614717" },
+      { "name": "JumpSlash", "id": "82587618521227" },
+      { "name": "JumpWindup", "id": "126091250245401" },
+      { "name": "RatioHit", "id": "124499225392363" }
+    ]
+  },
+  {
+    "category": "Stabilize:",
+    "items": [
+      { "name": "AirHit 2", "id": "78963760295110" },
+      { "name": "Spin", "id": "112176479612273" },
+      { "name": "SpinShort", "id": "81674903851837" },
+      { "name": "Start", "id": "106889101756832" }
+    ]
+  },
+  {
+    "category": "Hanami:",
+    "items": []
+  },
+  {
+    "category": "Awakening:",
+    "items": [
+      { "name": "ArmWrapRip", "id": "88996378164806" },
+      { "name": "Awakening", "id": "110390473056942" },
+      { "name": "Root:  (5 times)", "id": "77781927063804" }
+    ]
+  },
+  {
+    "category": "Bud Shot:",
+    "items": [
+      { "name": "Hit 1", "id": "84674642106437" },
+      { "name": "Hit 2", "id": "84359158055042" },
+      { "name": "Startup", "id": "107077525770659" },
+      { "name": "Throw", "id": "83883449987100" }
+    ]
+  },
+  {
+    "category": "Cursed Buds:",
+    "items": [
+      { "name": "Appear", "id": "101070040828999" },
+      { "name": "Hit 2", "id": "84359158055042" },
+      { "name": "Start", "id": "78278433425386" },
+      { "name": "Throw", "id": "83883449987100" }
+    ]
+  },
+  {
+    "category": "Defense Response:",
+    "items": [
+      { "name": "AirStartup", "id": "78330240985463" },
+      { "name": "Hit 1", "id": "79583362062555" },
+      { "name": "Hit 2", "id": "83044567135942" },
+      { "name": "Root", "id": "77781927063804" },
+      { "name": "Startup", "id": "78001037313968" }
+    ]
+  },
+  {
+    "category": "Flower Field (Special):",
+    "items": [
+      { "name": "Appear", "id": "76363463402061" },
+      { "name": "Hit", "id": "118109994896373" },
+      { "name": "Startup", "id": "117000088170934" }
+    ]
+  },
+  {
+    "category": "Root Rampage:",
+    "items": [
+      { "name": "Hit", "id": "17169365111" },
+      { "name": "OST", "id": "124241243130190" },
+      { "name": "RootAppear", "id": "96909600400910" },
+      { "name": "RootLoop", "id": "76362638159759" },
+      { "name": "Start", "id": "130090012774324" }
+    ]
+  },
+  {
+    "category": "Root Swarm:",
+    "items": [
+      { "name": "Disappear", "id": "98476421854862" },
+      { "name": "Startup", "id": "102970184623188" },
+      { "name": "Swarm", "id": "103290587422612" }
+    ]
+  },
+  {
+    "category": "Shining Sea of Growing Branches:",
+    "items": [
+      { "name": "Domain", "id": "7260423115" },
+      { "name": "DomainOST", "id": "127491777315078" },
+      { "name": "DomainOpen", "id": "3059775781" },
+      { "name": "DomainVL", "id": "123270105224744" }
+    ]
+  },
+  {
+    "category": "SPECIAL:",
+    "items": [
+      { "name": "Beam Shoot", "id": "128589895747977" },
+      { "name": "Beam Windup", "id": "136525288045173" },
+      { "name": "Empower", "id": "121507843776522" },
+      { "name": "EmpowerStart", "id": "126484135817532" }
+    ]
+  },
+  {
+    "category": "Spikes:",
+    "items": [
+      { "name": "RootDisappear", "id": "115236945194905" },
+      { "name": "Spear 1", "id": "115026144285429" },
+      { "name": "Spear 2", "id": "132548164020742" },
+      { "name": "Spikes", "id": "92699785397200" },
+      { "name": "SpikesWindup", "id": "124210128005270" },
+      { "name": "WoodBallsAppear", "id": "118077996038991" }
+    ]
+  },
+  {
+    "category": "Ryu:",
+    "items": []
+  },
+  {
+    "category": "Appetizer:",
+    "items": [
+      { "name": "Fire", "id": "126461458989078" },
+      { "name": "Hit", "id": "106260518361457" }
+    ]
+  },
+  {
+    "category": "Awakening:",
+    "items": [
+      { "name": "Aizo Vocals", "id": "92475178445200" },
+      { "name": "Aizo/Larpzo Instrumentals", "id": "137364280179144" },
+      { "name": "Hit", "id": "8595975878" },
+      { "name": "Jingle", "id": "129375015802470" },
+      { "name": "Larpzo Vocals", "id": "73905683100406" },
+      { "name": "UltimateFire", "id": "117201550249538" },
+      { "name": "UltimateStart", "id": "89655786683392" }
+    ]
+  },
+  {
+    "category": "Granite Blast:",
+    "items": [
+      { "name": "Charge", "id": "107571923469306" },
+      { "name": "Fire", "id": "126461458989078" },
+      { "name": "FireHard", "id": "135255751694953" },
+      { "name": "Hit", "id": "106260518361457" }
+    ]
+  },
+  {
+    "category": "\"I had no idea...\":",
+    "items": [
+      { "name": "Hit 1", "id": "107716907231014" },
+      { "name": "Hit 1 (Alt)", "id": "17169365111" },
+      { "name": "SecondHit:  (7 times)", "id": "73629332494583" },
+      { "name": "Startup", "id": "116742641261240" },
+      { "name": "Weave", "id": "135700558246306" }
+    ]
+  },
+  {
+    "category": "Second Helping:",
+    "items": [
+      { "name": "AirHit", "id": "110428188752548" },
+      { "name": "AirHit 2", "id": "91193070042368" },
+      { "name": "Break", "id": "3778609188" },
+      { "name": "Hit", "id": "77586579310356" },
+      { "name": "Impact", "id": "71472197762839" },
+      { "name": "Startup", "id": "122087651309441" }
+    ]
+  },
+  {
+    "category": "Special:",
+    "items": [
+      { "name": "Comb", "id": "77417792700571" },
+      { "name": "Hair", "id": "140476433079342" },
+      { "name": "Recover Ult", "id": "120486776927289" },
+      { "name": "SWEEET", "id": "77659919167587" },
+      { "name": "Sweet Comb", "id": "82086397349945" }
+    ]
+  },
+  {
+    "category": "\"This is what dessert is like!\":",
+    "items": [
+      { "name": "Dash:  (0.53s)", "id": "80805627087578" },
+      { "name": "Dodge:  (0.06s / 0.10s)", "id": "6470740758" },
+      { "name": "Hit 1:  (0.27s)", "id": "95762461473174" },
+      { "name": "Hit 1 (Alt):  (0.09s)", "id": "95723598539974" },
+      {
+        "name": "Hit 2:  (0.35s / 0.15s / 0.27s / 0.21s)",
+        "id": "81751127529448"
+      },
+      {
+        "name": "Hit 3:  (0.26s / 0.81s / 0.04s / 0.12s)",
+        "id": "102321170538785"
+      },
+      { "name": "Hit 4:  (2.54s)", "id": "17169365111" },
+      { "name": "Impact:  (0.78s)", "id": "105961802014473" },
+      { "name": "LongHit:  (0.85s)", "id": "95356764606940" },
+      { "name": "Slide:  (0.35s)", "id": "138870212952178" },
+      { "name": "Startup", "id": "119992343011162" }
+    ]
+  },
+  {
+    "category": "Unsatisfied:",
+    "items": [
+      { "name": "Dash", "id": "128456835641035" },
+      { "name": "FinalHit 1", "id": "70449756871810" },
+      { "name": "FinalHit 2", "id": "74324781247417" },
+      { "name": "Hit 1", "id": "95723598539974" },
+      { "name": "Hit 2", "id": "81751127529448" },
+      { "name": "Hit 3", "id": "102321170538785" },
+      { "name": "Weave", "id": "135700558246306" }
+    ]
+  },
+  {
+    "category": "\"What are you after?\":",
+    "items": [
+      { "name": "Break", "id": "3778609188" },
+      { "name": "CrushSwing", "id": "100606314590244" },
+      { "name": "Dash", "id": "17046281380" },
+      { "name": "Dismember", "id": "125624703041853" },
+      { "name": "FirstHit", "id": "132856141242580" },
+      { "name": "Hit", "id": "128041696595076" },
+      { "name": "Slam", "id": "110146716041793" }
+    ]
+  },
+  {
+    "category": "\"You weren't Invited\":",
+    "items": [
+      { "name": "Charge", "id": "114191015848865" },
+      { "name": "Dash", "id": "71672117204710" },
+      { "name": "FullCharge", "id": "85164048354891" },
+      { "name": "Hit", "id": "100409424308279" },
+      { "name": "PowerDash", "id": "110086889584801" },
+      { "name": "Swing", "id": "79379409212286" },
+      { "name": "Windup", "id": "125360177222726" }
+    ]
+  },
+  {
+    "category": "Reggie:",
+    "items": []
+  },
+  {
+    "category": "Arson:",
+    "items": [{ "name": "GasolineBurst", "id": "121940982680472" }]
+  },
+  {
+    "category": "Big Moves:",
+    "items": [
+      { "name": "TruckHit:  (0.2 start)", "id": "9120270688" },
+      { "name": "Truckhorn:  (start 0.15 end 1)", "id": "115128547715948" }
+    ]
+  },
+  {
+    "category": "Blunt Trauma:",
+    "items": [
+      { "name": "Break 1", "id": "96902489129057" },
+      { "name": "Break 2", "id": "94678591956485" },
+      { "name": "Hit 1", "id": "102164697067872" },
+      { "name": "Hit 2", "id": "136680620487323" },
+      { "name": "Hit 3", "id": "109959088160341" },
+      { "name": "Hit 4", "id": "138544666565067" },
+      { "name": "Hit 5", "id": "85532716555972" },
+      { "name": "Jump", "id": "113083056429013" },
+      { "name": "Start", "id": "95348847008043" },
+      { "name": "Whoosh 1", "id": "125154542788300" },
+      { "name": "Whoosh 2", "id": "123238394993400" },
+      { "name": "Whoosh 3", "id": "77372942368028" },
+      { "name": "Whoosh 4", "id": "120766776714585" },
+      { "name": "Whoosh 5", "id": "85676063616925" }
+    ]
+  },
+  {
+    "category": "Coupon:",
+    "items": [{ "name": "CouponWhoosh", "id": "108402568417321" }]
+  },
+  {
+    "category": "Drone Strike:",
+    "items": [
+      { "name": "Drone Start", "id": "107291925076757" },
+      { "name": "Explode", "id": "120730870285645" },
+      { "name": "Loop", "id": "99028553321196" },
+      { "name": "Press", "id": "110959680539377" },
+      { "name": "Spawn", "id": "125716556337114" }
+    ]
+  },
+  {
+    "category": "Fleche:",
+    "items": [
+      { "name": "Dash", "id": "105229282385221" },
+      { "name": "Hit", "id": "112053484765331" },
+      { "name": "PullOut", "id": "118548537635667" },
+      { "name": "Start", "id": "125716556337114" }
+    ]
+  },
+  {
+    "category": "Garage Sale:",
+    "items": [
+      { "name": "Blood", "id": "111249233187427" },
+      { "name": "GarageSaleFire", "id": "91453853141113" },
+      { "name": "Metal 2", "id": "80999206489420" },
+      { "name": "Metal 3", "id": "107796049493315" },
+      { "name": "Plastic", "id": "75753405975943" },
+      { "name": "Wood", "id": "140656310469778" },
+      { "name": "Wood 2", "id": "116249662210202" },
+      { "name": "Wood 3", "id": "101380531513364" }
+    ]
+  },
+  {
+    "category": "Gushing Wound:",
+    "items": [
+      { "name": "KnifeHit", "id": "71774765966659" },
+      { "name": "KnifeThrow", "id": "111244393435078" }
+    ]
+  },
+  {
+    "category": "Homerun:",
+    "items": [
+      { "name": "BallFire", "id": "133735049749688" },
+      { "name": "BallHit", "id": "100207477013610" },
+      { "name": "BallLaunch 1", "id": "135769065921066" },
+      { "name": "BallLaunch 2", "id": "124003902760206" },
+      { "name": "Followup", "id": "126020536706311" },
+      { "name": "Hit", "id": "125930049555363" },
+      { "name": "Hit 2", "id": "81782379432866" },
+      { "name": "HitHomerun", "id": "122913259127813" },
+      { "name": "Start", "id": "114429572456597" }
+    ]
+  },
+  {
+    "category": "Littering:",
+    "items": [
+      { "name": "BallHit", "id": "100748769985426" },
+      { "name": "BallSpawn", "id": "99759086455482" },
+      { "name": "CouponBurn", "id": "125716556337114" },
+      { "name": "CouponBurn 2", "id": "114347179797315" },
+      { "name": "Land", "id": "86764689887681" },
+      { "name": "Start", "id": "103301083087000" }
+    ]
+  },
+  {
+    "category": "Mayhem:",
+    "items": [
+      { "name": "Burn", "id": "114347179797315" },
+      { "name": "Heal", "id": "94308685887450" },
+      { "name": "Land", "id": "86764689887681" },
+      { "name": "Start", "id": "98547001406564" }
+    ]
+  },
+  {
+    "category": "Piano Drop:",
+    "items": [
+      { "name": "PianoBreak", "id": "131621337491363" },
+      { "name": "PianoFall", "id": "92044295160013" }
+    ]
+  },
+  {
+    "category": "R SPECIAL (Discard):",
+    "items": [
+      { "name": "Discard", "id": "103301083087000" },
+      { "name": "Spa", "id": "9125634964" }
+    ]
+  },
+  {
+    "category": "Road Rage:",
+    "items": [
+      { "name": "CarLoop", "id": "134735351544907" },
+      { "name": "CarStart", "id": "107352599317355" },
+      { "name": "Hit 1", "id": "125341343783543" },
+      { "name": "Hit 3", "id": "72864381464861" }
+    ]
+  },
+  {
+    "category": "Speed Crash:",
+    "items": [
+      { "name": "Drive", "id": "114988990044033" },
+      { "name": "DriveBoost", "id": "74389594563083" },
+      { "name": "Explode", "id": "74567233471387" },
+      { "name": "Hit", "id": "118132147240619" },
+      { "name": "Slide", "id": "82405804083158" },
+      { "name": "Start", "id": "109685696309687" }
+    ]
+  },
+  {
+    "category": "Ultimate:",
+    "items": [{ "name": "Awk", "id": "114379547049860" }]
+  },
+  {
+    "category": "Toji:",
+    "items": []
+  },
+  {
+    "category": "Special:",
+    "items": [
+      { "name": "COATEquip", "id": "89070610688358" },
+      { "name": "COATMUnequip", "id": "127112282803918" },
+      { "name": "ISOHEquip", "id": "115476780638803" },
+      { "name": "ISOHUnequip", "id": "130248056283068" },
+      { "name": "Laugh 1", "id": "104557215406040" },
+      { "name": "Laugh 2", "id": "88485969771501" },
+      { "name": "SSKEquip", "id": "139428688216066" },
+      { "name": "SSKUnequip", "id": "130248056283068" }
+    ]
+  },
+  {
+    "category": "SSK - Block:",
+    "items": [
+      { "name": "AnkleCutterHit", "id": "132826787704625" },
+      { "name": "Hit", "id": "17046282624" },
+      { "name": "RushLaunch", "id": "9114362943" },
+      { "name": "Weave", "id": "135700558246306" }
+    ]
+  },
+  {
+    "category": "SSK - CHASE:",
+    "items": [
+      { "name": "Stab 1:  (1.02x)", "id": "3932142219" },
+      { "name": "Stab 2:  (1.1x)", "id": "3932142219" }
+    ]
+  },
+  {
+    "category": "SSK - Debilitate:",
+    "items": [
+      { "name": "Dash", "id": "133708429285833" },
+      { "name": "Hit 1", "id": "89478534152230" },
+      { "name": "Hit 2", "id": "102168207192502" },
+      { "name": "Slash 1", "id": "99248455065246" },
+      { "name": "Slash 2", "id": "71930237975412" },
+      { "name": "Slash 3", "id": "107931593574742" },
+      { "name": "Start", "id": "107147008159658" },
+      { "name": "Trip", "id": "116070235847840" }
+    ]
+  },
+  {
+    "category": "SSK - Flourish:",
+    "items": [
+      { "name": "SlowMo", "id": "89283958310266" },
+      { "name": "StabHit:  (0.9x)", "id": "3932142219" },
+      { "name": "Start:  (1.2x)", "id": "75568730718168" }
+    ]
+  },
+  {
+    "category": "SSK - R:",
+    "items": [
+      { "name": "Hit:  (1.02-1.11x)", "id": "3932142219" },
+      { "name": "Start:  (1.2x)", "id": "75568730718168" }
+    ]
+  },
+  {
+    "category": "ISOH - CHASE:",
+    "items": [
+      { "name": "Chase", "id": "4909206080" },
+      { "name": "Hit 1", "id": "73369470591089" }
+    ]
+  },
+  {
+    "category": "ISOH - Rupture:",
+    "items": [
+      { "name": "Dash", "id": "78259993877904" },
+      { "name": "Hit 1", "id": "109399693261044" },
+      { "name": "Hit 2", "id": "100730600502710" },
+      { "name": "StabHit", "id": "3932142219" },
+      { "name": "Whoosh 1", "id": "119885130488377" },
+      { "name": "Whoosh 2", "id": "73273618030400" }
+    ]
+  },
+  {
+    "category": "ISOH - Transcend:",
+    "items": [
+      { "name": "AnkleCutterHit", "id": "132826787704625" },
+      { "name": "Dash", "id": "116664739805879" },
+      { "name": "Start", "id": "114267457157800" }
+    ]
+  },
+  {
+    "category": "COATM - CHASE:",
+    "items": [
+      { "name": "Break", "id": "3778609188" },
+      { "name": "Chase", "id": "70537239906273" },
+      { "name": "Hit 2:  (1.25x)", "id": "9118614717" }
+    ]
+  },
+  {
+    "category": "COATM - Lasso:",
+    "items": [
+      { "name": "Hit", "id": "97289343593520" },
+      { "name": "Hit (Alt):  (1.2x)", "id": "91207251126673" },
+      { "name": "Pull", "id": "100819187131883" },
+      { "name": "Start", "id": "125792635858601" }
+    ]
+  },
+  {
+    "category": "COATM - Whiplash:",
+    "items": [
+      { "name": "Dash", "id": "105229282385221" },
+      { "name": "Hit", "id": "118987028493099" },
+      { "name": "Hit (Alt):  (1.06x)", "id": "118987028493099" },
+      { "name": "Spin:  (1.2 Start)", "id": "71123321993046" },
+      { "name": "Start", "id": "77384807133330" }
+    ]
+  },
+  {
+    "category": "Locust Guy:",
+    "items": []
+  },
+  {
+    "category": "Awakening:",
+    "items": [
+      { "name": "Hit", "id": "3932141920" },
+      { "name": "Retract", "id": "4459576395" },
+      { "name": "Swing", "id": "3848838070" },
+      { "name": "Transform 1", "id": "18110706601" },
+      { "name": "Transform 3", "id": "18110707051" },
+      { "name": "Victory", "id": "102259199317446" }
+    ]
+  },
+  {
+    "category": "Black Mucus:",
+    "items": [
+      { "name": "Explode", "id": "78710776102497" },
+      { "name": "Fire", "id": "100827769870979" },
+      { "name": "Use", "id": "113347338503767" }
+    ]
+  },
+  {
+    "category": "Clever:",
+    "items": [{ "name": "FourArmed", "id": "80668615055821" }]
+  },
+  {
+    "category": "Crushing Jaws:",
+    "items": [
+      { "name": "Bite 1", "id": "116622642632294" },
+      { "name": "Bite 2", "id": "76763256436030" },
+      { "name": "Bite 3", "id": "95015102526752" },
+      { "name": "BiteFinisher", "id": "4459570664" },
+      { "name": "GroundImpact", "id": "7093763783" },
+      { "name": "Hit", "id": "75618749388830" },
+      { "name": "Slam", "id": "123322530943923" },
+      { "name": "Throw", "id": "97479273744599" }
+    ]
+  },
+  {
+    "category": "Special:",
+    "items": [{ "name": "Flight", "id": "9114876115" }]
+  },
+  {
+    "category": "Wing Throw:",
+    "items": [
+      { "name": "Flight", "id": "9114876115" },
+      { "name": "Grab", "id": "9105467029" },
+      { "name": "Swing", "id": "7978512114" }
+    ]
+  },
+  {
+    "category": "Yuki:",
+    "items": []
+  },
+  {
+    "category": "Awakening:",
+    "items": [
+      { "name": "Finish", "id": "75191661535842" },
+      { "name": "Grab", "id": "9105467029" },
+      { "name": "Grab (Alt)", "id": "131800911231116" },
+      { "name": "GrabOST", "id": "15048731914" },
+      { "name": "Hole", "id": "73828252330994" },
+      { "name": "Rush", "id": "3084314259" },
+      { "name": "Scream", "id": "17309157540" },
+      { "name": "Start", "id": "137050048462822" },
+      { "name": "Teleport", "id": "17169364809" }
+    ]
+  },
+  {
+    "category": "Charge:",
+    "items": [
+      { "name": "FirstWhip", "id": "108271854301469" },
+      { "name": "SecondWhip", "id": "76311359826097" },
+      { "name": "WhipFlyBack", "id": "104413303615093" }
+    ]
+  },
+  {
+    "category": "Garuda Rebound:",
+    "items": [
+      { "name": "Bounce", "id": "140210011421911" },
+      { "name": "Charged", "id": "12482038747864" },
+      { "name": "GarudaParry", "id": "74854125236607" },
+      { "name": "Punch", "id": "91677916810574" },
+      { "name": "Return", "id": "124116283788613" },
+      { "name": "Slow", "id": "93528549345434" },
+      { "name": "Startup", "id": "94830582667262" },
+      { "name": "Swing", "id": "7978512114" },
+      { "name": "Swing 2", "id": "3755636825" }
+    ]
+  },
+  {
+    "category": "Garuda Stab:",
+    "items": [
+      { "name": "Hit", "id": "72214797814045" },
+      { "name": "Hit 2", "id": "75089222303073" },
+      { "name": "Stab 1", "id": "137783275962038" },
+      { "name": "Stab 2", "id": "7072652156" },
+      { "name": "Startup 2", "id": "9113837941" }
+    ]
+  },
+  {
+    "category": "Mass Breaker:",
+    "items": [
+      { "name": "ChargeFail", "id": "130483916115974" },
+      { "name": "Hit", "id": "72214797814045" },
+      { "name": "Hit 2", "id": "75089222303073" },
+      { "name": "Miss", "id": "105475201107176" },
+      { "name": "Start", "id": "115575205427140" }
+    ]
+  },
+  {
+    "category": "Rising Rage:",
+    "items": [
+      { "name": "Charge", "id": "126216905119949" },
+      { "name": "ChargeFail", "id": "130483916115974" },
+      { "name": "Hit", "id": "72214797814045" },
+      { "name": "Hit 2 (Full Charge)", "id": "94234054127236" },
+      { "name": "Hit 3", "id": "108671308229639" },
+      { "name": "Startup", "id": "83066231638545" },
+      { "name": "Swing", "id": "114235921050731" }
+    ]
+  },
+  {
+    "category": "Special:",
+    "items": [
+      { "name": "Finish", "id": "75191661535842" },
+      { "name": "Start", "id": "137050048462822" }
+    ]
+  },
+  {
+    "category": "Charles (Mangaka):",
+    "items": []
+  },
+  {
+    "category": "Air:",
+    "items": [
+      { "name": "Fist 3", "id": "3755637186" },
+      { "name": "GroundImpact", "id": "7093763783" },
+      { "name": "Hit 2", "id": "74801973019001" }
+    ]
+  },
+  {
+    "category": "Awakening:",
+    "items": [
+      { "name": "Ult", "id": "135733886312570" },
+      { "name": "UltStart", "id": "114694152385335" },
+      { "name": "UltVoice", "id": "83082182015605" }
+    ]
+  },
+  {
+    "category": "Despair:",
+    "items": [
+      { "name": "Spin", "id": "102170331317268" },
+      { "name": "Startup", "id": "107284905728635" },
+      { "name": "Swing", "id": "98574727138893" }
+    ]
+  },
+  {
+    "category": "Eye Catching:",
+    "items": [
+      { "name": "Dodge 1", "id": "6470740758" },
+      { "name": "Dodge 2", "id": "128854350040211" },
+      { "name": "Hit", "id": "125025280611426" }
+    ]
+  },
+  {
+    "category": "Sacrilege:",
+    "items": [
+      { "name": "Hit", "id": "98574727138893" },
+      { "name": "Hit 2", "id": "104974135649084" },
+      { "name": "Spin", "id": "102170331317268" },
+      { "name": "Stab", "id": "91882353459943" },
+      { "name": "Swing", "id": "114235921050731" },
+      { "name": "Throw", "id": "123300556709057" }
+    ]
+  },
+  {
+    "category": "Shut Up!:",
+    "items": [
+      { "name": "Hit", "id": "140443001346012" },
+      { "name": "Hit 2", "id": "104974135649084" },
+      { "name": "Stab", "id": "134654946718633" },
+      { "name": "Swing", "id": "128854350040211" },
+      { "name": "Throw", "id": "123300556709057" }
+    ]
+  },
+  {
+    "category": "Haruta:",
+    "items": []
+  },
+  {
+    "category": "Ambush:",
+    "items": [
+      { "name": "AmbushHit", "id": "130435802660891" },
+      { "name": "AmbushSwing", "id": "75682608773801" }
+    ]
+  },
+  {
+    "category": "Ankle Cutter:",
+    "items": [
+      { "name": "AnkleCutterHit", "id": "132826787704625" },
+      { "name": "Dash", "id": "115254148621223" }
+    ]
+  },
+  {
+    "category": "Backstab:",
+    "items": [
+      { "name": "BackHit", "id": "80957966391322" },
+      { "name": "FrontHit", "id": "88483086994779" },
+      { "name": "Hit", "id": "98104546054574" }
+    ]
+  },
+  {
+    "category": "Cheap Shot:",
+    "items": [
+      { "name": "SwordSpin", "id": "109830368249561" },
+      { "name": "SwordThrow", "id": "96689127096230" }
+    ]
+  },
+  {
+    "category": "Dirty Play:",
+    "items": [
+      { "name": "Catch", "id": "118484407389443" },
+      { "name": "Wave", "id": "80175764312984" }
+    ]
+  },
+  {
+    "category": "High Time:",
+    "items": [
+      { "name": "Hightime", "id": "77439795464226" },
+      { "name": "StabHit", "id": "3932142219" }
+    ]
+  },
+  {
+    "category": "Jawbreaker:",
+    "items": [
+      { "name": "Basic", "id": "107873525040694" },
+      { "name": "Curb", "id": "133486111948739" },
+      { "name": "JawBreaker", "id": "94680472414828" },
+      { "name": "Slowdown", "id": "76523688182264" },
+      { "name": "Step", "id": "5507815764" }
+    ]
+  },
+  {
+    "category": "Miracles:",
+    "items": [
+      { "name": "Gain:  (1.05x)", "id": "135375336346189" },
+      { "name": "Lose:  (0.92x)", "id": "106582622347034" }
+    ]
+  },
+  {
+    "category": "Ragdoll:",
+    "items": [
+      { "name": "Backstab", "id": "98104546054574" },
+      { "name": "StabHit", "id": "3932142219" }
+    ]
+  },
+  {
+    "category": "Trip:",
+    "items": [
+      { "name": "Kick", "id": "82810979613330" },
+      { "name": "Trip", "id": "116070235847840" },
+      { "name": "Trip 2", "id": "18782451032" }
+    ]
+  },
+  {
+    "category": "Meimei:",
+    "items": []
+  },
+  {
+    "category": "Bird Control:",
+    "items": [
+      { "name": "CrowEye", "id": "87021710886866" },
+      { "name": "Fly", "id": "79225972873710" },
+      { "name": "Grab", "id": "79048435945491" },
+      { "name": "Hit", "id": "94132201322663" },
+      { "name": "Impact", "id": "72894267845813" }
+    ]
+  },
+  {
+    "category": "Circling:",
+    "items": [
+      { "name": "AirSlash", "id": "119142203253321" },
+      { "name": "Charge 1", "id": "96429366234284" },
+      { "name": "Charge 2", "id": "93758496042865" },
+      { "name": "FinisherHit", "id": "71283069341606" },
+      { "name": "FinisherSlash", "id": "107240505684079" },
+      { "name": "FinisherWoosh", "id": "133644222097997" },
+      { "name": "Hit 1", "id": "79490575410915" },
+      { "name": "Hit 2", "id": "83282493896478" },
+      { "name": "Slash 1", "id": "72700191895039" },
+      { "name": "Slash 2", "id": "129555200163898" },
+      { "name": "Start", "id": "117215651521928" }
+    ]
+  },
+  {
+    "category": "Crow Sounds:",
+    "items": [
+      { "name": "Caw 1", "id": "9118066963" },
+      { "name": "Caw 2", "id": "9118066964" },
+      { "name": "Caw 3", "id": "9118066302" },
+      { "name": "Mad 1", "id": "6324425941" },
+      { "name": "Mad 2:  (speed 0.5, start 0.2)", "id": "89659350030351" }
+    ]
+  },
+  {
+    "category": "Gliding:",
+    "items": [
+      { "name": "FallHit", "id": "99243622771297" },
+      { "name": "FallSlash", "id": "99243622771297" },
+      { "name": "Impact", "id": "107260062344288" },
+      { "name": "Slash 1", "id": "78400218029025" },
+      { "name": "Slash 2", "id": "120697290435030" },
+      { "name": "Slash 3", "id": "99519848911330" },
+      { "name": "SpinHit 1", "id": "140010761148859" },
+      { "name": "SpinHit 2", "id": "119754485666227" },
+      { "name": "Start", "id": "73914060900348" }
+    ]
+  },
+  {
+    "category": "Misc:",
+    "items": [
+      { "name": "Crush", "id": "115544964121243" },
+      { "name": "Fall", "id": "73946250167893" },
+      { "name": "Flock", "id": "74218342289851" }
+    ]
+  },
+  {
+    "category": "Murmurate:",
+    "items": [
+      { "name": "AxeCatch", "id": "111347810430996" },
+      { "name": "AxeSpin", "id": "119173276613424" },
+      { "name": "AxeThrow", "id": "134502721603797" },
+      { "name": "SpinHit 1", "id": "140010761148859" },
+      { "name": "SpinHit 2", "id": "119754485666227" }
+    ]
+  },
+  {
+    "category": "Updraft:",
+    "items": [
+      { "name": "Hit", "id": "79423034421628" },
+      { "name": "Slash:  (0.1 start)", "id": "102930929366058" }
+    ]
+  },
+  {
+    "category": "Kurouroshi:",
+    "items": []
+  },
+  {
+    "category": "Bugnado:",
+    "items": [
+      { "name": "Explosion", "id": "70550841608303" },
+      { "name": "Start", "id": "113266643332344" },
+      { "name": "Tornado", "id": "82589163918117" }
+    ]
+  },
+  {
+    "category": "Chokehold:",
+    "items": [
+      { "name": "CleaveGrab", "id": "104198667495225" },
+      { "name": "CleaveHit 1", "id": "109402680359235" },
+      { "name": "CleaveHit 2", "id": "108072576247551" },
+      { "name": "PunchGrab", "id": "113019008368244" },
+      { "name": "PunchHit 1", "id": "112347897421173" },
+      { "name": "PunchHit 2", "id": "117318006773809" },
+      { "name": "Start", "id": "90805933413832" }
+    ]
+  },
+  {
+    "category": "Detach:",
+    "items": [
+      { "name": "Detach", "id": "109029348910711" },
+      { "name": "Hit", "id": "137501745215626" },
+      { "name": "Reattach", "id": "135978563187719" },
+      { "name": "WallHit", "id": "93140879342737" }
+    ]
+  },
+  {
+    "category": "EXTRA:",
+    "items": [
+      { "name": "EatStart", "id": "73225130279309" },
+      { "name": "Egg 1", "id": "99300073151078" },
+      { "name": "Egg 2", "id": "116964825206058" },
+      { "name": "Egg 3", "id": "86783201350495" },
+      { "name": "Egg 4", "id": "72909343949477" },
+      { "name": "Hatch", "id": "84206413372567" },
+      { "name": "StartInvade", "id": "106428537939718" }
+    ]
+  },
+  {
+    "category": "Festering Strikes:",
+    "items": [
+      { "name": "FinalHit 1", "id": "99724696924791" },
+      { "name": "FinalHit 2", "id": "85421364144658" },
+      { "name": "Hit 1", "id": "116242006916525" },
+      { "name": "Hit 2", "id": "98493239356787" },
+      { "name": "Hit 3", "id": "101346445611474" },
+      { "name": "Parry", "id": "74854125236607" },
+      { "name": "PunchSwing 1", "id": "88980176364383" },
+      { "name": "PunchSwing 2", "id": "81109554460735" },
+      { "name": "PunchSwing 3", "id": "99060595035893" },
+      { "name": "Swing 1", "id": "93286266865153" },
+      { "name": "Swing 2", "id": "104907904159399" },
+      { "name": "Swing 3", "id": "106311045947290" },
+      { "name": "Throw", "id": "133398263235788" }
+    ]
+  },
+  {
+    "category": "Parthenogenesis:",
+    "items": [
+      { "name": "Explode", "id": "72012026236266" },
+      { "name": "Explode 2", "id": "106970207163140" },
+      { "name": "Startup", "id": "140489322474010" }
+    ]
+  },
+  {
+    "category": "Roach Swarm:",
+    "items": [
+      { "name": "Explosion", "id": "86411356240367" },
+      { "name": "Hit", "id": "93651725220212" },
+      { "name": "Swarm 1", "id": "74666116625885" },
+      { "name": "Swarm 2", "id": "75559353370329" },
+      { "name": "SwarmFollowup", "id": "79232669620094" },
+      { "name": "SwarmFollowupWoosh", "id": "70700553092129" }
+    ]
+  },
+  {
+    "category": "SPECIAL (Earthen Insect Trance):",
+    "items": [
+      { "name": "BugAppear", "id": "96413924453295" },
+      { "name": "BugDisappear", "id": "127107526984301" },
+      { "name": "BugExplode", "id": "121940982680472" },
+      { "name": "FlyLoop", "id": "101147988114470" },
+      { "name": "Screen", "id": "131607143679266" },
+      { "name": "Start", "id": "72746768653220" }
+    ]
+  },
+  {
+    "category": "Tick:",
+    "items": [
+      { "name": "Tick 1", "id": "131578725133089" },
+      { "name": "Tick 2", "id": "78365892014897" },
+      { "name": "Tick 3", "id": "74362920031076" }
+    ]
+  },
+  {
+    "category": "Takako Uro / Sky Assassin:",
+    "items": []
+  },
+  {
+    "category": "ARE YOU THAT AFRAID?:",
+    "items": [
+      { "name": "Break", "id": "132457128699700" },
+      { "name": "Start", "id": "18265315478" },
+      { "name": "Ult", "id": "122256072747876" },
+      { "name": "Voice", "id": "107283239051825" }
+    ]
+  },
+  {
+    "category": "Blind Rage:",
+    "items": [
+      { "name": "Collide", "id": "77586579310356" },
+      { "name": "Fly", "id": "72880483019101" },
+      { "name": "Fly 1", "id": "71672117204710" },
+      { "name": "Swing 1", "id": "119543162312906" },
+      { "name": "Swing 2", "id": "102318601910197" },
+      { "name": "Swing 3 (Normal)", "id": "129081570292387" },
+      { "name": "Throw", "id": "120706760824134" }
+    ]
+  },
+  {
+    "category": "Sky Distortion:",
+    "items": [
+      { "name": "Swing", "id": "129081570292387" },
+      { "name": "Throw", "id": "113748500437243" }
+    ]
+  },
+  {
+    "category": "THIN ICE BREAKER BIG:",
+    "items": [
+      { "name": "Crack:  (0.5 wait)", "id": "110205767230561" },
+      { "name": "Explode:  (0.5 wait)", "id": "105792362821593" },
+      { "name": "Fly", "id": "72880483019101" },
+      { "name": "Fly (NEW):  (2 wait)", "id": "75844289662156" },
+      { "name": "Impact:  (0.9x start 0.1)", "id": "110825030672837" },
+      { "name": "Voice", "id": "82449568099992" },
+      { "name": "Voice 2", "id": "128241049474311" }
+    ]
+  },
+  {
+    "category": "Thin Ice Breaker:",
+    "items": [
+      { "name": "Crack", "id": "110205767230561" },
+      { "name": "Crack 2", "id": "97374948075214" },
+      { "name": "Die (Voiceline)", "id": "129058536378584" },
+      { "name": "Explode", "id": "105792362821593" },
+      { "name": "Impact:  (0.9x start 0.1)", "id": "110825030672837" },
+      { "name": "Start", "id": "140527314975641" }
+    ]
+  },
+  {
+    "category": "Thin Ice Breaker - NEW:",
+    "items": [
+      { "name": "Crack", "id": "126311271304428" },
+      { "name": "Explode", "id": "114718217957373" },
+      { "name": "Hit 1", "id": "95723598539974" },
+      { "name": "Hit 2", "id": "74324781247417" },
+      { "name": "Impact", "id": "85908427155450" },
+      { "name": "Start", "id": "79108121677113" }
+    ]
+  },
+  {
+    "category": "Turbulence:",
+    "items": [
+      { "name": "Burst", "id": "97495017892553" },
+      { "name": "Flip", "id": "83176431614071" },
+      { "name": "Hit", "id": "70449756871810" },
+      { "name": "Hit 1", "id": "74324781247417" },
+      { "name": "Hit 2", "id": "74324781247417" },
+      { "name": "Kick", "id": "111041349226136" },
+      { "name": "Start", "id": "116466537239343" }
+    ]
+  },
+  {
+    "category": "Heian Sukuna:",
+    "items": []
+  },
+  {
+    "category": "Chant 1:",
+    "items": [{ "name": "Dismantle 1 (Kai Voice)", "id": "134011003057260" }]
+  },
+  {
+    "category": "Chant 2:",
+    "items": [
+      { "name": "Dismantle 2", "id": "97581017049145" },
+      { "name": "Fire", "id": "125288142627715" },
+      { "name": "Slashes 2", "id": "135309023186303" },
+      { "name": "Start", "id": "70482785888704" }
+    ]
+  },
+  {
+    "category": "Chant 3:",
+    "items": [
+      { "name": "Dismantle 3", "id": "115955384025484" },
+      { "name": "Explode (Finisher)", "id": "2227416952" },
+      { "name": "Fire", "id": "125288142627715" },
+      { "name": "FireWCS", "id": "4299584756" },
+      { "name": "Hit", "id": "74232847084175" },
+      { "name": "Start", "id": "70482785888704" }
+    ]
+  },
+  {
+    "category": "Chant 4:",
+    "items": [
+      { "name": "Charge", "id": "4299626748" },
+      { "name": "Fire", "id": "4299584756" },
+      { "name": "Owarida", "id": "124265527510765" }
+    ]
+  },
+  {
+    "category": "Cleave Rush:",
+    "items": [
+      { "name": "Charge", "id": "17046377464" },
+      { "name": "CleaveStart", "id": "109660701821480" },
+      { "name": "CleaveVoice", "id": "97960256382964" },
+      { "name": "CleaveVoice 2", "id": "77732395767858" },
+      { "name": "Explode", "id": "2227416952" },
+      { "name": "Eyes", "id": "4085790525" },
+      { "name": "FinishSlash", "id": "9119749145" },
+      { "name": "Grab", "id": "9105467029" },
+      { "name": "Rush", "id": "3084314259" },
+      { "name": "Slash", "id": "935843979" },
+      { "name": "Stance", "id": "9118612065" },
+      { "name": "Stance 2", "id": "17725419392" }
+    ]
+  },
+  {
+    "category": "Kamutoke:",
+    "items": [
+      { "name": "1", "id": "3750993658" },
+      { "name": "2", "id": "4299587602" },
+      { "name": "3", "id": "4299513168" },
+      { "name": "4", "id": "4776302225" },
+      { "name": "Equip", "id": "6605239584" },
+      { "name": "Equip 2", "id": "3744393890" }
+    ]
+  },
+  {
+    "category": "Open Furnace:",
+    "items": [
+      { "name": "Arrow", "id": "7278163473" },
+      { "name": "Clap", "id": "6874043782" },
+      { "name": "Explode", "id": "331888892" },
+      { "name": "Fire", "id": "5801273676" },
+      { "name": "FlameIdle", "id": "7978653185" },
+      { "name": "FugaVoice", "id": "78637547122675" },
+      { "name": "Hands", "id": "1072005487" },
+      { "name": "Shockwave", "id": "5447233442" },
+      { "name": "Voice", "id": "100843467610521" }
+    ]
+  },
+  {
+    "category": "Shrine:",
+    "items": [
+      { "name": "DomainOpen", "id": "3059775781" },
+      { "name": "Music", "id": "83360856832970" },
+      { "name": "Slashes", "id": "135309023186303" },
+      { "name": "Uhoh", "id": "7817336081" },
+      { "name": "UhohStart", "id": "252289753" },
+      { "name": "Voice", "id": "130807317538504" },
+      { "name": "Voice 2", "id": "133077835308960" },
+      { "name": "Voice 3", "id": "124012721234128" }
+    ]
+  },
+  {
+    "category": "Strong Dismantle:",
+    "items": [
+      { "name": "Fire", "id": "125288142627715" },
+      { "name": "Hit", "id": "74232847084175" },
+      { "name": "Start", "id": "70482785888704" }
+    ]
+  },
+  {
+    "category": "Goku:",
+    "items": []
+  },
+  {
+    "category": "Kamehameha:",
+    "items": [{ "name": "Use", "id": "128138421943286" }]
+  },
+  {
+    "category": "Ki Spam:",
+    "items": [
+      { "name": "ExplodeKi (Miss)", "id": "78258660213953" },
+      { "name": "HitKi", "id": "73984021575636" },
+      { "name": "ShootKi", "id": "136181939400388" }
+    ]
+  },
+  {
+    "category": "Staff Extend:",
+    "items": [
+      { "name": "Hit", "id": "132043726972669" },
+      { "name": "Swing", "id": "84803863795019" }
+    ]
+  },
+  {
+    "category": "Staff Uppercut:",
+    "items": [
+      { "name": "Hit", "id": "136281286882999" },
+      { "name": "Swing", "id": "113917760201943" }
+    ]
+  },
+  {
+    "category": "Ultimate:",
+    "items": [
+      { "name": "ChestBeat", "id": "8595975878" },
+      { "name": "Click", "id": "8388724806" }
+    ]
+  },
+  {
+    "category": "JSD Chara:",
+    "items": []
+  },
+  {
+    "category": "Misc - Dashes:",
+    "items": [
+      { "name": "1", "id": "92870369637296" },
+      { "name": "2", "id": "133205097862880" }
+    ]
+  },
+  {
+    "category": "Misc - M1S:",
+    "items": [
+      { "name": "Down", "id": "73223862105514" },
+      { "name": "Hit 1", "id": "92660735965001" },
+      { "name": "Hit 2", "id": "103376351068703" },
+      { "name": "Hit 3", "id": "122604454724442" },
+      { "name": "Hit 4", "id": "108932851477523" },
+      { "name": "Swing", "id": "116055107185271" },
+      { "name": "Up", "id": "124704505278190" }
+    ]
+  },
+  {
+    "category": "Air:",
+    "items": [
+      { "name": "HitSFX", "id": "92646954276141" },
+      { "name": "WindupSFX", "id": "71886127750084" }
     ]
   },
   {
     "category": "Atonement:",
     "items": [
-      { "name": "Windup", "id": "97193501595542"},
-      { "name": "Start", "id": "112496240445109"},
-      { "name": "Lose", "id": "72809722363624"},
-      { "name": "Win", "id": "124970888162706"},
-      { "name": "Finisher(1.43 start)", "id": "134872884606021"}
+      { "name": "Finisher:  (1.43 start)", "id": "134872884606021" },
+      { "name": "Lose", "id": "72809722363624" },
+      { "name": "Start", "id": "112496240445109" },
+      { "name": "Win", "id": "124970888162706" },
+      { "name": "Windup", "id": "97193501595542" }
+    ]
+  },
+  {
+    "category": "Awakening:",
+    "items": [
+      { "name": "Music", "id": "128475093365422" },
+      { "name": "SFX", "id": "91237555203708" }
+    ]
+  },
+  {
+    "category": "Blood Mary:",
+    "items": [
+      { "name": "ConnectSFX", "id": "84000702645054" },
+      { "name": "Dropkick", "id": "135803259895374" },
+      { "name": "WindupSFX", "id": "125221767118801" }
+    ]
+  },
+  {
+    "category": "Cursed Remedy:",
+    "items": [
+      { "name": "Finisher", "id": "89994315153050" },
+      { "name": "HitSFX", "id": "83588770043956" },
+      { "name": "StartupSFX", "id": "100705684685259" }
+    ]
+  },
+  {
+    "category": "Fight:",
+    "items": [
+      { "name": "FINISHER", "id": "100996505267797" },
+      { "name": "HitSFX", "id": "102530149417103" },
+      { "name": "MissHit", "id": "92658796918459" },
+      { "name": "Startup", "id": "133706660487150" },
+      { "name": "SuccessHitSFX", "id": "95100057721788" }
+    ]
+  },
+  {
+    "category": "Lethal Wound:",
+    "items": [
+      { "name": "Finisher", "id": "102087818349417" },
+      { "name": "Getup", "id": "72356309866561" },
+      { "name": "Hit:  (1.6 speed)", "id": "112190329411296" },
+      { "name": "Windup", "id": "136647946051022" }
+    ]
+  },
+  {
+    "category": "Onslaught:",
+    "items": [
+      { "name": "Hit 2", "id": "92242615253671" },
+      { "name": "Hit 3", "id": "115238316257902" },
+      { "name": "Hit 4", "id": "83252903812674" },
+      { "name": "Hit 5", "id": "118008236689924" },
+      { "name": "Hit 6", "id": "137296633918555" },
+      { "name": "Hit 7", "id": "79492597332929" },
+      { "name": "Hit 8", "id": "102503367678078" },
+      { "name": "LastHit", "id": "129425371797564" },
+      { "name": "Whooshes", "id": "109750891566279" },
+      { "name": "Windup", "id": "112334421250960" }
+    ]
+  },
+  {
+    "category": "Reset:",
+    "items": [
+      { "name": "Main", "id": "111151680989224" },
+      { "name": "Second 1", "id": "1112954360180261" },
+      { "name": "Second 2", "id": "100501096830709" }
     ]
   },
   {
     "category": "Seven Souls:",
     "items": [
-      { "name": "Windup", "id": "102415905240085"},
-      { "name": "Hit", "id": "127769542531541"},
-      { "name": "qte 1", "id": "91971313816789"},
-      { "name": "qte 2", "id": "133545655546336"}
+      { "name": "Hit", "id": "127769542531541" },
+      { "name": "QTE 1", "id": "91971313816789" },
+      { "name": "QTE 2", "id": "133545655546336" },
+      { "name": "Windup", "id": "102415905240085" }
+    ]
+  },
+  {
+    "category": "Special:",
+    "items": [
+      { "name": "Flourish", "id": "106302903900436" },
+      { "name": "Hit SFX", "id": "77456429238350" }
     ]
   }
 ]

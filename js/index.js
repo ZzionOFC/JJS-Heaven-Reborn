@@ -1,32 +1,188 @@
-let audioCtx = null;
-let pasteListenerColorPicker = null;
-
 const ARQUIVOS_TAGS = [
-  { mae: 'Audios', filhas: ['Voicelines','musics', { arquivo: 'limbusm', nome: 'Limbus Musics' }, { arquivo: 'jjkm', nome: 'JJK Musics' }] },
-  { mae: 'Meshes', filhas: ['mesh', { arquivo: 'vfxmeshes', nome: 'VFX Meshes' }] },
-  { mae: 'JJS', filhas: ['chars', 'emotes', 'taunts', 'items'] },
-  { mae: 'Decals', filhas: ['decals', { arquivo: 'part', nome: 'Particles' }] },
-  { mae: 'Bleach', filhas: ['quincys'] },
-  { mae: 'JJK', filhas: [{ arquivo: 'jjkweapons', nome: 'Weapons' }, { arquivo: 'jjktechniques', nome: 'Techniques' }, { arquivo: 'jjkm', nome: 'JJK Musics' }] },
-  { mae: 'SFX', filhas: [
-    { arquivo: 'sfx', nome: 'ALL SFX' },
-    { arquivo: 'heavy-general-impacts', nome: 'Impacts' },
-    { arquivo: 'windup-cast-and-energy', nome: 'Windup, Casts and Energy' },
-    { arquivo: 'jjk-sound-effects-cursed-energy', nome: 'JJK SFX' },
-    { arquivo: 'weapons-and-blades', nome: 'Weapons' },
-    { arquivo: 'gore-and-body', nome: 'Gore' },
-    { arquivo: 'ice-sfx', nome: 'Ice SFX' },
-    { arquivo: 'wind-and-movement', nome: 'Movement' },
-    { arquivo: 'magic-and-sci-fi', nome: 'Magic & Sci-Fi' },
-    { arquivo: 'materials-and-environment', nome: 'Environment' },
-    { arquivo: 'firearms', nome: 'Firearms' }
-  ]}
+  { mae: "Audios", filhas: ["Voicelines", "musics", { arquivo: "limbusm", nome: "Limbus Musics" }, { arquivo: "jjkm", nome: "JJK Musics" }] },
+  { mae: "Meshes", filhas: ["mesh", { arquivo: "vfxmeshes", nome: "VFX Meshes" }] },
+  { mae: "JJS", filhas: ["chars", "emotes", "taunts", "items"] },
+  { mae: "Decals", filhas: ["decals", { arquivo: "part", nome: "Particles" }] },
+  { mae: "Bleach", filhas: ["quincys"] },
+  { mae: "JJK", filhas: [{ arquivo: "jjkweapons", nome: "Weapons" }, { arquivo: "jjktechniques", nome: "Techniques" }, { arquivo: "jjkm", nome: "JJK Musics" }] },
+  {
+    mae: "SFX",
+    filhas: [
+      { arquivo: "sfx", nome: "ALL SFX" },
+      { arquivo: "heavy-general-impacts", nome: "Impacts" },
+      { arquivo: "windup-cast-and-energy", nome: "Windup, Casts and Energy" },
+      { arquivo: "jjk-sound-effects-cursed-energy", nome: "JJK SFX" },
+      { arquivo: "weapons-and-blades", nome: "Weapons" },
+      { arquivo: "gore-and-body", nome: "Gore" },
+      { arquivo: "ice-sfx", nome: "Ice SFX" },
+      { arquivo: "wind-and-movement", nome: "Movement" },
+      { arquivo: "magic-and-sci-fi", nome: "Magic & Sci-Fi" },
+      { arquivo: "materials-and-environment", nome: "Environment" },
+      { arquivo: "firearms", nome: "Firearms" }
+    ]
+  }
 ];
 
-// INICIO: LÓGICA DO TUTORIAL
+const SENHA_ADMIN = "admin123";
+const STORAGE_KEYS = {
+  tutorial: "jjs_tutorial_seen",
+
+    colors: "jjs_saved_colors",
+  notepad: "jjs_notepad_data"
+};
+
+const dom = {
+  conteudo: document.getElementById("conteudo"),
+  campoPesquisa: document.getElementById("campoPesquisa"),
+  btnToggle: document.getElementById("btnToggle"),
+  menu: document.getElementById("menu"),
+  historyBar: document.getElementById("history-bar"),
+  btnTop: document.getElementById("btnTop"),
+  btnBottom: document.getElementById("btnBottom"),
+  btnExportJSON: document.getElementById("btnExportJSON"),
+  btnAddCategory: document.getElementById("btnAddCategory"),
+  btnFullscreen: document.getElementById("btnFullscreen"),
+  btnTema: document.getElementById("btnTema"),
+  btnInstall: document.getElementById("btnInstall"),
+  tagsContainer: document.getElementById("tagsContainer"),
+  childTagsContainer: document.getElementById("childTagsContainer")
+};
+
+const state = {
+  audioCtx: null,
+  pasteListenerColorPicker: null,
+  dadosAtuais: [],
+  isCodesAtual: false,
+  history: [],
+  linkOriginalAtual: "",
+  logsAtuais: [],
+  presetsAtuais: [],
+  modoAdminAtivo: false,
+  catEditandoId: null,
+  itemEditandoId: null,
+  promptDeInstalacao: null,
+  categoriasFechadas: new Set()
+};
+
+function lerJSONStorage(chave, fallback) {
+  try {
+    const raw = localStorage.getItem(chave);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function salvarJSONStorage(chave, valor) {
+  localStorage.setItem(chave, JSON.stringify(valor));
+}
+
+function limparListenersTemporarios() {
+  if (state.pasteListenerColorPicker) {
+    window.removeEventListener("paste", state.pasteListenerColorPicker);
+    state.pasteListenerColorPicker = null;
+  }
+  if (dom.childTagsContainer) {
+    dom.childTagsContainer.classList.add("hidden");
+  }
+  document.body.classList.remove("focus-mode-active");
+}
+
+function atualizarBotoesAtivos(btn) {
+  document.querySelectorAll("nav button").forEach((b) => b.classList.remove("ativo"));
+  document.querySelectorAll(".tag-pill").forEach((p) => p.classList.remove("active"));
+  if (btn) btn.classList.add("ativo");
+}
+
+function feedbackTemporario(el, textoTemp, usarHtml = false, ms = 1000) {
+  const original = usarHtml ? el.innerHTML : el.textContent;
+  el.classList.add("btnClicado");
+  if (usarHtml) el.innerHTML = textoTemp;
+  else el.textContent = textoTemp;
+
+  setTimeout(() => {
+    el.classList.remove("btnClicado");
+    if (usarHtml) el.innerHTML = original;
+    else el.textContent = original;
+  }, ms);
+}
+
+function extrairListaRGB(texto) {
+  if (!texto) return [];
+  const regex = /\b(?:2[0-4]\d|25[0-5]|[01]?\d\d?)\s*,\s*(?:2[0-4]\d|25[0-5]|[01]?\d\d?)\s*,\s*(?:2[0-4]\d|25[0-5]|[01]?\d\d?)\b/g;
+  const matches = texto.match(regex);
+  return matches ? matches.map((m) => m.replace(/\s+/g, "")) : [];
+}
+
+function extrairNumerosRGB(val) {
+  if (!val) return "";
+  let str = Array.isArray(val) ? val[0] : val;
+  if (typeof str !== "string") str = String(str);
+  return str.replace(/rgba?\((.*?)\)/gi, "$1").trim();
+}
+
+function construirGradienteCSS(rgbs, direcao = "to top") {
+  if (!rgbs.length) return "#111";
+  if (rgbs.length === 1) return `rgb(${rgbs[0]})`;
+  return `linear-gradient(${direcao}, ${rgbs.map((c) => `rgb(${c})`).join(", ")})`;
+}
+
+function chaveCategoria(tipo, nome) {
+  return `${tipo}:${nome || ""}`;
+}
+
+function alternarCategoria(chave, container, indicador) {
+  const vaiFechar = !state.categoriasFechadas.has(chave);
+  if (vaiFechar) state.categoriasFechadas.add(chave);
+  else state.categoriasFechadas.delete(chave);
+
+  if (container) container.classList.toggle("hidden", vaiFechar);
+  if (indicador) indicador.textContent = vaiFechar ? "▸" : "▾";
+}
+
+function criarCabecalhoCategoria(chave, tituloTexto, corRgb, opcoes = {}) {
+  const h2 = document.createElement("h2");
+  h2.className = "cat-header collapsible-cat";
+  h2.style.cursor = "pointer";
+  h2.style.userSelect = "none";
+
+  const fechada = state.categoriasFechadas.has(chave);
+
+  const left = document.createElement("span");
+  left.style.cssText = "display: inline-flex; align-items: center; gap: 8px;";
+
+  const seta = document.createElement("span");
+  seta.className = "cat-toggle-icon";
+  seta.textContent = fechada ? "▸" : "▾";
+
+  const titulo = document.createElement("span");
+  titulo.textContent = tituloTexto;
+
+  left.append(seta, titulo);
+  h2.appendChild(left);
+
+  if (corRgb) {
+    h2.style.color = `rgb(${corRgb})`;
+    h2.style.borderBottomColor = `rgb(${corRgb})`;
+  }
+
+  if (opcoes.adminHtml) {
+    const right = document.createElement("span");
+    right.innerHTML = opcoes.adminHtml;
+    right.style.cssText = "color:#ff9800; font-size:14px; font-weight:normal; float:right; display:flex; align-items:center;";
+    right.addEventListener("click", (e) => e.stopPropagation());
+    h2.appendChild(right);
+  }
+
+  h2.addEventListener("click", () => {
+    alternarCategoria(chave, opcoes.corpo, seta);
+  });
+
+  return { h2, fechada };
+}
+
 function verificarTutorial() {
-  const tutorialVisto = localStorage.getItem("jjs_tutorial_seen");
-  if (!tutorialVisto) {
+  if (!localStorage.getItem(STORAGE_KEYS.tutorial)) {
     const modal = document.getElementById("tutorialModal");
     if (modal) modal.classList.remove("hidden");
   }
@@ -35,41 +191,40 @@ function verificarTutorial() {
 function fecharTutorial() {
   const modal = document.getElementById("tutorialModal");
   if (modal) modal.classList.add("hidden");
-  localStorage.setItem("jjs_tutorial_seen", "true");
+  localStorage.setItem(STORAGE_KEYS.tutorial, "true");
 }
-// FIM: LÓGICA DO TUTORIAL
 
 function tocarSomClique() {
   try {
-    if (!audioCtx) {
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (!state.audioCtx) {
+      state.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     }
-    if (audioCtx.state === "suspended") {
-      audioCtx.resume();
+    if (state.audioCtx.state === "suspended") {
+      state.audioCtx.resume();
     }
 
-    const osc = audioCtx.createOscillator();
-    const gainNode = audioCtx.createGain();
+    const osc = state.audioCtx.createOscillator();
+    const gainNode = state.audioCtx.createGain();
 
     osc.type = "square";
-    osc.frequency.setValueAtTime(350, audioCtx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(80, audioCtx.currentTime + 0.03);
+    osc.frequency.setValueAtTime(350, state.audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(80, state.audioCtx.currentTime + 0.03);
 
-    gainNode.gain.setValueAtTime(0.08, audioCtx.currentTime);
-    gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.03);
+    gainNode.gain.setValueAtTime(0.08, state.audioCtx.currentTime);
+    gainNode.gain.exponentialRampToValueAtTime(0.001, state.audioCtx.currentTime + 0.03);
 
     osc.connect(gainNode);
-    gainNode.connect(audioCtx.destination);
+    gainNode.connect(state.audioCtx.destination);
 
     osc.start();
-    osc.stop(audioCtx.currentTime + 0.03);
-  } catch (e) {}
+    osc.stop(state.audioCtx.currentTime + 0.03);
+  } catch {}
 }
 
 async function copiarTexto(texto) {
   if (!texto) return false;
   try {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
+    if (navigator.clipboard?.writeText) {
       await navigator.clipboard.writeText(texto);
     } else {
       const textarea = document.createElement("textarea");
@@ -79,7 +234,7 @@ async function copiarTexto(texto) {
       document.body.appendChild(textarea);
       textarea.select();
       document.execCommand("copy");
-      document.body.removeChild(textarea);
+      textarea.remove();
     }
     tocarSomClique();
     updateHistory(texto);
@@ -91,44 +246,21 @@ async function copiarTexto(texto) {
 }
 
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) {
-    if (audioCtx && audioCtx.state === "running") {
-      audioCtx.suspend();
-    }
+  if (document.hidden && state.audioCtx?.state === "running") {
+    state.audioCtx.suspend();
   }
 });
 
-const conteudo = document.getElementById("conteudo"),
-  campoPesquisa = document.getElementById("campoPesquisa"),
-  btnToggle = document.getElementById("btnToggle"),
-  menu = document.getElementById("menu"),
-  historyBar = document.getElementById("history-bar"),
-  btnTop = document.getElementById("btnTop"),
-  btnBottom = document.getElementById("btnBottom"),
-  btnExportJSON = document.getElementById("btnExportJSON"),
-  btnAddCategory = document.getElementById("btnAddCategory"),
-  btnFullscreen = document.getElementById("btnFullscreen");
-
-let dadosAtuais = [],
-  isCodesAtual = false,
-  history = [];
-let linkOriginalAtual = "";
-let logsAtuais = [];
-let presetsAtuais = [];
-
-let modoAdminAtivo = false;
-const SENHA_ADMIN = "admin123";
-
-if (btnToggle) {
-  btnToggle.addEventListener("click", () => menu.classList.toggle("hidden"));
+if (dom.btnToggle) {
+  dom.btnToggle.addEventListener("click", () => dom.menu.classList.toggle("hidden"));
 }
 
-if (btnFullscreen) {
-  btnFullscreen.addEventListener("click", () => {
+if (dom.btnFullscreen) {
+  dom.btnFullscreen.addEventListener("click", () => {
     if (!document.fullscreenElement) {
       document.documentElement.requestFullscreen().catch(() => {});
-    } else {
-      if (document.exitFullscreen) document.exitFullscreen();
+    } else if (document.exitFullscreen) {
+      document.exitFullscreen();
     }
   });
 }
@@ -141,8 +273,8 @@ function atualizarBotoesScroll() {
   const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
 
   if (scrollHeight <= 10) {
-    btnTop.style.display = "none";
-    btnBottom.style.display = "none";
+    dom.btnTop.style.display = "none";
+    dom.btnBottom.style.display = "none";
     return;
   }
 
@@ -152,77 +284,58 @@ function atualizarBotoesScroll() {
   const progressoConic = `conic-gradient(#4caf50 ${scrollPercent}%, ${corFundoBarra} ${scrollPercent}%)`;
 
   if (scrollPercent >= 50) {
-    btnTop.style.display = "flex";
-    btnTop.style.background = progressoConic;
-    btnBottom.style.display = "none";
+    dom.btnTop.style.display = "flex";
+    dom.btnTop.style.background = progressoConic;
+    dom.btnBottom.style.display = "none";
   } else {
-    btnBottom.style.display = "flex";
-    btnBottom.style.background = progressoConic;
-    btnTop.style.display = "none";
+    dom.btnBottom.style.display = "flex";
+    dom.btnBottom.style.background = progressoConic;
+    dom.btnTop.style.display = "none";
   }
 }
 
-window.addEventListener("scroll", () => {
-  if (!scrollTicking) {
-    window.requestAnimationFrame(() => {
-      atualizarBotoesScroll();
-      scrollTicking = false;
-    });
-    scrollTicking = true;
-  }
-}, { passive: true });
+window.addEventListener(
+  "scroll",
+  () => {
+    if (!scrollTicking) {
+      window.requestAnimationFrame(() => {
+        atualizarBotoesScroll();
+        scrollTicking = false;
+      });
+      scrollTicking = true;
+    }
+  },
+  { passive: true }
+);
 
 function renderizarHistorico() {
-  if (history.length === 0) {
-    historyBar.innerHTML = "Recent: None";
-  } else {
-    historyBar.innerHTML =
-      "Recent: " +
-      history
-        .map(
-          (h) =>
-            `<span style="margin:0 5px; cursor:pointer; color:#ffff00" onclick="copiarTexto('${h}')">${h}</span>`,
-        )
-        .join("|");
+  if (state.history.length === 0) {
+    dom.historyBar.innerHTML = "Recent: None";
+    return;
   }
+  dom.historyBar.innerHTML =
+    "Recent: " +
+    state.history
+      .map((h) => `<span style="margin:0 5px; cursor:pointer; color:#ffff00" onclick="copiarTexto('${h}')">${h}</span>`)
+      .join("|");
 }
 
 function updateHistory(val) {
-  if (!history.includes(val)) {
-    history.unshift(val);
-    if (history.length > 3) history.pop();
+  if (!state.history.includes(val)) {
+    state.history.unshift(val);
+    if (state.history.length > 3) state.history.pop();
   }
   renderizarHistorico();
 }
 
-function extrairListaRGB(texto) {
-  if (!texto) return [];
-  const regex = /\b(?:2[0-4]\d|25[0-5]|[01]?\d\d?)\s*,\s*(?:2[0-4]\d|25[0-5]|[01]?\d\d?)\s*,\s*(?:2[0-4]\d|25[0-5]|[01]?\d\d?)\b/g;
-  const matches = texto.match(regex);
-  if (!matches) return [];
-  return matches.map(m => m.replace(/\s+/g, ''));
-}
-
 function renderizarTools(btn) {
-  const childContainer = document.getElementById("childTagsContainer");
-  if(childContainer) childContainer.classList.add("hidden");
+  limparListenersTemporarios();
+  atualizarBotoesAtivos(btn);
 
-  if (pasteListenerColorPicker) {
-    window.removeEventListener("paste", pasteListenerColorPicker);
-    pasteListenerColorPicker = null;
-  }
+  let savedGradients = lerJSONStorage(STORAGE_KEYS.gradients, []);
 
-  document.body.classList.remove("focus-mode-active");
-  document.querySelectorAll("nav button").forEach((b) => b.classList.remove("ativo"));
-  document.querySelectorAll(".tag-pill").forEach((p) => p.classList.remove("active"));
-
-  if (btn) btn.classList.add("ativo");
-
-  let savedGradients = JSON.parse(localStorage.getItem("jjs_saved_gradients") || "[]");
-
-  conteudo.innerHTML = `
+  dom.conteudo.innerHTML = `
     <div class="tools-container">
-      
       <div class="tool-card">
         <h3 style="color: #4caf50;">Interval Calculator</h3>
         <p style="font-size: 12px; color: #aaa; margin-bottom: 15px;">Calculate the difference in seconds between two points (decimals supported).</p>
@@ -237,18 +350,14 @@ function renderizarTools(btn) {
       <div class="tool-card">
         <h3 style="color: #ff9800;">Custom Char Color Generator</h3>
         <p style="font-size: 12px; color: #aaa; margin-bottom: 15px;">Generate a colored name for your character block.</p>
-        
         <input type="text" id="fontInputText" placeholder="Enter your text here..." style="width: 100%; margin-bottom: 15px;">
-        
         <div class="tool-box" style="display: flex; justify-content: center; margin-bottom: 15px;">
           <div id="fontColorPicker"></div>
         </div>
-
         <div class="tool-box" style="margin-bottom: 15px; text-align: center;">
           <span style="font-size: 12px; color: #aaa; display: block; margin-bottom: 5px; text-transform: uppercase;">Preview:</span>
           <div id="fontPreviewText" style="font-size: 18px; font-weight: bold;">Your Text Here</div>
         </div>
-
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
           <input type="text" id="fontOutputCode" readonly style="flex: 1; min-width: 180px; color: #4caf50; font-family: monospace;">
           <button id="btnCopyFont" class="action-btn">Copy Tag</button>
@@ -260,19 +369,15 @@ function renderizarTools(btn) {
         <p style="font-size: 12px; color: #aaa; margin-bottom: 15px;">
           Write RGB colors (e.g. 255,0,0) on separate lines or spaces. First colors stay at bottom and last colors at top.
         </p>
-
         <textarea id="gradientRgbInput" rows="4" placeholder="255,0,0&#10;0,255,0&#10;0,0,255" style="width: 100%; font-family: monospace; resize: vertical; margin-bottom: 15px;"></textarea>
-
         <div style="text-align: center; margin-bottom: 15px;">
           <span style="font-size: 12px; color: #aaa; display: block; margin-bottom: 8px; text-transform: uppercase; font-weight: bold;">Square Preview</span>
           <div id="gradientSquarePreview" class="gradient-preview-square"></div>
         </div>
-
         <div style="display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap;">
           <button id="btnCopyGradient" class="action-btn" style="flex: 1; min-width: 140px;">Copy Gradient</button>
           <button id="btnSaveGradient" class="action-btn" style="flex: 1; min-width: 140px; background: #2e7d32; border-color: #4caf50;">Save Gradient</button>
         </div>
-
         <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px; margin-top: 15px;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
             <span style="font-size: 13px; text-transform: uppercase; font-weight: bold; color: #ccc;">Saved Gradients</span>
@@ -281,24 +386,21 @@ function renderizarTools(btn) {
           <div id="saved-gradients-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px;"></div>
         </div>
       </div>
-
     </div>
   `;
 
   document.getElementById("btnCalcInterval").addEventListener("click", () => {
-    const startVal = document.getElementById("intervalStart").value.replace(',', '.');
-    const endVal = document.getElementById("intervalEnd").value.replace(',', '.');
-    const start = parseFloat(startVal);
-    const end = parseFloat(endVal);
+    const start = parseFloat(document.getElementById("intervalStart").value.replace(",", "."));
+    const end = parseFloat(document.getElementById("intervalEnd").value.replace(",", "."));
     const resultDiv = document.getElementById("intervalResult");
 
-    if (isNaN(start) || isNaN(end)) {
+    if (Number.isNaN(start) || Number.isNaN(end)) {
       resultDiv.textContent = "Please enter valid numbers!";
       resultDiv.style.color = "#f44336";
     } else {
       const diff = Math.abs(end - start);
       resultDiv.textContent = `Result: ${diff.toFixed(2)} seconds`;
-      resultDiv.style.color = document.body.classList.contains('light-mode') ? "#2e7d32" : "#ffff7e";
+      resultDiv.style.color = document.body.classList.contains("light-mode") ? "#2e7d32" : "#ffff7e";
     }
   });
 
@@ -309,7 +411,7 @@ function renderizarTools(btn) {
     width: 150,
     color: "#ff0000",
     borderWidth: 1,
-    borderColor: "#333",
+    borderColor: "#333"
   });
 
   const fontInputText = document.getElementById("fontInputText");
@@ -320,10 +422,8 @@ function renderizarTools(btn) {
   const updateFontGenerator = () => {
     const hex = fontPicker.color ? fontPicker.color.hexString : "#ff0000";
     const text = fontInputText.value || "JJS HEAVEN";
-
     fontPreviewText.textContent = text;
     fontPreviewText.style.color = hex;
-
     fontOutputCode.value = `<font color="${hex}">${text}</font>`;
   };
 
@@ -332,15 +432,12 @@ function renderizarTools(btn) {
   updateFontGenerator();
 
   btnCopyFont.addEventListener("click", async () => {
-    const sucesso = await copiarTexto(fontOutputCode.value);
-    if (sucesso) {
-      const ogText = btnCopyFont.textContent;
-      btnCopyFont.textContent = "Copied!";
+    if (await copiarTexto(fontOutputCode.value)) {
       btnCopyFont.style.background = "#2e7d32";
       btnCopyFont.style.color = "#fff";
       btnCopyFont.style.borderColor = "#4caf50";
+      feedbackTemporario(btnCopyFont, "Copied!");
       setTimeout(() => {
-        btnCopyFont.textContent = ogText;
         btnCopyFont.style.background = "";
         btnCopyFont.style.color = "";
         btnCopyFont.style.borderColor = "";
@@ -357,17 +454,8 @@ function renderizarTools(btn) {
 
   const atualizarSquareGradient = () => {
     const rgbs = extrairListaRGB(gradientRgbInput.value);
-    if (rgbs.length === 0) {
-      gradientSquarePreview.style.background = "#111";
-      gradientSquarePreview.style.borderStyle = "dashed";
-    } else if (rgbs.length === 1) {
-      gradientSquarePreview.style.background = `rgb(${rgbs[0]})`;
-      gradientSquarePreview.style.borderStyle = "solid";
-    } else {
-      const colorsCss = rgbs.map(c => `rgb(${c})`).join(", ");
-      gradientSquarePreview.style.background = `linear-gradient(to top, ${colorsCss})`;
-      gradientSquarePreview.style.borderStyle = "solid";
-    }
+    gradientSquarePreview.style.background = construirGradienteCSS(rgbs, "to top");
+    gradientSquarePreview.style.borderStyle = rgbs.length === 0 ? "dashed" : "solid";
   };
 
   gradientRgbInput.addEventListener("input", atualizarSquareGradient);
@@ -375,16 +463,12 @@ function renderizarTools(btn) {
 
   btnCopyGradient.addEventListener("click", async () => {
     const rgbs = extrairListaRGB(gradientRgbInput.value);
-    if (rgbs.length === 0) return;
-    const textoParaCopiar = rgbs.join(" ");
-    const sucesso = await copiarTexto(textoParaCopiar);
-    if (sucesso) {
-      const ogText = btnCopyGradient.textContent;
-      btnCopyGradient.textContent = "Copied!";
+    if (!rgbs.length) return;
+    if (await copiarTexto(rgbs.join(" "))) {
       btnCopyGradient.style.background = "#2e7d32";
       btnCopyGradient.style.color = "#fff";
+      feedbackTemporario(btnCopyGradient, "Copied!");
       setTimeout(() => {
-        btnCopyGradient.textContent = ogText;
         btnCopyGradient.style.background = "";
         btnCopyGradient.style.color = "";
       }, 1000);
@@ -393,7 +477,7 @@ function renderizarTools(btn) {
 
   function renderizarSavedGradients() {
     savedGradientsGrid.innerHTML = "";
-    if (savedGradients.length === 0) {
+    if (!savedGradients.length) {
       savedGradientsGrid.innerHTML = "<p style='color:#888; grid-column: 1 / -1; font-size:12px;'>No gradients saved yet.</p>";
       return;
     }
@@ -403,30 +487,20 @@ function renderizarTools(btn) {
       const rgbs = gradStr.split(" ");
       const card = document.createElement("div");
       card.className = "gradient-card";
-
-      if (rgbs.length === 1) {
-        card.style.backgroundColor = `rgb(${rgbs[0]})`;
-      } else {
-        const colorsCss = rgbs.map(c => `rgb(${c})`).join(", ");
-        card.style.background = `linear-gradient(to top, ${colorsCss})`;
-      }
-
+      card.style.background = construirGradienteCSS(rgbs, "to top");
       card.textContent = gradStr;
 
       card.onclick = async () => {
         await copiarTexto(gradStr);
-        const originalText = card.textContent;
-        card.textContent = "Copied!";
-        setTimeout(() => { card.textContent = originalText; }, 1000);
+        feedbackTemporario(card, "Copied!");
       };
 
       card.oncontextmenu = (e) => {
         e.preventDefault();
         savedGradients.splice(index, 1);
-        localStorage.setItem("jjs_saved_gradients", JSON.stringify(savedGradients));
+        salvarJSONStorage(STORAGE_KEYS.gradients, savedGradients);
         renderizarSavedGradients();
       };
-
       fragment.appendChild(card);
     });
     savedGradientsGrid.appendChild(fragment);
@@ -436,110 +510,89 @@ function renderizarTools(btn) {
 
   btnSaveGradient.onclick = () => {
     const rgbs = extrairListaRGB(gradientRgbInput.value);
-    if (rgbs.length === 0) return;
+    if (!rgbs.length) return;
     const gradStr = rgbs.join(" ");
 
     if (!savedGradients.includes(gradStr)) {
       savedGradients.push(gradStr);
-      localStorage.setItem("jjs_saved_gradients", JSON.stringify(savedGradients));
+      salvarJSONStorage(STORAGE_KEYS.gradients, savedGradients);
       renderizarSavedGradients();
-      const ogText = btnSaveGradient.textContent;
-      btnSaveGradient.textContent = "Saved!";
-      setTimeout(() => { btnSaveGradient.textContent = ogText; }, 1000);
+      feedbackTemporario(btnSaveGradient, "Saved!");
     } else {
-      const ogText = btnSaveGradient.textContent;
-      btnSaveGradient.textContent = "Exists!";
-      setTimeout(() => { btnSaveGradient.textContent = ogText; }, 1000);
+      feedbackTemporario(btnSaveGradient, "Exists!");
     }
   };
 
   btnClearGradients.onclick = () => {
     if (confirm("Are you sure you want to delete all saved gradients?")) {
       savedGradients = [];
-      localStorage.removeItem("jjs_saved_gradients");
+      localStorage.removeItem(STORAGE_KEYS.gradients);
       renderizarSavedGradients();
     }
   };
 }
 
 function renderizarColorPicker(btn) {
-  const childContainer = document.getElementById("childTagsContainer");
-  if(childContainer) childContainer.classList.add("hidden");
+  limparListenersTemporarios();
+  atualizarBotoesAtivos(btn);
 
-  if (pasteListenerColorPicker) {
-    window.removeEventListener("paste", pasteListenerColorPicker);
-    pasteListenerColorPicker = null;
-  }
+  let savedColors = lerJSONStorage(STORAGE_KEYS.colors, []);
 
-  document.body.classList.remove("focus-mode-active");
-  document.querySelectorAll("nav button").forEach((b) => b.classList.remove("ativo"));
-  document.querySelectorAll(".tag-pill").forEach((p) => p.classList.remove("active"));
-
-  if (btn) btn.classList.add("ativo");
-
-  let savedColors = JSON.parse(localStorage.getItem("jjs_saved_colors") || "[]");
-
-  conteudo.innerHTML = `
+  dom.conteudo.innerHTML = `
 <div style="text-align:center; padding:15px; display:flex; flex-direction:column; align-items:center; max-width: 480px; margin: 0 auto;">
     <h2 style="margin-bottom: 20px; font-size: 20px; letter-spacing: 1px;">Color Studio & Picker</h2>
     <div id="color-picker-container" style="display:flex; justify-content:center; margin-bottom:20px; background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);"></div>
-    
     <div style="display:flex; gap:10px; width:100%; justify-content:center; margin-bottom:15px;">
-<input type="text" id="hex" placeholder="HEX" style="flex:1; padding:10px; background:#141414; color:#ffffff; border:1px solid #333; text-align:center; font-weight:bold; border-radius: 4px; box-sizing:border-box;">
-<input type="text" id="rgb" placeholder="RGB" style="flex:1; padding:10px; background:#141414; color:#ffffff; border:1px solid #333; text-align:center; font-weight:bold; border-radius: 4px; box-sizing:border-box;">
+      <input type="text" id="hex" placeholder="HEX" style="flex:1; padding:10px; background:#141414; color:#ffffff; border:1px solid #333; text-align:center; font-weight:bold; border-radius: 4px; box-sizing:border-box;">
+      <input type="text" id="rgb" placeholder="RGB" style="flex:1; padding:10px; background:#141414; color:#ffffff; border:1px solid #333; text-align:center; font-weight:bold; border-radius: 4px; box-sizing:border-box;">
     </div>
-
     <div style="display:flex; gap:10px; width:100%; margin-bottom:15px;">
-<input type="text" id="colorNameInput" placeholder="Custom color name (optional)..." style="flex:1; padding:10px; background:#141414; color:#ffffff; border:1px solid #333; text-align:center; font-weight:bold; border-radius: 4px; box-sizing:border-box;">
-<button id="btnSaveColor" class="action-btn" style="padding: 0 20px; border-radius: 4px; font-weight: bold; cursor: pointer;">Save Color</button>
+      <input type="text" id="colorNameInput" placeholder="Custom color name (optional)..." style="flex:1; padding:10px; background:#141414; color:#ffffff; border:1px solid #333; text-align:center; font-weight:bold; border-radius: 4px; box-sizing:border-box;">
+      <button id="btnSaveColor" class="action-btn" style="padding: 0 20px; border-radius: 4px; font-weight: bold; cursor: pointer;">Save Color</button>
     </div>
-    
     <div style="width:100%; padding:15px; border:1px dashed rgba(255,255,255,0.15); background:#161616; border-radius:6px; margin-bottom:15px; box-sizing:border-box;">
-<h3 style="margin-top:0; font-size:13px; text-transform: uppercase; letter-spacing: 1px; color: #aaa; margin-bottom: 6px; border:none;">📷 Extract from Image</h3>
-<p style="font-size:11px; color:#888; margin-bottom:12px;">Paste an image anywhere (Ctrl+V) or upload below:</p>
-<input type="file" id="imageInput" accept="image/*" style="width:100%; font-size:11px; margin-bottom:10px; color:#aaa; padding: 6px; background: #111; border: 1px solid #333; border-radius: 4px;">
-<div id="imgCanvasWrapper" style="position:relative; width:100%; display:none; touch-action:none; overflow:hidden; border:1px solid #333; border-radius:4px; box-shadow: 0 4px 10px rgba(0,0,0,0.4);">
-    <canvas id="imgCanvas" style="width:100%; height:auto; display:block; cursor:crosshair;"></canvas>
-    <div id="pickerDot" style="position:absolute; width:14px; height:14px; border:2px solid #fff; border-radius:50%; box-shadow:0 0 6px #000; pointer-events:none; transform:translate(-50%, -50%); display:none;"></div>
-</div>
-<div id="extractedColorDisplay" style="margin-top:10px; padding:8px; font-size:11px; font-weight:bold; border-radius:4px; display:none; text-align:center; text-shadow:0 1px 2px rgba(0,0,0,0.8);"></div>
+      <h3 style="margin-top:0; font-size:13px; text-transform: uppercase; letter-spacing: 1px; color: #aaa; margin-bottom: 6px; border:none;">📷 Extract from Image</h3>
+      <p style="font-size:11px; color:#888; margin-bottom:12px;">Paste an image anywhere (Ctrl+V) or upload below:</p>
+      <input type="file" id="imageInput" accept="image/*" style="width:100%; font-size:11px; margin-bottom:10px; color:#aaa; padding: 6px; background: #111; border: 1px solid #333; border-radius: 4px;">
+      <div id="imgCanvasWrapper" style="position:relative; width:100%; display:none; touch-action:none; overflow:hidden; border:1px solid #333; border-radius:4px; box-shadow: 0 4px 10px rgba(0,0,0,0.4);">
+        <canvas id="imgCanvas" style="width:100%; height:auto; display:block; cursor:crosshair;"></canvas>
+        <div id="pickerDot" style="position:absolute; width:14px; height:14px; border:2px solid #fff; border-radius:50%; box-shadow:0 0 6px #000; pointer-events:none; transform:translate(-50%, -50%); display:none;"></div>
+      </div>
+      <div id="extractedColorDisplay" style="margin-top:10px; padding:8px; font-size:11px; font-weight:bold; border-radius:4px; display:none; text-align:center; text-shadow:0 1px 2px rgba(0,0,0,0.8);"></div>
     </div>
-
     <div style="width:100%; padding:12px; border:1px solid rgba(255,255,255,0.08); background:#161616; border-radius:6px; margin-bottom:25px; box-sizing:border-box; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
-<h3 style="margin-top:0; font-size:12px; text-transform: uppercase; letter-spacing: 1px; color: #aaa; margin-bottom: 10px; border:none; text-align: left;">✨ Texture Previews</h3>
-<div id="texturePreviews" style="display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; margin-top:0;">
-    <div style="position:relative; width:100%; aspect-ratio:1; border-radius:4px; overflow:hidden; border:1px solid rgba(255,255,255,0.15); background:#fff;">
-        <img src="grass.png" style="width:100%; height:100%; object-fit:cover; position:absolute; top:0; left:0; filter: grayscale(100%);">
-        <div id="preview-grass" style="width:100%; height:100%; position:absolute; top:0; left:0; mix-blend-mode: multiply;"></div>
-        <span style="position:absolute; bottom:5px; left:5px; font-size:10px; font-weight:bold; color:#fff; text-shadow:0 1px 2px #000; z-index:2;">Grass</span>
+      <h3 style="margin-top:0; font-size:12px; text-transform: uppercase; letter-spacing: 1px; color: #aaa; margin-bottom: 10px; border:none; text-align: left;">✨ Texture Previews</h3>
+      <div id="texturePreviews" style="display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; margin-top:0;">
+        <div style="position:relative; width:100%; aspect-ratio:1; border-radius:4px; overflow:hidden; border:1px solid rgba(255,255,255,0.15); background:#fff;">
+          <img src="grass.png" style="width:100%; height:100%; object-fit:cover; position:absolute; top:0; left:0; filter: grayscale(100%);">
+          <div id="preview-grass" style="width:100%; height:100%; position:absolute; top:0; left:0; mix-blend-mode: multiply;"></div>
+          <span style="position:absolute; bottom:5px; left:5px; font-size:10px; font-weight:bold; color:#fff; text-shadow:0 1px 2px #000; z-index:2;">Grass</span>
+        </div>
+        <div style="position:relative; width:100%; aspect-ratio:1; border-radius:4px; overflow:hidden; border:1px solid rgba(255,255,255,0.15); background:#fff;">
+          <img src="wood.png" style="width:100%; height:100%; object-fit:cover; position:absolute; top:0; left:0; filter: grayscale(100%);">
+          <div id="preview-wood" style="width:100%; height:100%; position:absolute; top:0; left:0; mix-blend-mode: multiply;"></div>
+          <span style="position:absolute; bottom:5px; left:5px; font-size:10px; font-weight:bold; color:#fff; text-shadow:0 1px 2px #000; z-index:2;">Wood</span>
+        </div>
+        <div style="position:relative; width:100%; aspect-ratio:1; border-radius:4px; overflow:hidden; border:1px solid rgba(255,255,255,0.15); background:#fff;">
+          <img src="woodb.png" style="width:100%; height:100%; object-fit:cover; position:absolute; top:0; left:0; filter: grayscale(100%);">
+          <div id="preview-woodb" style="width:100%; height:100%; position:absolute; top:0; left:0; mix-blend-mode: multiply;"></div>
+          <span style="position:absolute; bottom:5px; left:5px; font-size:10px; font-weight:bold; color:#fff; text-shadow:0 1px 2px #000; z-index:2;">Wood B</span>
+        </div>
+      </div>
     </div>
-    <div style="position:relative; width:100%; aspect-ratio:1; border-radius:4px; overflow:hidden; border:1px solid rgba(255,255,255,0.15); background:#fff;">
-        <img src="wood.png" style="width:100%; height:100%; object-fit:cover; position:absolute; top:0; left:0; filter: grayscale(100%);">
-        <div id="preview-wood" style="width:100%; height:100%; position:absolute; top:0; left:0; mix-blend-mode: multiply;"></div>
-        <span style="position:absolute; bottom:5px; left:5px; font-size:10px; font-weight:bold; color:#fff; text-shadow:0 1px 2px #000; z-index:2;">Wood</span>
-    </div>
-    <div style="position:relative; width:100%; aspect-ratio:1; border-radius:4px; overflow:hidden; border:1px solid rgba(255,255,255,0.15); background:#fff;">
-        <img src="woodb.png" style="width:100%; height:100%; object-fit:cover; position:absolute; top:0; left:0; filter: grayscale(100%);">
-        <div id="preview-woodb" style="width:100%; height:100%; position:absolute; top:0; left:0; mix-blend-mode: multiply;"></div>
-        <span style="position:absolute; bottom:5px; left:5px; font-size:10px; font-weight:bold; color:#fff; text-shadow:0 1px 2px #000; z-index:2;">Wood B</span>
-    </div>
-</div>
-    </div>
-
     <div style="width: 100%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 8px; margin-bottom: 15px;">
-<h2 style="border: none; margin: 0; padding: 0; font-size: 15px; text-transform: uppercase; letter-spacing: 1px; color: #ccc;">Saved Colors</h2>
-<button id="btnClearColors" style="background: transparent; border: 1px solid #444; color: #aaa; cursor: pointer; padding: 4px 10px; font-size: 11px; border-radius: 4px; transition: all 0.2s;">Clear All</button>
+      <h2 style="border: none; margin: 0; padding: 0; font-size: 15px; text-transform: uppercase; letter-spacing: 1px; color: #ccc;">Saved Colors</h2>
+      <button id="btnClearColors" style="background: transparent; border: 1px solid #444; color: #aaa; cursor: pointer; padding: 4px 10px; font-size: 11px; border-radius: 4px; transition: all 0.2s;">Clear All</button>
     </div>
-    
     <div id="saved-colors-grid" class="presets-grid" style="width: 100%;"></div>
 </div>`;
 
-  const hex = document.getElementById("hex"),
-    rgb = document.getElementById("rgb"),
-    colorNameInput = document.getElementById("colorNameInput"),
-    btnSaveColor = document.getElementById("btnSaveColor"),
-    btnClearColors = document.getElementById("btnClearColors"),
-    savedColorsGrid = document.getElementById("saved-colors-grid");
+  const hex = document.getElementById("hex");
+  const rgb = document.getElementById("rgb");
+  const colorNameInput = document.getElementById("colorNameInput");
+  const btnSaveColor = document.getElementById("btnSaveColor");
+  const btnClearColors = document.getElementById("btnClearColors");
+  const savedColorsGrid = document.getElementById("saved-colors-grid");
 
   const pickerContainer = document.getElementById("color-picker-container");
   pickerContainer.innerHTML = "";
@@ -548,12 +601,14 @@ function renderizarColorPicker(btn) {
     width: 190,
     color: "#ffffff",
     borderWidth: 1,
-    borderColor: "#333",
+    borderColor: "#333"
   });
 
-  const previewGrass = document.getElementById("preview-grass");
-  const previewWood = document.getElementById("preview-wood");
-  const previewWoodB = document.getElementById("preview-woodb");
+  const previews = [
+    document.getElementById("preview-grass"),
+    document.getElementById("preview-wood"),
+    document.getElementById("preview-woodb")
+  ];
 
   const updateInputs = (color) => {
     const hVal = color.hexString.toUpperCase();
@@ -566,9 +621,9 @@ function renderizarColorPicker(btn) {
     rgb.style.color = hVal;
 
     const rgbStyle = `rgb(${rVal})`;
-    if (previewGrass) previewGrass.style.backgroundColor = rgbStyle;
-    if (previewWood) previewWood.style.backgroundColor = rgbStyle;
-    if (previewWoodB) previewWoodB.style.backgroundColor = rgbStyle;
+    previews.forEach((p) => {
+      if (p) p.style.backgroundColor = rgbStyle;
+    });
   };
 
   updateInputs(colorPicker.color);
@@ -581,9 +636,8 @@ function renderizarColorPicker(btn) {
   });
 
   rgb.addEventListener("input", (e) => {
-    let val = e.target.value.trim();
-    let parts = val.split(",").map((n) => parseInt(n.trim()));
-    if (parts.length === 3 && parts.every((n) => !isNaN(n) && n >= 0 && n <= 255)) {
+    const parts = e.target.value.trim().split(",").map((n) => parseInt(n.trim(), 10));
+    if (parts.length === 3 && parts.every((n) => !Number.isNaN(n) && n >= 0 && n <= 255)) {
       colorPicker.color.set({ r: parts[0], g: parts[1], b: parts[2] });
     }
   });
@@ -605,39 +659,36 @@ function renderizarColorPicker(btn) {
 
   function renderizarFavoritos() {
     savedColorsGrid.innerHTML = "";
-    if (savedColors.length === 0) {
+    if (!savedColors.length) {
       savedColorsGrid.innerHTML = "<p style='color:#888; grid-column: 1 / -1; font-size:13px; text-align:left;'>No colors saved yet.</p>";
       return;
     }
 
     const fragment = document.createDocumentFragment();
-
     savedColors.forEach((cor, index) => {
       const corValue = typeof cor === "string" ? cor : cor.value;
       const corName = typeof cor === "string" ? cor : cor.name;
 
       const card = document.createElement("div");
       card.className = "preset-card";
-      card.style.backgroundColor = corValue.includes(",") && !corValue.startsWith("rgb") && !corValue.startsWith("#") ? `rgb(${corValue})` : corValue;
+      card.style.backgroundColor =
+        corValue.includes(",") && !corValue.startsWith("rgb") && !corValue.startsWith("#") ? `rgb(${corValue})` : corValue;
       card.style.borderRadius = "4px";
       card.textContent = corName;
 
       card.onclick = async () => {
         await copiarTexto(corValue);
-        const originalText = card.textContent;
-        card.textContent = "Copied!";
-        setTimeout(() => { card.textContent = originalText; }, 1000);
+        feedbackTemporario(card, "Copied!");
       };
 
       card.oncontextmenu = (e) => {
         e.preventDefault();
         savedColors.splice(index, 1);
-        localStorage.setItem("jjs_saved_colors", JSON.stringify(savedColors));
+        salvarJSONStorage(STORAGE_KEYS.colors, savedColors);
         renderizarFavoritos();
       };
       fragment.appendChild(card);
     });
-
     savedColorsGrid.appendChild(fragment);
   }
 
@@ -654,23 +705,19 @@ function renderizarColorPicker(btn) {
 
     if (!isDuplicate) {
       savedColors.push({ value: currentColor, name: customName });
-      localStorage.setItem("jjs_saved_colors", JSON.stringify(savedColors));
+      salvarJSONStorage(STORAGE_KEYS.colors, savedColors);
       renderizarFavoritos();
       colorNameInput.value = "";
-      const textoOriginal = btnSaveColor.textContent;
-      btnSaveColor.textContent = "Saved!";
-      setTimeout(() => { btnSaveColor.textContent = textoOriginal; }, 1000);
+      feedbackTemporario(btnSaveColor, "Saved!");
     } else {
-      const textoOriginal = btnSaveColor.textContent;
-      btnSaveColor.textContent = "Exists!";
-      setTimeout(() => { btnSaveColor.textContent = textoOriginal; }, 1000);
+      feedbackTemporario(btnSaveColor, "Exists!");
     }
   };
 
   btnClearColors.onclick = () => {
     if (confirm("Are you sure you want to delete all saved colors?")) {
       savedColors = [];
-      localStorage.removeItem("jjs_saved_colors");
+      localStorage.removeItem(STORAGE_KEYS.colors);
       renderizarFavoritos();
     }
   };
@@ -681,28 +728,27 @@ function renderizarColorPicker(btn) {
   const pickerDot = document.getElementById("pickerDot");
   const extractedColorDisplay = document.getElementById("extractedColorDisplay");
   const ctx = imgCanvas.getContext("2d");
-  let canvasImage = new Image();
+  const canvasImage = new Image();
 
-  pasteListenerColorPicker = (e) => {
+  state.pasteListenerColorPicker = (e) => {
     if (!document.getElementById("imgCanvas")) {
-      window.removeEventListener("paste", pasteListenerColorPicker);
-      pasteListenerColorPicker = null;
+      window.removeEventListener("paste", state.pasteListenerColorPicker);
+      state.pasteListenerColorPicker = null;
       return;
     }
     const itens = (e.clipboardData || e.originalEvent.clipboardData).items;
-    for (let index in itens) {
-      let item = itens[index];
+    for (const index in itens) {
+      const item = itens[index];
       if (item.kind === "file" && item.type.includes("image")) {
-        let blob = item.getAsFile();
-        carregarImagemNaCanvas(blob);
+        carregarImagemNaCanvas(item.getAsFile());
         break;
       }
     }
   };
-  window.addEventListener("paste", pasteListenerColorPicker);
+  window.addEventListener("paste", state.pasteListenerColorPicker);
 
   imageInput.addEventListener("change", (e) => {
-    if (e.target.files && e.target.files[0]) carregarImagemNaCanvas(e.target.files[0]);
+    if (e.target.files?.[0]) carregarImagemNaCanvas(e.target.files[0]);
   });
 
   function carregarImagemNaCanvas(file) {
@@ -723,24 +769,18 @@ function renderizarColorPicker(btn) {
 
   const extrairCorDaCanvas = (e) => {
     const rect = imgCanvas.getBoundingClientRect();
-    let xVisivel = e.clientX - rect.left;
-    let yVisivel = e.clientY - rect.top;
-
-    xVisivel = Math.max(0, Math.min(xVisivel, rect.width - 1));
-    yVisivel = Math.max(0, Math.min(yVisivel, rect.height - 1));
+    const xVisivel = Math.max(0, Math.min(e.clientX - rect.left, rect.width - 1));
+    const yVisivel = Math.max(0, Math.min(e.clientY - rect.top, rect.height - 1));
 
     pickerDot.style.display = "block";
-    pickerDot.style.left = xVisivel + "px";
-    pickerDot.style.top = yVisivel + "px";
+    pickerDot.style.left = `${xVisivel}px`;
+    pickerDot.style.top = `${yVisivel}px`;
 
-    const scaleX = imgCanvas.width / rect.width;
-    const scaleY = imgCanvas.height / rect.height;
-    const xInterno = Math.floor(xVisivel * scaleX);
-    const yInterno = Math.floor(yVisivel * scaleY);
-
+    const xInterno = Math.floor(xVisivel * (imgCanvas.width / rect.width));
+    const yInterno = Math.floor(yVisivel * (imgCanvas.height / rect.height));
     const pixel = ctx.getImageData(xInterno, yInterno, 1, 1).data;
-    colorPicker.color.set({ r: pixel[0], g: pixel[1], b: pixel[2] });
 
+    colorPicker.color.set({ r: pixel[0], g: pixel[1], b: pixel[2] });
     const rgbStr = `${pixel[0]},${pixel[1]},${pixel[2]}`;
     extractedColorDisplay.style.backgroundColor = `rgb(${rgbStr})`;
     extractedColorDisplay.textContent = `Selected: ${rgbStr}`;
@@ -766,20 +806,10 @@ function renderizarColorPicker(btn) {
 }
 
 function carregarPresets(url, btn) {
-  const childContainer = document.getElementById("childTagsContainer");
-  if(childContainer) childContainer.classList.add("hidden");
-
-  if (pasteListenerColorPicker) {
-    window.removeEventListener("paste", pasteListenerColorPicker);
-    pasteListenerColorPicker = null;
-  }
-  document.body.classList.remove("focus-mode-active");
-  linkOriginalAtual = url;
-  document.querySelectorAll("nav button").forEach((b) => b.classList.remove("ativo"));
-  document.querySelectorAll(".tag-pill").forEach((p) => p.classList.remove("active"));
-
-  if (btn) btn.classList.add("ativo");
-  conteudo.innerHTML = '<div class="status-msg">Loading presets...</div>';
+  limparListenersTemporarios();
+  atualizarBotoesAtivos(btn);
+  state.linkOriginalAtual = url;
+  dom.conteudo.innerHTML = '<div class="status-msg">Loading presets...</div>';
 
   fetch(url)
     .then((res) => {
@@ -787,27 +817,39 @@ function carregarPresets(url, btn) {
       return res.json();
     })
     .then((data) => {
-      presetsAtuais = data;
-      renderizarPresets(presetsAtuais, "");
+      state.presetsAtuais = data;
+      renderizarPresets(state.presetsAtuais, "");
     })
-    .catch(() => { conteudo.innerHTML = '<div class="status-msg" style="color:red;">Error loading presets.</div>'; });
+    .catch(() => {
+      dom.conteudo.innerHTML = '<div class="status-msg" style="color:red;">Error loading presets.</div>';
+    });
 }
 
-function extrairNumerosRGB(val) {
-  if (!val) return "";
-  let str = Array.isArray(val) ? val[0] : val;
-  if (typeof str !== "string") str = String(str);
-  return str.replace(/rgba?\((.*?)\)/gi, "$1").trim();
+function extrairCoresItemPreset(item) {
+  const rawRgb = item.rgb || item.color || item;
+  const nameVal = item.name || (typeof rawRgb === "string" ? rawRgb : "Unnamed");
+  const arrayColors = [];
+
+  if (Array.isArray(item.colors)) {
+    arrayColors.push(...item.colors.map((c) => extrairNumerosRGB(c)));
+  } else if (item.rgb1) {
+    arrayColors.push(extrairNumerosRGB(item.rgb1));
+    if (item.rgb2) arrayColors.push(extrairNumerosRGB(item.rgb2));
+  } else {
+    arrayColors.push(extrairNumerosRGB(rawRgb));
+  }
+
+  return { nameVal, arrayColors };
 }
 
 function renderizarPresets(data, termo) {
-  conteudo.innerHTML = "";
+  dom.conteudo.innerHTML = "";
 
-  let grupos = [];
+  const grupos = [];
   let grupoAtual = { cat: "JJS Buildings Colors", color: null, items: [] };
   let primeiraCategoriaEncontrada = false;
   let mcatAtual = "_default_";
-  let mcatColors = {};
+  const mcatColors = {};
 
   data.forEach((item) => {
     if (item.cat) {
@@ -826,8 +868,7 @@ function renderizarPresets(data, termo) {
         if (item.color || item.rgb) mcatColors[mcatAtual] = item.color || item.rgb;
         if (!item.name && !item.rgb && !item.colors) return;
       }
-      let newItem = { ...item, _appliedMcat: mcatAtual };
-      grupoAtual.items.push(newItem);
+      grupoAtual.items.push({ ...item, _appliedMcat: mcatAtual });
     }
   });
   grupos.push(grupoAtual);
@@ -836,22 +877,9 @@ function renderizarPresets(data, termo) {
 
   grupos.forEach((grupo) => {
     const itensFiltrados = grupo.items.filter((item) => {
-      const rawRgb = item.rgb || item.color || item;
-      const nameVal = item.name || (typeof rawRgb === "string" ? rawRgb : "Unnamed");
+      const { nameVal, arrayColors } = extrairCoresItemPreset(item);
       const mcatVal = item._appliedMcat || "";
-
-      let arrayColors = [];
-      if (Array.isArray(item.colors)) {
-        arrayColors = item.colors.map((c) => extrairNumerosRGB(c));
-      } else if (item.rgb1) {
-        arrayColors.push(extrairNumerosRGB(item.rgb1));
-        if (item.rgb2) arrayColors.push(extrairNumerosRGB(item.rgb2));
-      } else {
-        arrayColors.push(extrairNumerosRGB(rawRgb));
-      }
-
-      let copyText = arrayColors.join(" ALT ");
-
+      const copyText = arrayColors.join(" ALT ");
       return (
         nameVal.toLowerCase().includes(termoBusca) ||
         copyText.toLowerCase().includes(termoBusca) ||
@@ -859,107 +887,82 @@ function renderizarPresets(data, termo) {
       );
     });
 
-    if (itensFiltrados.length > 0) {
-      const h2 = document.createElement("h2");
-      h2.textContent = grupo.cat;
+    if (!itensFiltrados.length) return;
 
-      let catColor = "";
-      if (grupo.color) catColor = extrairNumerosRGB(grupo.color);
-      if (catColor) {
-        h2.style.color = `rgb(${catColor})`;
-        h2.style.borderBottomColor = `rgb(${catColor})`;
+    const catColor = grupo.color ? extrairNumerosRGB(grupo.color) : "";
+    const corpoCat = document.createElement("div");
+    corpoCat.className = "cat-body";
+
+    const chave = chaveCategoria("preset", grupo.cat);
+    const { h2, fechada } = criarCabecalhoCategoria(chave, grupo.cat, catColor, { corpo: corpoCat });
+    if (fechada) corpoCat.classList.add("hidden");
+
+    const mcats = { _default_: [] };
+    itensFiltrados.forEach((item) => {
+      const m = item._appliedMcat || "_default_";
+      if (!mcats[m]) mcats[m] = [];
+      mcats[m].push(item);
+    });
+
+    const orderedKeys = ["_default_", ...Object.keys(mcats).filter((k) => k !== "_default_")];
+
+    orderedKeys.forEach((mcatName) => {
+      const itemsInMcat = mcats[mcatName];
+      if (!itemsInMcat.length) return;
+
+      if (mcatName !== "_default_") {
+        const h3 = document.createElement("h3");
+        h3.className = "mcat-title";
+        h3.textContent = mcatName;
+        const currentMcatColor = mcatColors[mcatName] ? extrairNumerosRGB(mcatColors[mcatName]) : catColor;
+        if (currentMcatColor) {
+          h3.style.color = `rgb(${currentMcatColor})`;
+          h3.style.borderBottomColor = `rgb(${currentMcatColor})`;
+        }
+        corpoCat.appendChild(h3);
       }
-      conteudo.appendChild(h2);
 
-      let mcats = { _default_: [] };
-      itensFiltrados.forEach((item) => {
-        let m = item._appliedMcat || "_default_";
-        if (!mcats[m]) mcats[m] = [];
-        mcats[m].push(item);
-      });
+      const grid = document.createElement("div");
+      grid.className = "presets-grid";
 
-      let mcatKeys = Object.keys(mcats).filter((k) => k !== "_default_");
-      let orderedKeys = ["_default_", ...mcatKeys];
+      itemsInMcat.forEach((item) => {
+        const { nameVal, arrayColors } = extrairCoresItemPreset(item);
+        const copyText = arrayColors.join(" ");
+        const card = document.createElement("div");
+        card.className = "preset-card";
 
-      orderedKeys.forEach((mcatName) => {
-        let itemsInMcat = mcats[mcatName];
-        if (itemsInMcat.length === 0) return;
-
-        if (mcatName !== "_default_") {
-          const h3 = document.createElement("h3");
-          h3.className = "mcat-title";
-          h3.textContent = mcatName;
-
-          let currentMcatColor = mcatColors[mcatName] ? extrairNumerosRGB(mcatColors[mcatName]) : catColor;
-          if (currentMcatColor) {
-            h3.style.color = `rgb(${currentMcatColor})`;
-            h3.style.borderBottomColor = `rgb(${currentMcatColor})`;
-          }
-          conteudo.appendChild(h3);
+        if (arrayColors.length > 1) {
+          card.style.background = construirGradienteCSS(arrayColors, "90deg");
+        } else if (arrayColors.length === 1) {
+          card.style.backgroundColor = `rgb(${arrayColors[0]})`;
         }
 
-        const grid = document.createElement("div");
-        grid.className = "presets-grid";
-
-        itemsInMcat.forEach((item) => {
-          const rawRgb = item.rgb || item.color || item;
-          const nameVal = item.name || (typeof rawRgb === "string" ? rawRgb : "Unnamed");
-
-          let arrayColors = [];
-          if (Array.isArray(item.colors)) {
-            arrayColors = item.colors.map((c) => extrairNumerosRGB(c));
-          } else if (item.rgb1) {
-            arrayColors.push(extrairNumerosRGB(item.rgb1));
-            if (item.rgb2) arrayColors.push(extrairNumerosRGB(item.rgb2));
-          } else {
-            arrayColors.push(extrairNumerosRGB(rawRgb));
-          }
-
-          let copyText = arrayColors.join(" ");
-          const card = document.createElement("div");
-          card.className = "preset-card";
-
-          if (arrayColors.length > 1) {
-            const gradientColors = arrayColors.map((c) => `rgb(${c})`).join(", ");
-            card.style.background = `linear-gradient(90deg, ${gradientColors})`;
-          } else if (arrayColors.length === 1) {
-            card.style.backgroundColor = `rgb(${arrayColors[0]})`;
-          }
-
-          card.textContent = nameVal;
-
-          card.onclick = async () => {
-            await copiarTexto(copyText);
-            const originalText = card.textContent;
-            card.textContent = "Copied!";
-            setTimeout(() => { card.textContent = originalText; }, 1000);
-          };
-          grid.appendChild(card);
-        });
-        conteudo.appendChild(grid);
+        card.textContent = nameVal;
+        card.onclick = async () => {
+          await copiarTexto(copyText);
+          feedbackTemporario(card, "Copied!");
+        };
+        grid.appendChild(card);
       });
-    }
+
+      corpoCat.appendChild(grid);
+    });
+
+    dom.conteudo.append(h2, corpoCat);
   });
 }
 
 function carregarDados(url, btn) {
-  if (pasteListenerColorPicker) {
-    window.removeEventListener("paste", pasteListenerColorPicker);
-    pasteListenerColorPicker = null;
-  }
-  document.body.classList.remove("focus-mode-active");
-  linkOriginalAtual = url;
+  limparListenersTemporarios();
+  state.linkOriginalAtual = url;
   document.querySelectorAll("nav button").forEach((b) => b.classList.remove("ativo"));
 
   if (btn) {
     document.querySelectorAll(".tag-pill").forEach((p) => p.classList.remove("active"));
     btn.classList.add("ativo");
-    
-    const childContainer = document.getElementById("childTagsContainer");
-    if(childContainer) childContainer.classList.add("hidden");
   }
 
-  conteudo.innerHTML = '<div class="status-msg">Loading data...</div>';
+  dom.conteudo.innerHTML = '<div class="status-msg">Loading data...</div>';
 
   fetch(url)
     .then((res) => {
@@ -970,28 +973,20 @@ function carregarDados(url, btn) {
       let contadorGlobal = 1;
       let contadorCategoria = 1;
       let categoriaAnterior = null;
-      let dadosProcessados = [];
+      const dadosProcessados = [];
 
       data.forEach((cat) => {
-        cat.catId = "C" + String(contadorCategoria).padStart(4, "0");
-        contadorCategoria++;
-        let itensMapeados = [];
+        cat.catId = `C${String(contadorCategoria++).padStart(4, "0")}`;
+        const itensMapeados = [];
 
         if (cat.items) {
           cat.items.forEach((item) => {
-            item.autoId = String(contadorGlobal).padStart(4, "0");
-            contadorGlobal++;
-
+            item.autoId = String(contadorGlobal++).padStart(4, "0");
             if (!item.name || item.name.trim() === "") {
-              let novoNome = cat.category || "";
-              if (!novoNome.endsWith(":")) novoNome += ":";
+              const novoNome = (cat.category || "").endsWith(":") ? cat.category || "" : `${cat.category || ""}:`;
               item.name = novoNome;
-
-              if (categoriaAnterior) {
-                categoriaAnterior.items.push(item);
-              } else {
-                itensMapeados.push(item);
-              }
+              if (categoriaAnterior) categoriaAnterior.items.push(item);
+              else itensMapeados.push(item);
             } else {
               itensMapeados.push(item);
             }
@@ -1001,207 +996,145 @@ function carregarDados(url, btn) {
         }
 
         cat.items = itensMapeados;
-        if (cat.items.length > 0) {
-          dadosProcessados.push(cat);
-          categoriaAnterior = cat;
-        } else if (modoAdminAtivo) {
+        if (cat.items.length > 0 || state.modoAdminAtivo) {
           dadosProcessados.push(cat);
           categoriaAnterior = cat;
         }
       });
 
-      dadosAtuais = dadosProcessados;
-      isCodesAtual = url.includes("codes.json");
-      renderizarItens(dadosAtuais, isCodesAtual, campoPesquisa.value);
+      state.dadosAtuais = dadosProcessados;
+      state.isCodesAtual = url.includes("codes.json");
+      renderizarItens(state.dadosAtuais, state.isCodesAtual, dom.campoPesquisa.value);
     })
-    .catch(() => { conteudo.innerHTML = `<div class="status-msg" style="color:red;">Error loading ${url}.</div>`; });
+    .catch(() => {
+      dom.conteudo.innerHTML = `<div class="status-msg" style="color:red;">Error loading ${url}.</div>`;
+    });
 }
 
 function renderizarItens(data, isCodes, termo) {
-  conteudo.innerHTML = "";
+  dom.conteudo.innerHTML = "";
   const termoBusca = termo.toLowerCase();
 
   data.forEach((cat) => {
     const categoriaBate = cat.category ? cat.category.toLowerCase().includes(termoBusca) : false;
-    const catIdBate = modoAdminAtivo && cat.catId ? cat.catId.toLowerCase().includes(termoBusca) : false;
+    const catIdBate = state.modoAdminAtivo && cat.catId ? cat.catId.toLowerCase().includes(termoBusca) : false;
 
     const itens = cat.items.filter((i) => {
       if (categoriaBate || catIdBate) return true;
-      const nomeMatch = i.name ? i.name.toLowerCase().includes(termoBusca) : false;
-      const idMatch = i.id ? i.id.toString().toLowerCase().includes(termoBusca) : false;
-      const codeMatch = i.code ? i.code.toString().toLowerCase().includes(termoBusca) : false;
-      const autoIdMatch = modoAdminAtivo && i.autoId ? i.autoId.toString().includes(termoBusca) : false;
-      const infMatch = i.inf ? i.inf.toString().toLowerCase().includes(termoBusca) : false;
-      const confMatch = i.conf ? i.conf.toString().toLowerCase().includes(termoBusca) : false;
-      const nametMatch = i.namet ? i.namet.toString().toLowerCase().includes(termoBusca) : false;
-      const alttMatch = i.altt ? i.altt.toString().toLowerCase().includes(termoBusca) : false;
-
-      return (nomeMatch || idMatch || codeMatch || autoIdMatch || infMatch || confMatch || nametMatch || alttMatch);
+      return ["name", "id", "code", "inf", "conf", "namet", "altt"].some((campo) =>
+        i[campo] ? i[campo].toString().toLowerCase().includes(termoBusca) : false
+      ) || (state.modoAdminAtivo && i.autoId ? i.autoId.toString().includes(termoBusca) : false);
     });
 
-    if (itens.length > 0 || modoAdminAtivo) {
-      const h2 = document.createElement("h2");
-      if (modoAdminAtivo) {
-        h2.innerHTML = `${cat.category} 
-          <span style="color:#ff9800; font-size:14px; font-weight:normal; float:right; display:flex; align-items:center;">
-            [Admin Cat: ${cat.catId}]
-            <button class="admin-btn-small" onclick="abrirModalEdicao(null, '${cat.catId}')">➕ Add Item</button>
-          </span>`;
-      } else {
-        h2.textContent = cat.category;
-      }
-      conteudo.appendChild(h2);
+    if (!itens.length && !state.modoAdminAtivo) return;
 
-      itens.forEach((i) => {
-        const hasAlts = i.namet && i.altt;
-        let nametArr = [];
-        let alttArr = [];
+    const corpoCat = document.createElement("div");
+    corpoCat.className = "cat-body";
 
-        if (hasAlts) {
-          nametArr = Array.isArray(i.namet) ? i.namet : String(i.namet).split(',').map(s=>s.trim());
-          alttArr = Array.isArray(i.altt) ? i.altt : String(i.altt).split(',').map(s=>s.trim());
+    const chave = chaveCategoria("dados", cat.catId || cat.category);
+    const adminHtml = state.modoAdminAtivo
+      ? `[Admin Cat: ${cat.catId}] <button class="admin-btn-small" onclick="abrirModalEdicao(null, '${cat.catId}')">➕ Add Item</button>`
+      : null;
+
+    const { h2, fechada } = criarCabecalhoCategoria(chave, cat.category, null, {
+      corpo: corpoCat,
+      adminHtml
+    });
+    if (fechada) corpoCat.classList.add("hidden");
+
+    itens.forEach((i) => {
+      const hasAlts = Boolean(i.namet && i.altt);
+      const nametArr = hasAlts ? (Array.isArray(i.namet) ? i.namet : String(i.namet).split(",").map((s) => s.trim())) : [];
+      const alttArr = hasAlts ? (Array.isArray(i.altt) ? i.altt : String(i.altt).split(",").map((s) => s.trim())) : [];
+
+      const nomeParaExibir = i.name ? i.name.replace(/:$/, "") : "Unnamed";
+      let extraHtml = "";
+      if (i.inf) extraHtml += `<div style="font-size: 11px; opacity: 0.75; margin-top: 5px; font-weight: normal;">ℹ️ ${i.inf}</div>`;
+      if (i.conf) extraHtml += `<div style="font-size: 11px; color: #4caf50; margin-top: 2px; font-weight: normal;">⚙️ ${i.conf}</div>`;
+
+      const mainContentHtml = state.modoAdminAtivo
+        ? `<div style="font-weight:bold;">${nomeParaExibir}</div>${extraHtml}
+           <span style="color:#ff9800; float:right; display:flex; align-items:center; margin-top: ${extraHtml ? "-25px" : "-18px"};">
+             [Admin ID: ${i.autoId}]
+             <button class="admin-btn-small edit-btn" data-autoid="${i.autoId}" data-catid="${cat.catId}">✏️ Edit</button>
+           </span>`
+        : `<div style="font-weight:bold;">${isCodes ? nomeParaExibir : `${nomeParaExibir}:${i.id || "No ID"}`}</div>${extraHtml}`;
+
+      const acaoCopiarPrincipal = async (e, alvo) => {
+        if (e.target.classList.contains("edit-btn")) {
+          e.stopPropagation();
+          abrirModalEdicao(e.target.dataset.autoid, e.target.dataset.catid);
+          return;
         }
-
-        const nomeParaExibir = i.name ? i.name.replace(/:$/, "") : "Unnamed";
-        let extraHtml = "";
-        if (i.inf) extraHtml += `<div style="font-size: 11px; opacity: 0.75; margin-top: 5px; font-weight: normal;">ℹ️ ${i.inf}</div>`;
-        if (i.conf) extraHtml += `<div style="font-size: 11px; color: #4caf50; margin-top: 2px; font-weight: normal;">⚙️ ${i.conf}</div>`;
-
-        let mainContentHtml = "";
-        if (modoAdminAtivo) {
-          mainContentHtml = `<div style="font-weight:bold;">${nomeParaExibir}</div>${extraHtml}
-            <span style="color:#ff9800; float:right; display:flex; align-items:center; margin-top: ${extraHtml ? "-25px" : "-18px"};">
-              [Admin ID: ${i.autoId}]
-              <button class="admin-btn-small edit-btn" data-autoid="${i.autoId}" data-catid="${cat.catId}">✏️ Edit</button>
-            </span>`;
-        } else {
-          mainContentHtml = `<div style="font-weight:bold;">${isCodes ? nomeParaExibir : `${nomeParaExibir}:${i.id || "No ID"}`}</div>${extraHtml}`;
+        const val = state.modoAdminAtivo ? i.autoId : isCodes ? i.code : i.id;
+        if (val) {
+          await copiarTexto(val);
+          feedbackTemporario(alvo, "Copied!", true);
         }
+      };
 
-        if (hasAlts && nametArr.length > 0) {
-          const wrapper = document.createElement("div");
-          wrapper.className = "item-wrapper";
-          if (modoAdminAtivo) wrapper.style.borderLeftColor = "#ff9800";
-          else wrapper.style.borderLeftColor = "#555";
+      if (hasAlts && nametArr.length > 0) {
+        const wrapper = document.createElement("div");
+        wrapper.className = "item-wrapper";
+        wrapper.style.borderLeftColor = state.modoAdminAtivo ? "#ff9800" : "#555";
 
-          const mainDiv = document.createElement("div");
-          mainDiv.className = "item-main";
+        const mainDiv = document.createElement("div");
+        mainDiv.className = "item-main";
 
-          const copyArea = document.createElement("div");
-          copyArea.className = "item-copy-area";
-          copyArea.innerHTML = mainContentHtml;
+        const copyArea = document.createElement("div");
+        copyArea.className = "item-copy-area";
+        copyArea.innerHTML = mainContentHtml;
+        copyArea.onclick = (e) => acaoCopiarPrincipal(e, copyArea);
 
-          const toggleArea = document.createElement("div");
-          toggleArea.className = "item-toggle-area";
-          toggleArea.innerHTML = "▼";
+        const toggleArea = document.createElement("div");
+        toggleArea.className = "item-toggle-area";
+        toggleArea.innerHTML = "▼";
 
-          mainDiv.appendChild(copyArea);
-          mainDiv.appendChild(toggleArea);
-          wrapper.appendChild(mainDiv);
+        const altsDiv = document.createElement("div");
+        altsDiv.className = "item-alts hidden";
 
-          const altsDiv = document.createElement("div");
-          altsDiv.className = "item-alts hidden";
-
-          for (let idx = 0; idx < nametArr.length; idx++) {
-            const altName = nametArr[idx];
-            const altId = alttArr[idx] || "";
-
-            const altBtn = document.createElement("div");
-            altBtn.className = "alt-copy-area";
-            altBtn.innerHTML = `<b>${altName}</b>: ${altId}`;
-
-            altBtn.onclick = async (e) => {
-              e.stopPropagation();
-              const val = altId;
-              if (val) {
-                await copiarTexto(val);
-                altBtn.classList.add("btnClicado");
-                const originalHTML = altBtn.innerHTML;
-                altBtn.innerHTML = "Copied!";
-                setTimeout(() => {
-                  altBtn.classList.remove("btnClicado");
-                  altBtn.innerHTML = originalHTML;
-                }, 1000);
-              }
-            };
-            altsDiv.appendChild(altBtn);
-          }
-
-          wrapper.appendChild(altsDiv);
-
-          toggleArea.onclick = (e) => {
+        nametArr.forEach((altName, idx) => {
+          const altId = alttArr[idx] || "";
+          const altBtn = document.createElement("div");
+          altBtn.className = "alt-copy-area";
+          altBtn.innerHTML = `<b>${altName}</b>: ${altId}`;
+          altBtn.onclick = async (e) => {
             e.stopPropagation();
-            altsDiv.classList.toggle("hidden");
-            toggleArea.innerHTML = altsDiv.classList.contains("hidden") ? "▼" : "▲";
+            if (!altId) return;
+            await copiarTexto(altId);
+            feedbackTemporario(altBtn, "Copied!", true);
           };
+          altsDiv.appendChild(altBtn);
+        });
 
-          copyArea.onclick = async (e) => {
-            if (e.target.classList.contains("edit-btn")) {
-              e.stopPropagation();
-              abrirModalEdicao(e.target.dataset.autoid, e.target.dataset.catid);
-              return;
-            }
-            const val = modoAdminAtivo ? i.autoId : isCodes ? i.code : i.id;
-            if (val) {
-              await copiarTexto(val);
-              copyArea.classList.add("btnClicado");
-              const originalHTML = copyArea.innerHTML;
-              copyArea.innerHTML = "Copied!";
-              setTimeout(() => {
-                copyArea.classList.remove("btnClicado");
-                copyArea.innerHTML = originalHTML;
-              }, 1000);
-            }
-          };
-          conteudo.appendChild(wrapper);
-        } else {
-          const el = document.createElement("button");
-          el.className = "code-btn";
-          el.innerHTML = mainContentHtml;
-          if (modoAdminAtivo) el.style.borderLeftColor = "#ff9800";
-          else el.style.borderLeftColor = "#555";
+        toggleArea.onclick = (e) => {
+          e.stopPropagation();
+          altsDiv.classList.toggle("hidden");
+          toggleArea.innerHTML = altsDiv.classList.contains("hidden") ? "▼" : "▲";
+        };
 
-          el.onclick = async (e) => {
-            if (e.target.classList.contains("edit-btn")) {
-              e.stopPropagation();
-              abrirModalEdicao(e.target.dataset.autoid, e.target.dataset.catid);
-              return;
-            }
+        mainDiv.append(copyArea, toggleArea);
+        wrapper.append(mainDiv, altsDiv);
+        corpoCat.appendChild(wrapper);
+      } else {
+        const el = document.createElement("button");
+        el.className = "code-btn";
+        el.innerHTML = mainContentHtml;
+        el.style.borderLeftColor = state.modoAdminAtivo ? "#ff9800" : "#555";
+        el.onclick = (e) => acaoCopiarPrincipal(e, el);
+        corpoCat.appendChild(el);
+      }
+    });
 
-            const val = modoAdminAtivo ? i.autoId : isCodes ? i.code : i.id;
-            if (val) {
-              await copiarTexto(val);
-              el.classList.add("btnClicado");
-              const originalHTML = el.innerHTML;
-              el.innerHTML = "Copied!";
-              setTimeout(() => {
-                el.classList.remove("btnClicado");
-                el.innerHTML = originalHTML;
-              }, 1000);
-            }
-          };
-          conteudo.appendChild(el);
-        }
-      });
-    }
+    dom.conteudo.append(h2, corpoCat);
   });
 }
 
 function carregarLogs(url, btn) {
-  const childContainer = document.getElementById("childTagsContainer");
-  if(childContainer) childContainer.classList.add("hidden");
-
-  if (pasteListenerColorPicker) {
-    window.removeEventListener("paste", pasteListenerColorPicker);
-    pasteListenerColorPicker = null;
-  }
-  document.body.classList.remove("focus-mode-active");
-  linkOriginalAtual = url;
-  document.querySelectorAll("nav button").forEach((b) => b.classList.remove("ativo"));
-  document.querySelectorAll(".tag-pill").forEach((p) => p.classList.remove("active"));
-
-  if (btn) btn.classList.add("ativo");
-  conteudo.innerHTML = '<div class="status-msg">Loading logs...</div>';
+  limparListenersTemporarios();
+  atualizarBotoesAtivos(btn);
+  state.linkOriginalAtual = url;
+  dom.conteudo.innerHTML = '<div class="status-msg">Loading logs...</div>';
 
   fetch(url)
     .then((res) => {
@@ -1209,81 +1142,81 @@ function carregarLogs(url, btn) {
       return res.text();
     })
     .then((text) => {
-      logsAtuais = text.split(/\r?\n/).map((linha) => linha.trim()).filter((linha) => linha.length > 0);
-      renderizarLogs(logsAtuais, "");
+      state.logsAtuais = text.split(/\r?\n/).map((linha) => linha.trim()).filter(Boolean);
+      renderizarLogs(state.logsAtuais, "");
     })
-    .catch(() => { conteudo.innerHTML = '<div class="status-msg" style="color:red;">Error loading log.txt.</div>'; });
+    .catch(() => {
+      dom.conteudo.innerHTML = '<div class="status-msg" style="color:red;">Error loading log.txt.</div>';
+    });
 }
 
 function formatarTextoLog(texto) {
-  let resultado = texto;
-  resultado = resultado.replace(/dis @([a-zA-Z0-9_.-]+)/gi, '<a href="https://discord.com/users/$1" target="_blank" class="social-link dis">Discord: @$1</a>');
-  resultado = resultado.replace(/ins @([a-zA-Z0-9_.-]+)/gi, '<a href="https://instagram.com/$1" target="_blank" class="social-link ins">Instagram: @$1</a>');
-  resultado = resultado.replace(/ttk @([a-zA-Z0-9_.-]+)/gi, '<a href="https://tiktok.com/@$1" target="_blank" class="social-link ttk">TikTok: @$1</a>');
-  resultado = resultado.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
-  resultado = resultado.replace(/\~\~(.*?)\~\~/g, '<span class="log-small">$1</span>');
-  resultado = resultado.replace(/\*rgb,(\d{1,3}),(\d{1,3}),(\d{1,3})\s(.*?)\*/g, '<span style="color: rgb($1,$2,$3);">$4</span>');
-  resultado = resultado.replace(/\|\|(.*?)\|\|/g, '<span class="log-header">$1</span>');
-  resultado = resultado.replace(/\|(.*?)\|/g, '<span style="font-size: 24px; display: inline-block; margin: 5px 0;">$1</span>');
-  resultado = resultado.replace(/\$(.*?)\$/g, '<span style="text-decoration: underline;">$1</span>');
-  return resultado;
+  return texto
+    .replace(/dis @([a-zA-Z0-9_.-]+)/gi, '<a href="https://discord.com/users/$1" target="_blank" class="social-link dis">Discord: @$1</a>')
+    .replace(/ins @([a-zA-Z0-9_.-]+)/gi, '<a href="https://instagram.com/$1" target="_blank" class="social-link ins">Instagram: @$1</a>')
+    .replace(/ttk @([a-zA-Z0-9_.-]+)/gi, '<a href="https://tiktok.com/@$1" target="_blank" class="social-link ttk">TikTok: @$1</a>')
+    .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+    .replace(/~~(.*?)~~/g, '<span class="log-small">$1</span>')
+    .replace(/\*rgb,(\d{1,3}),(\d{1,3}),(\d{1,3})\s(.*?)\*/g, '<span style="color: rgb($1,$2,$3);">$4</span>')
+    .replace(/\|\|(.*?)\|\|/g, '<span class="log-header">$1</span>')
+    .replace(/\|(.*?)\|/g, '<span style="font-size: 24px; display: inline-block; margin: 5px 0;">$1</span>')
+    .replace(/\$(.*?)\$/g, '<span style="text-decoration: underline;">$1</span>');
 }
 
 function renderizarLogs(logs, termo) {
-  conteudo.innerHTML = "";
+  dom.conteudo.innerHTML = "";
   const logHeaderWrapper = document.createElement("div");
-  logHeaderWrapper.style.cssText = "display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #333; padding-bottom: 10px; margin-top: 30px;";
+  logHeaderWrapper.style.cssText =
+    "display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #333; padding-bottom: 10px; margin-top: 30px;";
 
   const h2 = document.createElement("h2");
   h2.textContent = "ABOUT ME:";
   h2.style.cssText = "margin: 0; border: none; padding: 0;";
 
   const focusBtn = document.createElement("button");
-  focusBtn.textContent = document.body.classList.contains("focus-mode-active") ? "Exit Focus Mode" : "Toggle Focus Mode";
-  focusBtn.style.cssText = "background: #1e1e1e; color: #fff; border: 1px solid #333; padding: 8px 16px; font-weight: bold; cursor: pointer; border-radius: 2px; font-size: 12px;";
-  focusBtn.onclick = () => {
-    document.body.classList.toggle("focus-mode-active");
+  const atualizarTextoFocus = () => {
     focusBtn.textContent = document.body.classList.contains("focus-mode-active") ? "Exit Focus Mode" : "Toggle Focus Mode";
   };
+  atualizarTextoFocus();
+  focusBtn.style.cssText =
+    "background: #1e1e1e; color: #fff; border: 1px solid #333; padding: 8px 16px; font-weight: bold; cursor: pointer; border-radius: 2px; font-size: 12px;";
+  focusBtn.onclick = () => {
+    document.body.classList.toggle("focus-mode-active");
+    atualizarTextoFocus();
+  };
 
-  logHeaderWrapper.appendChild(h2);
-  logHeaderWrapper.appendChild(focusBtn);
-  conteudo.appendChild(logHeaderWrapper);
+  logHeaderWrapper.append(h2, focusBtn);
 
   const wrapper = document.createElement("div");
   wrapper.style.cssText = "display: flex; flex-direction: column; gap: 2px; padding: 10px 0; text-align: left;";
 
+  const termoLower = termo.toLowerCase();
   logs.forEach((textoBruto) => {
-    if (textoBruto.toLowerCase().includes(termo.toLowerCase())) {
-      const p = document.createElement("p");
-      p.style.cssText = "margin: 0; padding: 0; line-height: 1; font-size: 15px; word-break: break-word;";
-      p.innerHTML = formatarTextoLog(textoBruto);
-      wrapper.appendChild(p);
-    }
+    if (!textoBruto.toLowerCase().includes(termoLower)) return;
+    const p = document.createElement("p");
+    p.style.cssText = "margin: 0; padding: 0; line-height: 1; font-size: 15px; word-break: break-word;";
+    p.innerHTML = formatarTextoLog(textoBruto);
+    wrapper.appendChild(p);
   });
-  conteudo.appendChild(wrapper);
+
+  dom.conteudo.append(logHeaderWrapper, wrapper);
 }
 
 function dispararPesquisaAtual(valor) {
-  const abaAtivaElement = document.querySelector("nav button.ativo");
-  const abaAtiva = abaAtivaElement ? abaAtivaElement.textContent : "";
-
-  if (abaAtiva !== "Colors" && abaAtiva !== "Logs" && abaAtiva !== "Presets" && abaAtiva !== "Tools") {
-    renderizarItens(dadosAtuais, isCodesAtual, valor);
-  } else if (abaAtiva === "Logs") {
-    renderizarLogs(logsAtuais, valor);
-  } else if (abaAtiva === "Presets") {
-    renderizarPresets(presetsAtuais, valor);
-  }
+  const abaAtiva = document.querySelector("nav button.ativo")?.textContent || "";
+  if (abaAtiva === "Colors" || abaAtiva === "Tools") return;
+  if (abaAtiva === "Logs") renderizarLogs(state.logsAtuais, valor);
+  else if (abaAtiva === "Presets") renderizarPresets(state.presetsAtuais, valor);
+  else renderizarItens(state.dadosAtuais, state.isCodesAtual, valor);
 }
 
 function renderizarPillsTags() {
-  const container = document.getElementById("tagsContainer");
-  const childContainer = document.getElementById("childTagsContainer");
-  
+  const container = dom.tagsContainer;
+  const childContainer = dom.childTagsContainer;
+
   container.innerHTML = "";
   container.classList.remove("hidden");
-  
+
   if (childContainer) {
     childContainer.innerHTML = "";
     childContainer.classList.add("hidden");
@@ -1293,183 +1226,173 @@ function renderizarPillsTags() {
   resetPill.className = "tag-pill reset-pill";
   resetPill.textContent = "Reset";
   resetPill.onclick = () => {
-    document.querySelectorAll('.tag-pill').forEach(p => p.classList.remove('active'));
-    document.getElementById('campoPesquisa').value = "";
+    document.querySelectorAll(".tag-pill").forEach((p) => p.classList.remove("active"));
+    dom.campoPesquisa.value = "";
     if (childContainer) {
       childContainer.classList.add("hidden");
       childContainer.innerHTML = "";
     }
-    carregarDados('json/dados.json', document.querySelector("nav button:first-child"));
+    carregarDados("json/dados.json", document.querySelector("nav button:first-child"));
   };
   container.appendChild(resetPill);
 
-  if (ARQUIVOS_TAGS && ARQUIVOS_TAGS.length > 0) {
-    ARQUIVOS_TAGS.forEach(tagItem => {
-      const isGroup = typeof tagItem === 'object' && tagItem !== null && tagItem.mae && tagItem.filhas;
-      const isCustomObj = !isGroup && typeof tagItem === 'object' && tagItem !== null;
+  if (!ARQUIVOS_TAGS?.length) return;
 
-      const nomeExibicao = isGroup ? tagItem.mae : (isCustomObj ? tagItem.nome : tagItem);
-      const nomeArquivo = isCustomObj ? tagItem.arquivo : tagItem;
+  ARQUIVOS_TAGS.forEach((tagItem) => {
+    const isGroup = typeof tagItem === "object" && tagItem !== null && tagItem.mae && tagItem.filhas;
+    const isCustomObj = !isGroup && typeof tagItem === "object" && tagItem !== null;
+    const nomeExibicao = isGroup ? tagItem.mae : isCustomObj ? tagItem.nome : tagItem;
+    const nomeArquivo = isCustomObj ? tagItem.arquivo : tagItem;
 
-      const pill = document.createElement("button");
-      pill.className = "tag-pill" + (isGroup ? " has-children" : "");
-      pill.textContent = nomeExibicao;
+    const pill = document.createElement("button");
+    pill.className = `tag-pill${isGroup ? " has-children" : ""}`;
+    pill.textContent = nomeExibicao;
 
-      pill.onclick = () => {
-        const isAlreadyActive = pill.classList.contains('active');
+    pill.onclick = () => {
+      const isAlreadyActive = pill.classList.contains("active");
+      document.querySelectorAll("#tagsContainer .tag-pill").forEach((p) => p.classList.remove("active"));
 
-        document.querySelectorAll('#tagsContainer .tag-pill').forEach(p => p.classList.remove('active'));
-
-        if (isAlreadyActive && isGroup) {
-          if (childContainer) {
-            childContainer.classList.add("hidden");
-            childContainer.innerHTML = "";
-          }
-          return;
+      if (isAlreadyActive && isGroup) {
+        if (childContainer) {
+          childContainer.classList.add("hidden");
+          childContainer.innerHTML = "";
         }
+        return;
+      }
 
-        pill.classList.add('active');
+      pill.classList.add("active");
 
-        if (isGroup) {
-          if (childContainer) {
-            childContainer.innerHTML = "";
-            childContainer.classList.remove("hidden");
+      if (isGroup && childContainer) {
+        childContainer.innerHTML = "";
+        childContainer.classList.remove("hidden");
 
-            tagItem.filhas.forEach(filhaItem => {
-              const isFilhaObj = typeof filhaItem === 'object' && filhaItem !== null;
-              const filhaArquivo = isFilhaObj ? filhaItem.arquivo : filhaItem;
-              const filhaNome = isFilhaObj ? filhaItem.nome : filhaItem;
+        tagItem.filhas.forEach((filhaItem) => {
+          const isFilhaObj = typeof filhaItem === "object" && filhaItem !== null;
+          const filhaArquivo = isFilhaObj ? filhaItem.arquivo : filhaItem;
+          const filhaNome = isFilhaObj ? filhaItem.nome : filhaItem;
 
-              const childPill = document.createElement("button");
-              childPill.className = "tag-pill child-pill";
-              childPill.textContent = filhaNome;
-
-              childPill.onclick = (e) => {
-                e.stopPropagation();
-                document.querySelectorAll('.child-pill').forEach(p => p.classList.remove('active'));
-                childPill.classList.add('active');
-
-                document.querySelectorAll("nav button").forEach(b => b.classList.remove("ativo"));
-                carregarDados(`tags/${filhaArquivo}.json`, null);
-              };
-
-              childContainer.appendChild(childPill);
-            });
-          }
-        } else {
-          if (childContainer) {
-            childContainer.classList.add("hidden");
-            childContainer.innerHTML = "";
-          }
-          document.querySelectorAll("nav button").forEach(b => b.classList.remove("ativo"));
-          carregarDados(`tags/${nomeArquivo}.json`, null);
+          const childPill = document.createElement("button");
+          childPill.className = "tag-pill child-pill";
+          childPill.textContent = filhaNome;
+          childPill.onclick = (e) => {
+            e.stopPropagation();
+            document.querySelectorAll(".child-pill").forEach((p) => p.classList.remove("active"));
+            childPill.classList.add("active");
+            document.querySelectorAll("nav button").forEach((b) => b.classList.remove("ativo"));
+            carregarDados(`tags/${filhaArquivo}.json`, null);
+          };
+          childContainer.appendChild(childPill);
+        });
+      } else {
+        if (childContainer) {
+          childContainer.classList.add("hidden");
+          childContainer.innerHTML = "";
         }
-      };
+        document.querySelectorAll("nav button").forEach((b) => b.classList.remove("ativo"));
+        carregarDados(`tags/${nomeArquivo}.json`, null);
+      }
+    };
 
-      container.appendChild(pill);
-    });
-  }
+    container.appendChild(pill);
+  });
 }
 
 let timerPesquisa = null;
-campoPesquisa.addEventListener("input", (e) => {
+dom.campoPesquisa.addEventListener("input", (e) => {
   const val = e.target.value.trim();
   if (val.toLowerCase() === SENHA_ADMIN.toLowerCase()) {
-    modoAdminAtivo = !modoAdminAtivo;
-    campoPesquisa.value = "";
-    if (btnExportJSON) btnExportJSON.style.display = modoAdminAtivo ? "block" : "none";
-    if (btnAddCategory) btnAddCategory.style.display = modoAdminAtivo ? "block" : "none";
-    historyBar.innerHTML = `<span style="color: #ff9800; font-weight: bold;">[!] ADMIN/EDITOR MODE ${modoAdminAtivo ? "ENABLED" : "DISABLED"}</span>`;
-    setTimeout(() => { renderizarHistorico(); }, 2500);
-
-    carregarDados(linkOriginalAtual || "json/dados.json", document.querySelector("nav button.ativo"));
+    state.modoAdminAtivo = !state.modoAdminAtivo;
+    dom.campoPesquisa.value = "";
+    if (dom.btnExportJSON) dom.btnExportJSON.style.display = state.modoAdminAtivo ? "block" : "none";
+    if (dom.btnAddCategory) dom.btnAddCategory.style.display = state.modoAdminAtivo ? "block" : "none";
+    dom.historyBar.innerHTML = `<span style="color: #ff9800; font-weight: bold;">[!] ADMIN/EDITOR MODE ${state.modoAdminAtivo ? "ENABLED" : "DISABLED"}</span>`;
+    setTimeout(renderizarHistorico, 2500);
+    carregarDados(state.linkOriginalAtual || "json/dados.json", document.querySelector("nav button.ativo"));
     return;
   }
 
   clearTimeout(timerPesquisa);
-  timerPesquisa = setTimeout(() => {
-    dispararPesquisaAtual(val);
-  }, 100);
+  timerPesquisa = setTimeout(() => dispararPesquisaAtual(val), 100);
 });
 
-document.getElementById("btnTema").addEventListener("click", () => {
+dom.btnTema.addEventListener("click", () => {
   document.body.classList.toggle("light-mode");
-  document.getElementById("btnTema").textContent = document.body.classList.contains("light-mode") ? "🌙" : "☀️";
+  dom.btnTema.textContent = document.body.classList.contains("light-mode") ? "🌙" : "☀️";
 });
+
+const ATALHOS_TECLADO = {
+  "[": () => document.getElementById("cheatSheetModal")?.classList.toggle("hidden"),
+  "]": (e) => {
+    e.preventDefault();
+    window.open(window.location.href, "JJS_Popup", "width=420,height=650,resizable=yes,scrollbars=yes");
+  },
+  r: (e) => {
+    e.preventDefault();
+    location.reload();
+  },
+  "-": () => {
+    const navButtons = Array.from(document.querySelectorAll("nav button"));
+    const idx = navButtons.findIndex((b) => b.classList.contains("ativo"));
+    if (idx > 0) navButtons[idx - 1].click();
+  },
+  _: () => ATALHOS_TECLADO["-"](),
+  "=": () => {
+    const navButtons = Array.from(document.querySelectorAll("nav button"));
+    const idx = navButtons.findIndex((b) => b.classList.contains("ativo"));
+    if (idx > -1 && idx < navButtons.length - 1) navButtons[idx + 1].click();
+  },
+  "+": () => ATALHOS_TECLADO["="](),
+  t: () => dom.btnTema.click(),
+  m: () => dom.btnToggle.click(),
+  f: () => dom.btnFullscreen?.click(),
+  j: () => window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" }),
+  k: () => window.scrollTo({ top: 0, behavior: "smooth" }),
+  n: (e) => {
+    e.preventDefault();
+    abrirNotepad();
+  }
+};
 
 window.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
-    campoPesquisa.value = "";
-    menu.classList.add("hidden");
+    dom.campoPesquisa.value = "";
+    dom.menu.classList.add("hidden");
     dispararPesquisaAtual("");
-    campoPesquisa.blur();
+    dom.campoPesquisa.blur();
     fecharModalEdicao();
     fecharModalCategoria();
     fecharNotepad();
     fecharTutorial();
-    const cheatSheet = document.getElementById("cheatSheetModal");
-    if (cheatSheet) cheatSheet.classList.add("hidden");
+    document.getElementById("cheatSheetModal")?.classList.add("hidden");
     return;
   }
 
-  const isInputFocused = document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "TEXTAREA";
+  const isInputFocused = ["INPUT", "TEXTAREA"].includes(document.activeElement.tagName);
   if (e.key === "/") {
-    if (!isInputFocused) { e.preventDefault(); campoPesquisa.focus(); }
+    if (!isInputFocused) {
+      e.preventDefault();
+      dom.campoPesquisa.focus();
+    }
     return;
   }
   if (isInputFocused) return;
 
-  const keyLower = e.key.toLowerCase();
-  if (keyLower === "[") {
-    const cheatSheet = document.getElementById("cheatSheetModal");
-    if (cheatSheet) cheatSheet.classList.toggle("hidden");
-  } else if (keyLower === "]") {
-    e.preventDefault();
-    window.open(window.location.href, "JJS_Popup", "width=420,height=650,resizable=yes,scrollbars=yes");
-  } else if (keyLower === "r") {
-    e.preventDefault();
-    location.reload();
-  } else if (keyLower === "-" || keyLower === "_") {
-    const navButtons = Array.from(document.querySelectorAll("nav button"));
-    const currentIndex = navButtons.findIndex((btn) => btn.classList.contains("ativo"));
-    if (currentIndex > 0) navButtons[currentIndex - 1].click();
-  } else if (keyLower === "=" || keyLower === "+") {
-    const navButtons = Array.from(document.querySelectorAll("nav button"));
-    const currentIndex = navButtons.findIndex((btn) => btn.classList.contains("ativo"));
-    if (currentIndex < navButtons.length - 1 && currentIndex !== -1) {
-      navButtons[currentIndex + 1].click();
-    }
-  } else if (keyLower === "t") {
-    document.getElementById("btnTema").click();
-  } else if (keyLower === "m") {
-    document.getElementById("btnToggle").click();
-  } else if (keyLower === "f") {
-    if (btnFullscreen) btnFullscreen.click();
-  } else if (keyLower === "j") {
-    window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
-  } else if (keyLower === "k") {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  } else if (keyLower === "n") {
-    e.preventDefault();
-    abrirNotepad();
-  }
+  const acao = ATALHOS_TECLADO[e.key.toLowerCase()];
+  if (acao) acao(e);
 });
 
 function abrirNotepad() {
   const modal = document.getElementById("notepadModal");
-  const noteContent = localStorage.getItem("jjs_notepad_data") || "";
-  document.getElementById("notepadText").value = noteContent;
+  document.getElementById("notepadText").value = localStorage.getItem(STORAGE_KEYS.notepad) || "";
   if (modal) modal.classList.remove("hidden");
 }
 
 function fecharNotepad() {
-  const modal = document.getElementById("notepadModal");
-  if (modal) modal.classList.add("hidden");
+  document.getElementById("notepadModal")?.classList.add("hidden");
 }
 
 function salvarNotepad() {
-  const val = document.getElementById("notepadText").value;
-  localStorage.setItem("jjs_notepad_data", val);
+  localStorage.setItem(STORAGE_KEYS.notepad, document.getElementById("notepadText").value);
   fecharNotepad();
 }
 
@@ -1486,158 +1409,126 @@ function salvarCategoria() {
   const catName = document.getElementById("editCategoryName").value.trim();
   if (!catName) return;
 
-  const novaCatId = "C" + String(dadosAtuais.length + 1).padStart(4, "0");
-  dadosAtuais.push({
+  state.dadosAtuais.push({
     category: catName,
-    catId: novaCatId,
+    catId: `C${String(state.dadosAtuais.length + 1).padStart(4, "0")}`,
     items: []
   });
 
   fecharModalCategoria();
-  renderizarItens(dadosAtuais, isCodesAtual, campoPesquisa.value);
+  renderizarItens(state.dadosAtuais, state.isCodesAtual, dom.campoPesquisa.value);
 }
 
-if (btnAddCategory) {
-  btnAddCategory.addEventListener("click", abrirModalCategoria);
-}
-
-if (btnExportJSON) {
-  btnExportJSON.addEventListener("click", exportarJSON);
-}
+dom.btnAddCategory?.addEventListener("click", abrirModalCategoria);
+dom.btnExportJSON?.addEventListener("click", exportarJSON);
 
 function exportarJSON() {
-  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(dadosAtuais, null, 2));
-  const downloadAnchor = document.createElement("a");
-  downloadAnchor.setAttribute("href", dataStr);
-  downloadAnchor.setAttribute("download", "dados_editados.json");
-  document.body.appendChild(downloadAnchor);
-  downloadAnchor.click();
-  downloadAnchor.remove();
+  const dataStr = `data:text/json;charset=utf-8,${encodeURIComponent(JSON.stringify(state.dadosAtuais, null, 2))}`;
+  const link = document.createElement("a");
+  link.href = dataStr;
+  link.download = "dados_editados.json";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
 }
 
-let catEditandoId = null;
-let itemEditandoId = null;
-
 function abrirModalEdicao(autoId, catId) {
-  catEditandoId = catId;
-  itemEditandoId = autoId;
+  state.catEditandoId = catId;
+  state.itemEditandoId = autoId;
   const modal = document.getElementById("editorModal");
-  const inpName = document.getElementById("editName");
-  const inpId = document.getElementById("editId");
-  const inpCode = document.getElementById("editCode");
-  const inpInf = document.getElementById("editInf");
-  const inpConf = document.getElementById("editConf");
-  const inpNamet = document.getElementById("editNamet");
-  const inpAltt = document.getElementById("editAltt");
+  const campos = {
+    name: document.getElementById("editName"),
+    id: document.getElementById("editId"),
+    code: document.getElementById("editCode"),
+    inf: document.getElementById("editInf"),
+    conf: document.getElementById("editConf"),
+    namet: document.getElementById("editNamet"),
+    altt: document.getElementById("editAltt")
+  };
   const modalTitle = document.getElementById("modalTitle");
 
-  if (autoId) {
-    const cat = dadosAtuais.find((c) => c.catId === catId);
-    if (cat) {
-      const item = cat.items.find((i) => i.autoId === autoId);
-      if (item) {
-        inpName.value = item.name ? item.name.replace(/:$/, "") : "";
-        inpId.value = item.id || "";
-        inpCode.value = item.code || "";
-        if (inpInf) inpInf.value = item.inf || "";
-        if (inpConf) inpConf.value = item.conf || "";
-        if (inpNamet) inpNamet.value = item.namet ? (Array.isArray(item.namet) ? item.namet.join(", ") : item.namet) : "";
-        if (inpAltt) inpAltt.value = item.altt ? (Array.isArray(item.altt) ? item.altt.join(", ") : item.altt) : "";
-        modalTitle.textContent = "✏️ Edit Item";
-      }
-    }
+  const item = autoId ? state.dadosAtuais.find((c) => c.catId === catId)?.items.find((i) => i.autoId === autoId) : null;
+
+  if (item) {
+    campos.name.value = item.name ? item.name.replace(/:$/, "") : "";
+    campos.id.value = item.id || "";
+    campos.code.value = item.code || "";
+    if (campos.inf) campos.inf.value = item.inf || "";
+    if (campos.conf) campos.conf.value = item.conf || "";
+    if (campos.namet) campos.namet.value = item.namet ? (Array.isArray(item.namet) ? item.namet.join(", ") : item.namet) : "";
+    if (campos.altt) campos.altt.value = item.altt ? (Array.isArray(item.altt) ? item.altt.join(", ") : item.altt) : "";
+    modalTitle.textContent = "✏️ Edit Item";
   } else {
-    inpName.value = "";
-    inpId.value = "";
-    inpCode.value = "";
-    if (inpInf) inpInf.value = "";
-    if (inpConf) inpConf.value = "";
-    if (inpNamet) inpNamet.value = "";
-    if (inpAltt) inpAltt.value = "";
+    Object.values(campos).forEach((el) => {
+      if (el) el.value = "";
+    });
     modalTitle.textContent = "➕ New Item";
   }
   modal.classList.remove("hidden");
 }
 
 function fecharModalEdicao() {
-  const modal = document.getElementById("editorModal");
-  if (modal) modal.classList.add("hidden");
+  document.getElementById("editorModal")?.classList.add("hidden");
 }
 
 function salvarItemEdicao() {
-  const inpName = document.getElementById("editName").value.trim();
-  const inpId = document.getElementById("editId").value.trim();
-  const inpCode = document.getElementById("editCode").value.trim();
-  const inpInf = document.getElementById("editInf").value.trim();
-  const inpConf = document.getElementById("editConf").value.trim();
-  const inpNamet = document.getElementById("editNamet").value.trim();
-  const inpAltt = document.getElementById("editAltt").value.trim();
+  const valores = {
+    name: document.getElementById("editName").value.trim(),
+    id: document.getElementById("editId").value.trim(),
+    code: document.getElementById("editCode").value.trim(),
+    inf: document.getElementById("editInf").value.trim(),
+    conf: document.getElementById("editConf").value.trim(),
+    namet: document.getElementById("editNamet").value.trim(),
+    altt: document.getElementById("editAltt").value.trim()
+  };
 
-  const cat = dadosAtuais.find((c) => c.catId === catEditandoId);
+  const cat = state.dadosAtuais.find((c) => c.catId === state.catEditandoId);
   if (!cat) return;
 
-  if (itemEditandoId) {
-    const item = cat.items.find((i) => i.autoId === itemEditandoId);
+  if (state.itemEditandoId) {
+    const item = cat.items.find((i) => i.autoId === state.itemEditandoId);
     if (item) {
-      if (inpName) item.name = inpName;
-      if (inpId) item.id = inpId; else delete item.id;
-      if (inpCode) item.code = inpCode; else delete item.code;
-      if (inpInf) item.inf = inpInf; else delete item.inf;
-      if (inpConf) item.conf = inpConf; else delete item.conf;
-      if (inpNamet) item.namet = inpNamet; else delete item.namet;
-      if (inpAltt) item.altt = inpAltt; else delete item.altt;
+      if (valores.name) item.name = valores.name;
+      ["id", "code", "inf", "conf", "namet", "altt"].forEach((k) => {
+        if (valores[k]) item[k] = valores[k];
+        else delete item[k];
+      });
     }
   } else {
-    let totalItens = 0;
-    dadosAtuais.forEach(c => totalItens += c.items.length);
-
-    const novoItem = {
-      autoId: String(totalItens + 1).padStart(4, "0"),
-      name: inpName
-    };
-    if (inpId) novoItem.id = inpId;
-    if (inpCode) novoItem.code = inpCode;
-    if (inpInf) novoItem.inf = inpInf;
-    if (inpConf) novoItem.conf = inpConf;
-    if (inpNamet) novoItem.namet = inpNamet;
-    if (inpAltt) novoItem.altt = inpAltt;
-
+    const totalItens = state.dadosAtuais.reduce((acc, c) => acc + c.items.length, 0);
+    const novoItem = { autoId: String(totalItens + 1).padStart(4, "0"), name: valores.name };
+    ["id", "code", "inf", "conf", "namet", "altt"].forEach((k) => {
+      if (valores[k]) novoItem[k] = valores[k];
+    });
     cat.items.push(novoItem);
   }
 
   fecharModalEdicao();
-  renderizarItens(dadosAtuais, isCodesAtual, campoPesquisa.value);
+  renderizarItens(state.dadosAtuais, state.isCodesAtual, dom.campoPesquisa.value);
 }
 
 window.onload = () => {
   carregarDados("json/dados.json", document.querySelector("nav button"));
   renderizarPillsTags();
   verificarTutorial();
-  const noteContent = localStorage.getItem("jjs_notepad_data");
-  if (noteContent && document.getElementById("notepadText")) {
-    document.getElementById("notepadText").value = noteContent;
-  }
+  const noteContent = localStorage.getItem(STORAGE_KEYS.notepad);
+  const notepadEl = document.getElementById("notepadText");
+  if (noteContent && notepadEl) notepadEl.value = noteContent;
 };
-
-let promptDeInstalação;
-const btnInstall = document.getElementById("btnInstall");
 
 window.addEventListener("beforeinstallprompt", (e) => {
   e.preventDefault();
-  promptDeInstalação = e;
-  if (btnInstall) btnInstall.style.display = "block";
+  state.promptDeInstalacao = e;
+  if (dom.btnInstall) dom.btnInstall.style.display = "block";
 });
 
-if (btnInstall) {
-  btnInstall.addEventListener("click", async () => {
-    if (promptDeInstalação) {
-      promptDeInstalação.prompt();
-      await promptDeInstalação.userChoice;
-      promptDeInstalação = null;
-      btnInstall.style.display = "none";
-    }
-  });
-}
+dom.btnInstall?.addEventListener("click", async () => {
+  if (!state.promptDeInstalacao) return;
+  state.promptDeInstalacao.prompt();
+  await state.promptDeInstalacao.userChoice;
+  state.promptDeInstalacao = null;
+  dom.btnInstall.style.display = "none";
+});
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
@@ -1645,15 +1536,12 @@ if ("serviceWorker" in navigator) {
   });
 }
 
-// scroll tags
-
 function habilitarScrollHorizontalRoda(el) {
   if (!el) return;
   el.addEventListener(
     "wheel",
     (e) => {
-      if (e.deltaY === 0) return;
-      if (el.scrollWidth > el.clientWidth) {
+      if (e.deltaY !== 0 && el.scrollWidth > el.clientWidth) {
         e.preventDefault();
         el.scrollLeft += e.deltaY;
       }
@@ -1662,5 +1550,5 @@ function habilitarScrollHorizontalRoda(el) {
   );
 }
 
-habilitarScrollHorizontalRoda(document.getElementById("tagsContainer"));
-habilitarScrollHorizontalRoda(document.getElementById("childTagsContainer"));
+habilitarScrollHorizontalRoda(dom.tagsContainer);
+habilitarScrollHorizontalRoda(dom.childTagsContainer);

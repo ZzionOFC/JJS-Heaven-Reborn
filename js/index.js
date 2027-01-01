@@ -1,7 +1,7 @@
 const ARQUIVOS_TAGS = [
   { mae: "Audios", filhas: ["Voicelines", "musics", { arquivo: "limbusm", nome: "Limbus Musics" }, { arquivo: "jjkm", nome: "JJK Musics" }] },
   { mae: "Meshes", filhas: ["mesh", { arquivo: "vfxmeshes", nome: "VFX Meshes" }] },
-  { mae: "JJS", filhas: ["chars", "emotes", "taunts", "items"] },
+  { mae: "JJS", filhas: ["chars", "emotes", "taunts", "items", { arquivo: "jjsmeshes", nome: "JJS Meshes" }] },
   { mae: "Decals", filhas: ["decals", { arquivo: "part", nome: "Particles" }] },
   { mae: "Bleach", filhas: ["quincys"] },
   { mae: "JJK", filhas: [{ arquivo: "jjkweapons", nome: "Weapons" }, { arquivo: "jjktechniques", nome: "Techniques" }, { arquivo: "jjkm", nome: "JJK Musics" }] },

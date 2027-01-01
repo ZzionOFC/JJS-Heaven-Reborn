@@ -952,6 +952,111 @@ function renderizarPresets(data, termo) {
   });
 }
 
+function obterUrlsTodosJSONs() {
+  const urls = ["json/dados.json"];
+  const vistos = new Set(urls);
+  const excluirArquivos = new Set(["chars", "codes"]);
+
+  const registrarTag = (entry) => {
+    const arquivo =
+      typeof entry === "object" && entry !== null ? entry.arquivo : entry;
+    if (!arquivo || excluirArquivos.has(arquivo)) return;
+
+    const url = `tags/${arquivo}.json`;
+    if (!vistos.has(url)) {
+      vistos.add(url);
+      urls.push(url);
+    }
+  };
+
+  (ARQUIVOS_TAGS || []).forEach((tagItem) => {
+    if (typeof tagItem === "object" && tagItem !== null && Array.isArray(tagItem.filhas)) {
+      tagItem.filhas.forEach(registrarTag);
+    } else {
+      registrarTag(tagItem);
+    }
+  });
+
+  return urls;
+}
+
+function carregarTodosDados(btn) {
+  limparListenersTemporarios();
+  state.linkOriginalAtual = "json/dados.json";
+  document.querySelectorAll("nav button").forEach((b) => b.classList.remove("ativo"));
+
+  if (btn) {
+    document.querySelectorAll(".tag-pill").forEach((p) => p.classList.remove("active"));
+    btn.classList.add("ativo");
+  }
+
+  dom.conteudo.innerHTML = '<div class="status-msg">Loading all data...</div>';
+
+  const urls = obterUrlsTodosJSONs();
+
+  Promise.allSettled(
+    urls.map((url) =>
+      fetch(url).then((res) => {
+        if (!res.ok) throw new Error(`404: ${url}`);
+        return res.json();
+      })
+    )
+  ).then((resultados) => {
+    const combinado = [];
+    let algumSucesso = false;
+
+    resultados.forEach((res) => {
+      if (res.status === "fulfilled" && Array.isArray(res.value)) {
+        algumSucesso = true;
+        combinado.push(...res.value);
+      }
+    });
+
+    if (!algumSucesso) {
+      dom.conteudo.innerHTML = '<div class="status-msg" style="color:red;">Error loading data.</div>';
+      return;
+    }
+
+    let contadorGlobal = 1;
+    let contadorCategoria = 1;
+    let categoriaAnterior = null;
+    const dadosProcessados = [];
+
+    combinado.forEach((cat) => {
+      const copiaCat = {
+        ...cat,
+        catId: `C${String(contadorCategoria++).padStart(4, "0")}`,
+        items: Array.isArray(cat.items) ? cat.items.map((item) => ({ ...item })) : []
+      };
+      const itensMapeados = [];
+
+      copiaCat.items.forEach((item) => {
+        item.autoId = String(contadorGlobal++).padStart(4, "0");
+        if (!item.name || item.name.trim() === "") {
+          const novoNome = (copiaCat.category || "").endsWith(":")
+            ? copiaCat.category || ""
+            : `${copiaCat.category || ""}:`;
+          item.name = novoNome;
+          if (categoriaAnterior) categoriaAnterior.items.push(item);
+          else itensMapeados.push(item);
+        } else {
+          itensMapeados.push(item);
+        }
+      });
+
+      copiaCat.items = itensMapeados;
+      if (copiaCat.items.length > 0 || state.modoAdminAtivo) {
+        dadosProcessados.push(copiaCat);
+        categoriaAnterior = copiaCat;
+      }
+    });
+
+    state.dadosAtuais = dadosProcessados;
+    state.isCodesAtual = false;
+    renderizarItens(state.dadosAtuais, state.isCodesAtual, dom.campoPesquisa.value);
+  });
+}
+
 function carregarDados(url, btn) {
   limparListenersTemporarios();
   state.linkOriginalAtual = url;
@@ -1232,7 +1337,7 @@ function renderizarPillsTags() {
       childContainer.classList.add("hidden");
       childContainer.innerHTML = "";
     }
-    carregarDados("json/dados.json", document.querySelector("nav button:first-child"));
+    carregarTodosDados(document.querySelector("nav button:first-child"));
   };
   container.appendChild(resetPill);
 
@@ -1508,7 +1613,7 @@ function salvarItemEdicao() {
 }
 
 window.onload = () => {
-  carregarDados("json/dados.json", document.querySelector("nav button"));
+  carregarTodosDados(document.querySelector("nav button"));
   renderizarPillsTags();
   verificarTutorial();
   const noteContent = localStorage.getItem(STORAGE_KEYS.notepad);

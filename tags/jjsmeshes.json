@@ -1,0 +1,58 @@
+[
+  {
+    "category": "Fridge:",
+    "items": [
+      { "name": "Mesh ID", "id": "116843782290864" },
+      { "name": "Texture ID", "id": "107311539629327" }
+    ]
+  },
+  {
+    "category": "Ketchup:",
+    "items": [
+      { "name": "Mesh ID", "id": "119070080337152" },
+      { "name": "Texture ID", "id": "96306581541770" }
+    ]
+  },
+  {
+    "category": "Sink:",
+    "items": [
+      { "name": "Mesh ID", "id": "95248551857543" },
+      { "name": "Texture ID", "id": "102525676564089" }
+    ]
+  },
+  {
+    "category": "Sniper:",
+    "items": [
+      { "name": "Mesh ID", "id": "113526483291657" },
+      { "name": "Texture ID", "id": "138732225039112" }
+    ]
+  },
+  {
+    "category": "Soda Dispenser:",
+    "items": [
+      { "name": "Mesh ID", "id": "85477678194163" },
+      { "name": "Texture ID", "id": "129015975919256" }
+    ]
+  },
+  {
+    "category": "Table:",
+    "items": [
+      { "name": "Mesh ID", "id": "71747229577450" },
+      { "name": "Texture ID", "id": "84381795366246" }
+    ]
+  },
+  {
+    "category": "Train Station Benches:",
+    "items": [
+      { "name": "Mesh ID", "id": "136860396464835" },
+      { "name": "Texture ID", "id": "85008622066330" }
+    ]
+  },
+  {
+    "category": "Voice Recorder:",
+    "items": [
+      { "name": "Mesh ID", "id": "129864378943770" },
+      { "name": "Texture ID", "id": "85236239318339" }
+    ]
+  }
+]

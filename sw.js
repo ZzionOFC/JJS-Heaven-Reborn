@@ -45,6 +45,7 @@ const ASSETS_TO_CACHE = [
   './tags/weapons-and-blades.json',
   './tags/wind-and-movement.json',
   './tags/windup-cast-and-energy.json',
+  './tags/jjsmeshes.json',
   // Pasta txt
   './txt/Build Coloring Tutorial.txt'
 ];
